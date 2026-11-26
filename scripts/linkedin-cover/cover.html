@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LinkedIn cover · manojsatishkumar.com</title>
+    <!-- LinkedIn banners are 1584 × 396. The profile photo covers roughly the
+         bottom-left 420 × 230 on desktop, so copy lives on the right. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background: #0b1120;
+      }
+
+      .cover {
+        position: relative;
+        width: 1584px;
+        height: 396px;
+        font-family: "Poppins", system-ui, sans-serif;
+        color: #e2e8f0;
+        background:
+          radial-gradient(700px 360px at 100% 0%, rgba(129, 140, 248, 0.22), transparent 65%),
+          radial-gradient(600px 300px at 62% 110%, rgba(236, 72, 153, 0.16), transparent 70%),
+          radial-gradient(520px 320px at 12% 40%, rgba(56, 189, 248, 0.12), transparent 70%),
+          #0b1120;
+        overflow: hidden;
+      }
+
+      canvas {
+        position: absolute;
+        inset: 0;
+      }
+
+      .content {
+        position: absolute;
+        left: 640px;
+        right: 84px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #a5b4fc;
+      }
+
+      .eyebrow img {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+        filter: invert(1) brightness(1.1);
+        opacity: 0.9;
+      }
+
+      .eyebrow i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #f472b6;
+      }
+
+      h1 {
+        margin-top: 14px;
+        font-size: 50px;
+        line-height: 1.12;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #f8fafc;
+      }
+
+      h1 span {
+        background: linear-gradient(110deg, #a5b4fc 0%, #c084fc 55%, #f472b6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .row {
+        margin-top: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .stats {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      .stats li {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+      }
+
+      .stats strong {
+        font-size: 26px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .stats span {
+        font-size: 13px;
+        font-weight: 500;
+        color: #94a3b8;
+        letter-spacing: 0.02em;
+      }
+
+      .stats li + li {
+        padding-left: 30px;
+        border-left: 1px solid rgba(148, 163, 184, 0.22);
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px 12px 22px;
+        border-radius: 999px;
+        background: rgba(19, 28, 46, 0.85);
+        border: 1px solid rgba(165, 180, 252, 0.35);
+        box-shadow:
+          0 0 0 6px rgba(129, 140, 248, 0.07),
+          0 10px 40px rgba(129, 140, 248, 0.25);
+        white-space: nowrap;
+      }
+
+      .cta__text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+
+      .cta__text small {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #94a3b8;
+      }
+
+      .cta__text strong {
+        font-size: 24px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .cta__arrow {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%);
+      }
+
+      .cta__arrow svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .companies {
+        margin-top: 22px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #64748b;
+      }
+
+      .companies b {
+        font-weight: 600;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cover">
+      <canvas id="scene" width="3168" height="792" style="width: 1584px; height: 396px"></canvas>
+
+      <div class="content">
+        <p class="eyebrow">
+          <img src="../../images/disney/mickey.png" alt="" />
+          Software Architect <i></i> The Walt Disney Company
+        </p>
+
+        <h1>
+          Building frontend platforms<br />
+          <span>at massive global scale.</span>
+        </h1>
+
+        <div class="row">
+          <ul class="stats">
+            <li><strong>13+ yrs</strong><span>in the industry</span></li>
+            <li><strong>70M+</strong><span>messages a day</span></li>
+            <li><strong>70K</strong><span>followers</span></li>
+          </ul>
+
+          <div class="cta">
+            <div class="cta__text">
+              <small>Blogs · Talks · Projects</small>
+              <strong>manojsatishkumar.com</strong>
+            </div>
+            <span class="cta__arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <p class="companies">
+          Previously at <b>Walmart</b> · <b>PayPal</b> · <b>Cerner</b> · <b>GRL Labs</b>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+
+      let seed = 7;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const W = 1584;
+      const H = 396;
+
+      for (let i = 0; i < 260; i++) {
+        const x = rand() * W;
+        const y = rand() * H;
+        const r = rand() * 1.1 + 0.2;
+        ctx.fillStyle = `rgba(203, 213, 225, ${0.08 + rand() * 0.35})`;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Particle double helix sweeping across the banner, fading out behind the copy
+      const fadeFor = (x) => (x < 560 ? 1 : Math.max(0, 1 - (x - 560) / 520) * 0.55 + 0.08);
+      const strand = (x, phase) => {
+        const amp = 92 - x * 0.025;
+        return H * 0.5 + Math.sin(x * 0.0105 + phase) * amp + Math.sin(x * 0.003) * 18;
+      };
+
+      ctx.globalCompositeOperation = "lighter";
+
+      for (let x = -20; x < W; x += 30) {
+        const y1 = strand(x, 0);
+        const y2 = strand(x, Math.PI);
+        const a = fadeFor(x) * 0.35;
+        const steps = 14;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          ctx.fillStyle = `rgba(165, 180, 252, ${a * (0.4 + rand() * 0.6)})`;
+          ctx.beginPath();
+          ctx.arc(x + (rand() - 0.5) * 2, y1 + (y2 - y1) * t + (rand() - 0.5) * 2, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const drawStrand = (phase, rgb) => {
+        for (let x = -20; x < W; x += 1.6) {
+          const y = strand(x, phase);
+          const depth = (Math.cos(x * 0.0105 + phase) + 1) / 2;
+          const a = fadeFor(x);
+          for (let k = 0; k < 3; k++) {
+            const jitter = (rand() - 0.5) * (6 + depth * 8);
+            const r = 0.5 + rand() * (0.8 + depth * 1.3);
+            ctx.fillStyle = `rgba(${rgb}, ${a * (0.25 + depth * 0.6) * (0.5 + rand() * 0.5)})`;
+            ctx.beginPath();
+            ctx.arc(x + (rand() - 0.5) * 3, y + jitter, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      };
+
+      drawStrand(0, "125, 211, 252");
+      drawStrand(Math.PI, "244, 114, 182");
+
+      ctx.globalCompositeOperation = "source-over";
+      const veil = ctx.createLinearGradient(560, 0, 1000, 0);
+      veil.addColorStop(0, "rgba(11, 17, 32, 0)");
+      veil.addColorStop(1, "rgba(11, 17, 32, 0.55)");
+      ctx.fillStyle = veil;
+      ctx.fillRect(560, 0, W - 560, H);
+
+      document.fonts.ready.then(() => document.body.setAttribute("data-ready", ""));
+    </script>
+  </body>
+</html>

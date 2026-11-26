@@ -1,7 +1,7 @@
 // The homepage's WebGL layer: a cinematic opening (the Milky Way -> the
 // name in particles -> a networked globe) that settles into a living backdrop
-// behind the intro cards, then carries the same particles down the page,
-// reshaping them into a formation for every section as it scrolls past.
+// behind the intro cards. The scene is intentionally scoped to the intro and
+// does not become a scroll-driven backdrop for the rest of the page.
 // Loaded on demand by the bootstrap script in components/introduction.html.
 import {
   AddEquation,
@@ -1242,14 +1242,10 @@ class IntroScene {
       window.matchMedia("(pointer: coarse)").matches ||
       (navigator.hardwareConcurrency || 8) <= 4;
     this.frameN = 0;
-
-    // Scroll journey: P is 0 on the intro, then 1 + the section index
-    this.journey = false;
-    this.P = 0;
-    this.stir = 0;
-    this.lastScroll = window.scrollY;
     this.slots = [-1, -1];
-    this.anchors = [];
+    this.introVisible = true;
+    this.visibilityObserver = null;
+    this.onVisibilityScroll = null;
     this.euler = new Euler();
     this.m4 = new Matrix4();
 
@@ -1365,9 +1361,9 @@ class IntroScene {
     renderer.render(this.scene, this.camera);
     this.shell.classList.add("has-scene");
     this.stage.classList.add("is-live");
+    this.observeIntroVisibility();
     this.last = performance.now();
     if (!this.reduced) this.raf = requestAnimationFrame(this.tick);
-    if (!this.startCinematic) this.queueJourney();
   }
 
   // ---------- Geometry ----------
@@ -1526,81 +1522,6 @@ class IntroScene {
         return data;
       });
     }
-    if (this.journey) this.buildJourney();
-  }
-
-  // ---------- Scroll journey ----------
-
-  queueJourney() {
-    if (this.reduced || this.journey || this.journeyQueued) return;
-    this.journeyQueued = true;
-    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-    idle(() => this.enableJourney(), { timeout: 1500 });
-  }
-
-  enableJourney() {
-    if (this.disposed || this.journey) return;
-    this.journey = true;
-    this.buildJourney();
-    this.measure();
-    this.P = this.journeyTarget();
-    this.root.classList.add("page-scene");
-
-    // Sections load lazily and reflow the page; keep their anchors current
-    this.bodyObserver = new ResizeObserver(() => {
-      cancelAnimationFrame(this.measureRaf);
-      this.measureRaf = requestAnimationFrame(() => this.measure());
-    });
-    this.bodyObserver.observe(document.body);
-  }
-
-  buildJourney() {
-    const L = this.L;
-    const S = Math.min(L.H * 0.42, L.W * 0.46);
-    const ctx = { galaxy: this.galaxy, galR: this.galR, signR: this.signR };
-    this.shapes = JOURNEY.map((def) => {
-      const data = new Float32Array(this.N * 4);
-      def.make(data, this.dustN, this.N, L, S, ctx);
-      return data;
-    });
-    this.slots = [-1, -1];
-  }
-
-  measure() {
-    const y = window.scrollY;
-    const vh = window.innerHeight;
-    const docH = document.documentElement.scrollHeight;
-    this.anchors = JOURNEY.map(({ id }) => {
-      const el = document.getElementById(id);
-      return el && el.offsetHeight ? el.getBoundingClientRect().top + y : NaN;
-    });
-    this.maxScroll = Math.max(docH - vh, 0);
-
-    // Each morph spans part of the sections on both sides of its boundary,
-    // so even a short section holds its formation for a while
-    let prev = this.shell.getBoundingClientRect().top + y;
-    this.windows = this.anchors.map((a, k) => {
-      if (!Number.isFinite(a)) return 0;
-      const next = this.anchors.slice(k + 1).find(Number.isFinite);
-      const w = Math.min(vh * 0.34, (a - prev) * 0.35, ((next || docH) - a) * 0.35);
-      prev = a;
-      return Math.max(w, 40);
-    });
-  }
-
-  // Sums a smooth step at every section boundary the viewport centre crosses
-  journeyTarget() {
-    const vh = window.innerHeight;
-    const yc = window.scrollY + vh * 0.5;
-    let p = 0;
-    this.anchors.forEach((anchor, k) => {
-      if (!Number.isFinite(anchor)) return;
-      const w = this.windows[k];
-      // The last boundaries may sit below the furthest reachable centre
-      const b = Math.min(anchor, this.maxScroll + vh * 0.5 - w);
-      p += span(yc, b - w, b + w);
-    });
-    return p;
   }
 
   setSlot(slot, shapes, idx) {
@@ -1648,10 +1569,10 @@ class IntroScene {
     u.uJourney.value = weight;
   }
 
-  // Returns how far the intro has handed over to the section formations
-  updateJourney(dt, s) {
+  // Keep the WebGL scene scoped to the intro. The cinematic can still use
+  // company formations, but section formations never follow scroll position.
+  updateJourney(_dt, s) {
     const u = this.pointsMat.uniforms;
-    // The cinematic's career chapters borrow the same machinery
     u.uDrama.value = 0;
     if (s.cj > 0 && this.companyShapes) {
       this.showFormations(this.companyShapes, COMPANIES, s.co, s.cj);
@@ -1659,17 +1580,8 @@ class IntroScene {
       u.uDramaW.value = this.logoBox ? this.logoBox.w * 0.5 : 10;
       return 0;
     }
-    if (!this.journey || this.mode === "cine") {
-      u.uJourney.value = 0;
-      return 0;
-    }
-    const target = this.journeyTarget();
-    this.P = dt ? lerp(this.P, target, 1 - Math.exp(-dt * 6)) : target;
-    if (Math.abs(this.P - target) < 1e-4) this.P = target;
-
-    const j = clamp01(this.P);
-    this.showFormations(this.shapes, JOURNEY, Math.max(this.P - 1, 0), j);
-    return j;
+    u.uJourney.value = 0;
+    return 0;
   }
 
   buildGlobeExtras(landPts, R) {
@@ -1748,7 +1660,6 @@ class IntroScene {
       // Mobile toolbars change only the height: keep the particles, move the globe
       this.L = { ...this.L, ambC: next.ambC, ambS: next.ambS };
     }
-    if (this.journey) this.measure();
     if (this.reduced) this.renderOnce();
   }
 
@@ -1814,7 +1725,6 @@ class IntroScene {
       "intro-cine-live",
       "intro-cine-reveal",
     );
-    this.queueJourney();
   }
 
   replay() {
@@ -1896,6 +1806,7 @@ class IntroScene {
     // band or palette can change
     if (this.reduced) {
       this.onScroll = () => {
+        if (!this.introVisible) return;
         cancelAnimationFrame(this.raf);
         this.raf = requestAnimationFrame(() => this.renderOnce());
       };
@@ -1937,6 +1848,51 @@ class IntroScene {
     window.removeEventListener("keydown", this.onSkipKey);
   }
 
+  setIntroVisibility(visible) {
+    if (this.disposed || this.introVisible === visible) return;
+    this.introVisible = visible;
+    this.stage.classList.toggle("is-live", visible);
+
+    if (!visible) {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      return;
+    }
+
+    if (this.reduced) {
+      this.renderOnce();
+      return;
+    }
+
+    this.last = performance.now();
+    if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+  }
+
+  observeIntroVisibility() {
+    if ("IntersectionObserver" in window) {
+      this.visibilityObserver = new IntersectionObserver(
+        ([entry]) => this.setIntroVisibility(entry.isIntersecting),
+        { threshold: 0 },
+      );
+      this.visibilityObserver.observe(this.shell);
+      return;
+    }
+
+    // IntersectionObserver is widely supported, but keep a small fallback
+    // for older browsers so the fixed WebGL canvas does not follow the user
+    // through the rest of the page.
+    this.onVisibilityScroll = () => {
+      const rect = this.shell.getBoundingClientRect();
+      this.setIntroVisibility(
+        rect.bottom > 0 && rect.top < window.innerHeight,
+      );
+    };
+    window.addEventListener("scroll", this.onVisibilityScroll, {
+      passive: true,
+    });
+    this.onVisibilityScroll();
+  }
+
   // ---------- Frame ----------
 
   // The band of the viewport the intro may draw in once it is a backdrop
@@ -1951,14 +1907,18 @@ class IntroScene {
     const nav = document.getElementById("mobile-bottom-nav");
     if (nav && nav.offsetHeight) bottom = Math.min(bottom, nav.getBoundingClientRect().top);
     const shell = this.shell.getBoundingClientRect();
-    // Held to the intro until the journey takes over the whole viewport
-    const open = clamp01(this.P * 2.5);
-    bottom = lerp(Math.min(bottom, shell.bottom), bottom, open);
+    // Keep the WebGL drawing clipped to the intro while it is visible.
+    const open = 0;
+    bottom = Math.min(bottom, shell.bottom);
     const introVisible = shell.bottom > top + 10 && shell.top < vh;
-    return { top, bottom, open, visible: introVisible || this.P > 0.01 };
+    return { top, bottom, open, visible: introVisible };
   }
 
   tick(now) {
+    if (this.disposed || !this.introVisible) {
+      this.raf = 0;
+      return;
+    }
     this.raf = requestAnimationFrame(this.tick);
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
@@ -1967,7 +1927,10 @@ class IntroScene {
     if (resting && this.lowPower && this.frameN++ % 2) return;
     try {
       const c = this.update(dt);
-      if (resting && !c.visible) return;
+      if (resting && !c.visible) {
+        this.setIntroVisibility(false);
+        return;
+      }
       this.renderer.render(this.scene, this.camera);
     } catch (err) {
       console.error(err);
@@ -2023,12 +1986,8 @@ class IntroScene {
     this.rimMat.uniforms.uRim.value = s.rim * (1 - j);
     this.globe.visible = j < 0.999;
 
-    // Fast scrolling stirs the particles
     const sy = window.scrollY;
-    const speed = dt ? Math.abs(sy - this.lastScroll) / dt : 0;
-    this.lastScroll = sy;
-    this.stir = lerp(this.stir, Math.min(speed / 3000, 1), dt ? Math.min(dt * 4, 1) : 1);
-    u.uStir.value = this.stir * j;
+    u.uStir.value = 0;
 
     // Globe: slides from centre stage to the side once it becomes a backdrop
     this.globeSpin += dt * 0.12;
@@ -2040,20 +1999,17 @@ class IntroScene {
     this.globe.scale.setScalar(S);
     this.globe.rotation.set(0.38, -this.globeSpin, 0);
 
-    // Camera: dolly through the scenes, drift with the cursor, lag the scroll
+    // Camera: dolly through the intro, drift with the cursor, and gently
+    // follow scrolling while the intro itself is visible.
     const k = dt ? Math.min(dt * 2.5, 1) : 1;
     this.pointerSmooth.lerp(this.pointer, k);
     const flight = cine ? coFlight(this.t) : { f: 0, k: 0 };
     const cineZ = 74 - 12 * easeInOut(s.galIn) - 5 * s.toText + 6 * s.toGlobe - 6 * flight.f;
     const camZ = lerp(cineZ, CAM_Z, s.ambient);
     const worldPerPx = L.H / window.innerHeight;
-    // Past the intro the camera holds still and the formations come to it
-    const lagY = this.journey && Number.isFinite(this.anchors[0])
-      ? Math.min(sy, this.anchors[0])
-      : sy;
-    const scrollShift = -lagY * worldPerPx * 0.35 * s.ambient;
+    const scrollShift = -sy * worldPerPx * 0.35 * s.ambient;
     u.uCenter.value.set(0, scrollShift, JOURNEY_Z);
-    u.uScrollW.value = sy * worldPerPx * 0.25;
+    u.uScrollW.value = 0;
     let shakeX = 0;
     let shakeY = 0;
     // A jolt as each morphed logo lands
@@ -2110,19 +2066,24 @@ class IntroScene {
   fail() {
     cancelAnimationFrame(this.raf);
     this.unbindSkip();
+    if (this.visibilityObserver) this.visibilityObserver.disconnect();
+    if (this.onVisibilityScroll) {
+      window.removeEventListener("scroll", this.onVisibilityScroll);
+    }
     this.shell.classList.remove("is-cine", "has-scene");
-    this.root.classList.remove("intro-cine", "intro-cine-live", "intro-cine-reveal", "page-scene");
     this.stage.classList.remove("is-live");
+    this.root.classList.remove("intro-cine", "intro-cine-live", "intro-cine-reveal");
     if (this.hooks.enterCards) this.hooks.enterCards();
   }
 
   dispose() {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
-    cancelAnimationFrame(this.measureRaf);
     this.unbindSkip();
-    this.root.classList.remove("page-scene");
-    if (this.bodyObserver) this.bodyObserver.disconnect();
+    if (this.visibilityObserver) this.visibilityObserver.disconnect();
+    if (this.onVisibilityScroll) {
+      window.removeEventListener("scroll", this.onVisibilityScroll);
+    }
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("pointermove", this.onPointerMove);
     if (this.onScroll) window.removeEventListener("scroll", this.onScroll);
