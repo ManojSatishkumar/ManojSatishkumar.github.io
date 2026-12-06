@@ -1732,6 +1732,44 @@
     outline-offset: 3px;
   }
 
+  .intro-cine-sound {
+    position: absolute;
+    left: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font: 600 0.8rem/1 "Poppins", sans-serif;
+    letter-spacing: 0.04em;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .intro-cine-sound:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+
+  .intro-cine-sound:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+  }
+
+  .intro-cine-sound.is-muted {
+    color: rgba(226, 232, 240, 0.62);
+  }
+
   .intro-cine-skip kbd {
     padding: 3px 6px;
     border-radius: 6px;
@@ -1766,6 +1804,10 @@
     }
     .intro-cine-skip {
       right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .intro-cine-sound {
+      left: 16px;
       bottom: calc(16px + env(safe-area-inset-bottom));
     }
     .intro-cine-hint {
@@ -2092,6 +2134,14 @@
         ><i class="fa-solid fa-film"></i> Sit back &middot; swipe to skip</span
       >
     </p>
+    <button
+      type="button"
+      class="intro-cine-sound"
+      aria-pressed="true"
+    >
+      <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+      <span data-sound-label>Sound on</span>
+    </button>
     <button type="button" class="intro-cine-skip">
       Skip intro <kbd>Esc</kbd>
     </button>
@@ -4224,16 +4274,21 @@
     }
     const giveUp = cinematic && setTimeout(abandonCinematic, 3500);
 
-    import("/js/intro-scene.js")
-      .then(function (mod) {
+    Promise.all([
+      import("/js/intro-scene.js"),
+      import("/js/intro-audio.js"),
+    ])
+      .then(function ([mod, audioMod]) {
         clearTimeout(giveUp);
         if (!shell.isConnected) return null;
+        const audio = audioMod.createIntroAudio({ reducedMotion: reduced });
         return mod.createIntroScene({
           shell: shell,
           stage: shell.querySelector(".intro-stage"),
           ui: shell.querySelector(".intro-cine-ui"),
           cinematic: cinematic && !abandoned,
           reducedMotion: reduced,
+          audio: audio,
           hooks: { enterCards: enterCards, holdCards: holdCards },
         });
       })

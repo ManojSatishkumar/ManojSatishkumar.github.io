@@ -1219,12 +1219,13 @@ function hexToRgb(h) {
 const JOURNEY_Z = -8;
 
 class IntroScene {
-  constructor({ shell, stage, ui, cinematic, reducedMotion, hooks }) {
+  constructor({ shell, stage, ui, cinematic, reducedMotion, hooks, audio }) {
     this.shell = shell;
     this.stage = stage;
     this.ui = ui;
     this.reduced = reducedMotion;
     this.hooks = hooks || {};
+    this.audio = audio || null;
     this.startCinematic = cinematic && !reducedMotion;
     this.root = document.documentElement;
 
@@ -1701,6 +1702,7 @@ class IntroScene {
   skip() {
     if (this.mode !== "cine" || this.t >= CUE.reveal) return;
     this.unbindSkip();
+    if (this.audio) this.audio.stop();
     this.fired = { reveal: true, cards: true, end: true };
     this.ui.querySelectorAll("[data-cue]").forEach((el) => {
       el.classList.toggle("is-off", el.classList.contains("is-on"));
@@ -1717,6 +1719,7 @@ class IntroScene {
 
   finishCinematic() {
     this.unbindSkip();
+    if (this.audio) this.audio.finish();
     this.mode = "rest";
     this.state = { ...REST, toText: this.state.toText };
     this.shell.classList.remove("is-cine");
@@ -1729,6 +1732,7 @@ class IntroScene {
 
   replay() {
     if (this.reduced || this.mode === "cine" || this.mode === "tween") return;
+    if (this.audio) this.audio.start();
     if (this.hooks.holdCards) this.hooks.holdCards();
     this.shell.classList.add("is-cine");
     this.ui.classList.remove("is-leaving");
@@ -1757,12 +1761,42 @@ class IntroScene {
         fn();
       }
     };
+    const fireAt = (name, at, fn) => {
+      if (!this.fired[name] && t >= at) {
+        this.fired[name] = true;
+        fn();
+      }
+    };
+
+    fireAt("audio-name-transition", TO_NAME[0], () => {
+      if (this.audio) this.audio.cue("name-transition");
+    });
+    fireAt("audio-name", NAME_AT, () => {
+      if (this.audio) this.audio.cue("name");
+    });
+    fireAt("audio-company0", CO_START, () => {
+      if (this.audio) this.audio.cue("company", { index: 0 });
+    });
+    fireAt("audio-globe", CO_END, () => {
+      if (this.audio) this.audio.cue("globe");
+    });
+    fireAt("audio-roles", CO_END + 1.4, () => {
+      if (this.audio) this.audio.cue("roles");
+    });
+    fireAt("audio-globe-land", CO_END + 2.55, () => {
+      if (this.audio) this.audio.cue("globe-land");
+    });
+
     fire("reveal", () => {
+      if (this.audio) this.audio.cue("reveal");
       this.ui.classList.add("is-leaving");
       this.root.classList.add("intro-cine-reveal");
       this.unbindSkip();
     });
-    fire("cards", () => this.hooks.enterCards && this.hooks.enterCards());
+    fire("cards", () => {
+      if (this.audio) this.audio.cue("cards");
+      if (this.hooks.enterCards) this.hooks.enterCards();
+    });
     // Each new logo locks in with a shockwave rippling out from its centre
     for (let k = 1; k < 5; k++) {
       const key = `land${k}`;
@@ -1770,6 +1804,7 @@ class IntroScene {
       this.fired[key] = true;
       const box = this.logoBox;
       if (box) this.pointsMat.uniforms.uWave.value = [box.x, box.y, 0, this.time];
+      if (this.audio) this.audio.cue("company", { index: k });
     }
     fire("end", () => this.finishCinematic());
     for (const [name, a, b] of CAPTIONS) {
@@ -1802,6 +1837,19 @@ class IntroScene {
     this.onSkipClick = () => this.skip();
     const skipBtn = this.ui.querySelector(".intro-cine-skip");
     if (skipBtn) skipBtn.addEventListener("click", this.onSkipClick);
+    this.soundButton = this.ui.querySelector(".intro-cine-sound");
+    if (this.soundButton && this.audio) {
+      if (!this.audio.supported) {
+        this.soundButton.hidden = true;
+      } else {
+        this.onSoundClick = () => {
+          this.audio.toggle();
+          this.updateSoundControl();
+        };
+        this.soundButton.addEventListener("click", this.onSoundClick);
+        this.updateSoundControl();
+      }
+    }
     // Without the frame loop, a still frame is redrawn whenever its clip
     // band or palette can change
     if (this.reduced) {
@@ -2073,11 +2121,26 @@ class IntroScene {
     this.shell.classList.remove("is-cine", "has-scene");
     this.stage.classList.remove("is-live");
     this.root.classList.remove("intro-cine", "intro-cine-live", "intro-cine-reveal");
+    if (this.audio) this.audio.stop();
     if (this.hooks.enterCards) this.hooks.enterCards();
+  }
+
+  updateSoundControl() {
+    if (!this.soundButton || !this.audio) return;
+    const muted = this.audio.muted;
+    this.soundButton.setAttribute("aria-pressed", String(!muted));
+    this.soundButton.classList.toggle("is-muted", muted);
+    const label = this.soundButton.querySelector("[data-sound-label]");
+    if (label) label.textContent = muted ? "Sound off" : "Sound on";
+    const icon = this.soundButton.querySelector("i");
+    if (icon) {
+      icon.className = `fa-solid ${muted ? "fa-volume-xmark" : "fa-volume-high"}`;
+    }
   }
 
   dispose() {
     this.disposed = true;
+    if (this.audio) this.audio.dispose();
     cancelAnimationFrame(this.raf);
     this.unbindSkip();
     if (this.visibilityObserver) this.visibilityObserver.disconnect();
@@ -2087,6 +2150,9 @@ class IntroScene {
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("pointermove", this.onPointerMove);
     if (this.onScroll) window.removeEventListener("scroll", this.onScroll);
+    if (this.soundButton && this.onSoundClick) {
+      this.soundButton.removeEventListener("click", this.onSoundClick);
+    }
     if (this.themeObserver) this.themeObserver.disconnect();
     if (this.points) this.points.geometry.dispose();
     if (this.arcs) this.arcs.geometry.dispose();
