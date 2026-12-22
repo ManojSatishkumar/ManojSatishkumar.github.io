@@ -55,7 +55,7 @@
     <link rel="shortcut icon" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
@@ -128,6 +128,61 @@
         .back-to-top.visible { opacity: 1; visibility: visible; }
         .back-to-top:hover { transform: translateY(-4px); background: var(--color-accent-hover); }
     </style>
+
+    <style>
+        /* ================= Article design system (matches latest articles) ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .g-sky { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+        .g-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .g-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+        .g-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+        .g-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+        .g-slate { background: linear-gradient(135deg, #94a3b8, #475569); }
+
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+        .article-prose .highlight-box { border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(139, 92, 246, 0.06)); font-family: var(--font-serif); font-style: italic; font-size: 1.12em; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+        .article-prose .conclusion { position: relative; overflow: hidden; border: none; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.25), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); color: #f8fafc; box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .article-prose .conclusion p { margin-bottom: 0.9em; }
+        .article-prose .conclusion p:last-child { margin-bottom: 0; }
+        .article-prose .conclusion strong { color: #67e8f9; }
+
+        .reading-progress { background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/articles-rail.css" />
@@ -149,10 +204,12 @@
                 <div class="article-body">
                     <header class="article-header">
                         <span class="article-category">Career Growth</span>
-                        <h1 class="article-title">5 Effective Ways to Get a LinkedIn Job Referral</h1>
+                        <h1 class="article-title">5 Effective Ways to Get a <span class="title-hl">LinkedIn Job Referral</span></h1>
+                        <p class="standfirst">As an interviewer, I know exactly which referral messages catch my attention &mdash; and which get ignored. Here's what actually works, learned from my own job search.</p>
                         <div class="article-meta">
                             <div class="article-meta-item"><i class="fas fa-user"></i><span>Manoj Satishkumar</span></div>
                             <div class="article-meta-item"><i class="fas fa-clock"></i><span>8 min read</span></div>
+                            <div class="article-meta-item"><i class="fas fa-calendar"></i><span>Jan 2024</span></div>
                         </div>
                     </header>
 
@@ -163,7 +220,7 @@
                         
                         <p>Back in those days, when I was searching for a job at one of the Fortune Top 10 companies, I wish I was aware of the mistakes that I was doing before asking for a job referral. So I decided to write this blog post on what I learned from my past experience.</p>
 
-                        <h4>#1 - Build up your portfolio first</h4>
+                        <h4 class="reveal">#1 - Build up your portfolio first</h4>
                         
                         <p>Your LinkedIn profile should have crisp details and all the information needed for a viewer <strong>at first glance</strong>. You need to have a cover pic that describes the kind of skills you possess or at least gives a positive impression.</p>
                         
@@ -171,7 +228,7 @@
                         
                         <p>Attachments play a big role too. Make sure to attach your CV in your profile's featured section and that the viewer is able to download it if needed.</p>
 
-                        <h4>#2 - GitHub repositories are noticed</h4>
+                        <h4 class="reveal">#2 - GitHub repositories are noticed</h4>
                         
                         <p>Software developers sometimes ask for referrals but forget to put a link to their GitHub profile in the Resume. Your GitHub profile reflects your enthusiasm and involvement in software development.</p>
                         
@@ -179,19 +236,19 @@
                             <em>As an interviewer myself, when I get a resume from my HR, the <strong>first thing I do is check the first GitHub repository</strong> in the profile and see if their coding style is good and if they have added proper configuration like linters and pre-commit hooks.</em>
                         </div>
 
-                        <h4>#3 - Know your referring buddy better</h4>
+                        <h4 class="reveal">#3 - Know your referring buddy better</h4>
                         
                         <p>If you are randomly texting someone and attaching your CV to the chat, 9/10 times you won't get a reply because there are many people like you doing the same. They have work to do and they are doing their best to help few people.</p>
                         
                         <p>Before asking for a referral, please <strong>get to know the person</strong>. Look at their posts and try to have a casual conversation and tell them that you like their work. By directly jumping to the referral topic, it shows that you only care for what you want.</p>
 
-                        <h4>#4 - Bring quantitative points & facts</h4>
+                        <h4 class="reveal">#4 - Bring quantitative points &amp; facts</h4>
                         
                         <p>As much as your profile, your approach, and words are important, the facts that you bring along have a significant impact on the impression. Include a demo of a recent project you made, the number of open-source contributions, your Stack Overflow points, or the number of articles you have published.</p>
                         
                         <p><strong>Hacker Rank, LeetCode scores are also valuable.</strong></p>
 
-                        <h4>#5 - Don't apply on the company career page</h4>
+                        <h4 class="reveal">#5 - Don't apply on the company career page</h4>
                         
                         <p>When employees refer a profile, it gets a <strong>higher priority</strong> than profiles uploaded on career page by job seekers. But when the employee tries to refer you, and the CV already exists in the system, many companies don't accept duplicate entries.</p>
                         
@@ -246,6 +303,17 @@
         });
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
     </script>
 </body>
 

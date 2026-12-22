@@ -58,7 +58,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
@@ -486,6 +486,61 @@
         .back-to-top.visible { opacity: 1; visibility: visible; }
         .back-to-top:hover { transform: translateY(-4px); background: var(--color-accent-hover); }
     </style>
+
+    <style>
+        /* ================= Article design system (matches latest articles) ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .g-sky { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+        .g-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .g-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+        .g-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+        .g-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+        .g-slate { background: linear-gradient(135deg, #94a3b8, #475569); }
+
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+        .article-prose .highlight-box { border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(139, 92, 246, 0.06)); font-family: var(--font-serif); font-style: italic; font-size: 1.12em; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+        .article-prose .conclusion { position: relative; overflow: hidden; border: none; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.25), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); color: #f8fafc; box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .article-prose .conclusion p { margin-bottom: 0.9em; }
+        .article-prose .conclusion p:last-child { margin-bottom: 0; }
+        .article-prose .conclusion strong { color: #67e8f9; }
+
+        .reading-progress { background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/articles-rail.css" />
@@ -507,7 +562,8 @@
                 <div class="article-body">
                     <header class="article-header">
                         <span class="article-category">Interview Tips</span>
-                        <h1 class="article-title">5 Essential Tips Before Your Next Zoom Interview</h1>
+                        <h1 class="article-title">5 Essential Tips Before Your <span class="title-hl">Next Zoom Interview</span></h1>
+                        <p class="standfirst">I've sat on both sides of the Zoom interview table &mdash; candidate and interviewer. Here's what actually moves the needle when the interview happens over video.</p>
                         <div class="article-meta">
                             <div class="article-meta-item">
                                 <i class="fas fa-user"></i>
@@ -516,6 +572,10 @@
                             <div class="article-meta-item">
                                 <i class="fas fa-clock"></i>
                                 <span>10 min read</span>
+                            </div>
+                            <div class="article-meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Jan 2024</span>
                             </div>
                         </div>
                     </header>
@@ -531,25 +591,25 @@
                             <em>Speaking of expressing what you are thinking, when the interviewer presents you with a problem, you should <strong>never ever jump directly to coding</strong>. You should first explain your approach to the problem and give a pause, then wait till you get an acknowledgement from the interviewer.</em>
                         </div>
 
-                        <h4>#1. Join the call on time and turn the Webcam ON</h4>
+                        <h4 class="reveal">#1. Join the call on time and turn the Webcam ON</h4>
                         
                         <p>There are high chances that the HR is probably arranging the zoom interview for you as a host and they might start breakout rooms as candidates join one by one on the interview drive day. Make sure you <strong>turn the Webcam ON</strong>. By doing so, you get immediately noticed as most candidates and interviewers will not turn it on.</p>
                         
                         <p>Before turning it ON, choose a place where light is directed towards your face (sit in front of a window). Most laptop webcams are bad, so proper lighting is your only option here. And please make sure you have a good microphone. Having either a gaming headset or an external mic is incredibly useful.</p>
 
-                        <h4>#2. Keep your favourite code editor handy</h4>
+                        <h4 class="reveal">#2. Keep your favourite code editor handy</h4>
                         
                         <p>Few companies will prefer an online code editor like CodeSandbox or CoderPad. However, many companies and interviewers don't prefer it. The interviewer may ask you to open in your local machine due to VPN issues, blocked websites or maybe they want to see how you set up the coding environment.</p>
                         
                         <p><strong>Time is money</strong> when it comes to interviews. The faster you write code and arrive at solutions, the higher your chances to get selected. You will be fast in the code editor you use daily due to muscle memory. Ask the interviewer if you can use your local editor to write code.</p>
 
-                        <h4>#3. Keep a sample project bootstrap ready</h4>
+                        <h4 class="reveal">#3. Keep a sample project bootstrap ready</h4>
                         
                         <p>The last thing you want is getting stuck in setting up a sample project during the interview. Even today, when I am taking interviews, I still see candidates starting from scratch. It would have easily saved 10 minutes if a sample bootstrap was already ready.</p>
                         
                         <p>Keep a sample React project (a blank create-react-app) and make sure Node is installed. Also, <strong>install all the dependencies</strong> beforehand. Don't waste time during the interview installing packages.</p>
 
-                        <h4>#4. Environment setup is crucial</h4>
+                        <h4 class="reveal">#4. Environment setup is crucial</h4>
                         
                         <p>Before the zoom interview starts, make sure you have done the following:</p>
                         
@@ -566,7 +626,7 @@
                             <li>Make sure your hands are visible in webcam for appropriate body language</li>
                         </ol>
 
-                        <h4>#5. First the approach, then the code</h4>
+                        <h4 class="reveal">#5. First the approach, then the code</h4>
                         
                         <p>In the zoom call, after the interviewer presents you the problem, carefully read the problem and start asking questions back if something is not clear. <strong>Don't jump into coding</strong>. Break the problem into understandable statements and clarify your doubts.</p>
                         
@@ -637,6 +697,17 @@
         }
 
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
     </script>
 </body>
 
