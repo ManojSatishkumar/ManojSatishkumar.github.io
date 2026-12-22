@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="A glowing open book of code with an AI robot on one side generating lines of code, and an engineer on the other side reading and understanding it">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1224"/>
+      <stop offset="0.55" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0b1224"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.2" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.85" r="0.5">
+      <stop offset="0" stop-color="#ec4899" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="0.55" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glowA)"/>
+  <rect width="1200" height="630" fill="url(#glowB)"/>
+
+  <!-- faint code rain in the background -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#94a3b8" opacity="0.16">
+    <text x="40" y="80">const insight = await read(code);</text>
+    <text x="700" y="60">for (let file of repo) understand(file);</text>
+    <text x="60" y="560">return judgement;</text>
+    <text x="760" y="590">while (alive) { read(); }</text>
+    <text x="60" y="360">git blame history.log</text>
+    <text x="900" y="330">review.diff</text>
+  </g>
+
+  <!-- Left: AI robot producing code -->
+  <g transform="translate(30,180)">
+    <rect x="0" y="40" width="200" height="150" rx="28" fill="#111c3a" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="60" cy="105" r="16" fill="#22d3ee"/>
+    <circle cx="140" cy="105" r="16" fill="#22d3ee"/>
+    <rect x="70" y="150" width="60" height="10" rx="5" fill="#334155"/>
+    <line x1="100" y1="40" x2="100" y2="12" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="100" cy="8" r="8" fill="#8b5cf6"/>
+    <!-- streaming code lines from robot -->
+    <g font-family="ui-monospace, Menlo, monospace" font-size="14">
+      <rect x="220" y="46" width="150" height="24" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="230" y="63" fill="#38bdf8">AI.write();</text>
+      <rect x="236" y="84" width="150" height="24" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-opacity="0.5"/>
+      <text x="246" y="101" fill="#a78bfa">AI.write();</text>
+      <rect x="220" y="122" width="150" height="24" rx="8" fill="#0f172a" stroke="#ec4899" stroke-opacity="0.5"/>
+      <text x="230" y="139" fill="#f472b6">AI.write();</text>
+    </g>
+  </g>
+
+  <!-- Center: the open book of code -->
+  <g transform="translate(450,190)">
+    <path d="M170 20 C 120 -5 40 -5 0 25 L 0 250 C 40 220 120 220 170 245 C 220 220 300 220 340 250 L 340 25 C 300 -5 220 -5 170 20 Z" fill="url(#page)" stroke="url(#brand)" stroke-width="4"/>
+    <line x1="170" y1="20" x2="170" y2="245" stroke="#cbd5e1" stroke-width="3"/>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#334155">
+      <text x="24" y="60">function understand() {</text>
+      <text x="44" y="86">return notTyping;</text>
+      <text x="24" y="112">}</text>
+      <text x="196" y="60">// reading &gt; writing</text>
+      <text x="196" y="86">judge(diff);</text>
+      <text x="196" y="112">approve();</text>
+    </g>
+    <!-- glow around the book -->
+    <ellipse cx="170" cy="270" rx="220" ry="26" fill="#8b5cf6" opacity="0.25"/>
+  </g>
+
+  <!-- Right: engineer reading -->
+  <g transform="translate(990,180)">
+    <circle cx="80" cy="70" r="42" fill="#1e293b" stroke="#f472b6" stroke-width="3"/>
+    <circle cx="66" cy="66" r="6" fill="#f8fafc"/>
+    <circle cx="94" cy="66" r="6" fill="#f8fafc"/>
+    <path d="M64 86 q16 12 32 0" stroke="#f8fafc" stroke-width="3" fill="none"/>
+    <path d="M20 200 q60 -70 120 0 Z" fill="#1e293b" stroke="#f472b6" stroke-width="3"/>
+    <!-- glasses -->
+    <circle cx="66" cy="66" r="14" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="94" cy="66" r="14" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="80" y1="66" x2="80" y2="66" stroke="#fbbf24"/>
+  </g>
+
+  <!-- Title -->
+  <g>
+    <text x="600" y="520" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="54" font-weight="700" fill="#f8fafc">Reading beats typing</text>
+    <text x="600" y="575" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="6" fill="#67e8f9">IN THE AGE OF AI-GENERATED CODE</text>
+    <rect x="420" y="595" width="360" height="6" rx="3" fill="url(#brand)"/>
+  </g>
+</svg>

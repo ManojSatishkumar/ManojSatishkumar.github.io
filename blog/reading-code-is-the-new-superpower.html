@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Code Is the New Superpower. In the Age of AI-Generated Code, Understanding Beats Typing. | Manoj's Blog</title>
+    <meta name="description" content="AI can write code faster than you ever could. So the most valuable engineers are the ones who read the fastest. A practical, honest guide to why reading code is the new superpower, and how to train yourself into an engineer who understands more than they type." />
+    <meta name="keywords" content="Reading Code, AI-Assisted Coding, Code Review, Software Engineering, Engineering Judgement, AI Agents, Technical Debt, Code Reading, Learning to Code, Manoj Satishkumar" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" />
+    <meta name="author" content="Manoj Satishkumar" />
+    <meta name="publisher" content="Manoj Satishkumar" />
+    <meta property="og:title" content="Reading Code Is the New Superpower" />
+    <meta property="og:description" content="AI writes code faster than you ever could. The engineers who win understand more than they type. A practical guide to the reading-first engineering skill set." />
+    <meta property="og:url" content="https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" />
+    <meta property="og:site_name" content="manojsatishkumar.com" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://manojsatishkumar.com/images/blogs/reading-over-writing.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="article:author" content="https://manojsatishkumar.com" />
+    <meta property="article:publisher" content="https://manojsatishkumar.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reading Code Is the New Superpower" />
+    <meta name="twitter:description" content="In the age of AI-generated code, the engineers who win understand more than they type. A practical guide to the reading-first skill set." />
+    <meta name="twitter:site" content="@MSK_Web_Manoj" />
+    <meta name="twitter:image" content="https://manojsatishkumar.com/images/blogs/reading-over-writing.svg" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Reading Code Is the New Superpower. In the Age of AI-Generated Code, Understanding Beats Typing.",
+        "image": "https://manojsatishkumar.com/images/blogs/reading-over-writing.svg",
+        "author": { "@type": "Person", "name": "Manoj Satishkumar" },
+        "publisher": { "@type": "Organization", "name": "manojsatishkumar.com", "logo": { "@type": "ImageObject", "url": "https://manojsatishkumar.com/images/thumbnail.jpg" } },
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "description": "AI can write code faster than you ever could. So the most valuable engineers are the ones who read the fastest. A practical guide to the reading-first engineering skill set."
+    }
+    </script>
+
+    <link rel="shortcut icon" href="/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        :root { --color-bg: #faf9f7; --color-surface: #ffffff; --color-text: #1a1a2e; --color-text-muted: #64748b; --color-accent: #0ea5e9; --color-accent-hover: #0284c7; --color-border: #e2e8f0; --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1); --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1); --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; } html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        .nav-spacer { height: 80px; }
+        .blog-layout { display: grid; grid-template-columns: 350px 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+        .author-sidebar { position: sticky; top: 100px; height: fit-content; }
+        .article-container { min-width: 0; }
+        .article-content { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--color-border); overflow: hidden; animation: fadeInUp 0.6s ease-out; }
+        .article-hero { width: 100%; aspect-ratio: 1200/630; object-fit: cover; display: block; }
+        .article-body { padding: 40px; }
+        .article-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); }
+        .article-category { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-accent); background: rgba(14, 165, 233, 0.1); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+        .article-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--color-text-muted); font-size: 0.9rem; }
+        .article-meta-item { display: flex; align-items: center; gap: 6px; }
+        .article-prose { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.85; }
+        .article-prose p { margin-bottom: 1.4em; }
+        .article-prose strong { font-weight: 600; }
+        .article-prose em { font-style: italic; }
+        .article-prose a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+        .article-prose h2 { font-family: var(--font-sans); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 0.8em; color: var(--color-text); }
+        .share-strip { display: flex; align-items: center; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+        .share-strip-label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-muted); }
+        .share-strip a { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-bg); color: var(--color-text-muted); border: 1px solid var(--color-border); transition: all 0.2s; }
+        .share-strip a:hover { background: var(--color-accent); color: white; border-color: var(--color-accent); }
+        @media (max-width: 900px) { .blog-layout { grid-template-columns: 1fr; padding: 20px 16px; gap: 0; } .author-sidebar { display: none; } .nav-spacer { height: 60px; } .article-body { padding: 24px; } .article-title { font-size: 1.75rem; } .article-prose { font-size: 1.05rem; } .article-prose h2 { font-size: 1.5rem; } }
+        @media (max-width: 480px) { .article-body { padding: 20px 16px; } .article-title { font-size: 1.5rem; } .article-prose { font-size: 1rem; } .share-strip { flex-wrap: wrap; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .reading-progress { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); z-index: 9999; }
+        .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transition: all 0.3s; cursor: pointer; z-index: 100; border: none; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+    </style>
+
+    <style>
+        /* ================= Article-specific design ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --code-bg: #0b1224;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --code-bg: #070c1a;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .g-sky { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+        .g-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .g-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+        .g-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+        .g-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+        .g-slate { background: linear-gradient(135deg, #94a3b8, #475569); }
+
+        /* Sections */
+        .article-prose section { margin-top: 3.4em; scroll-margin-top: 96px; }
+        .section-kicker { display: inline-flex; align-items: center; gap: 0.6em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.7em; }
+        .section-kicker::before { content: ""; width: 26px; height: 2px; background: var(--grad-brand); border-radius: 2px; }
+        .article-prose h3.sub { font-family: var(--font-sans); font-size: 1.15rem; font-weight: 800; color: var(--ink-strong); margin: 1.6em 0 0.6em; }
+
+        /* Opening */
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .article-prose .punchline { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.3; text-align: center; margin: 1.2em 0 1.4em; color: var(--ink-strong); }
+        .punchline span { background: linear-gradient(transparent 60%, rgba(236, 72, 153, 0.25) 60%); padding: 0 0.1em; }
+
+        .debate { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0.4em 0 1.6em; }
+        .debate-bubble { position: relative; padding: 1em 1.1em 1.1em; border-radius: 18px 18px 18px 6px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); font-size: 0.98rem; font-weight: 600; line-height: 1.45; color: var(--ink-strong); }
+        .debate-who { display: flex; align-items: center; gap: 8px; margin-bottom: 0.5em; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
+        .debate-who i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 0.7rem; }
+
+        .statement { font-family: var(--font-sans); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; line-height: 1.25; margin: 0.4em 0 1em; color: var(--ink-strong); }
+        .statement span { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        .evolve { display: grid; grid-template-columns: 1fr auto 1.4fr; align-items: center; gap: 14px; margin: 1.6em 0; }
+        .evolve-card { padding: 1.2em 1.3em; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .evolve-card--new { border-color: rgba(139, 92, 246, 0.45); background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), transparent 60%), var(--color-surface); }
+        .evolve-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.6em; }
+        .evolve-card--new .evolve-label { color: var(--c-violet); }
+        .evolve-what { font-weight: 800; font-size: 1.05rem; line-height: 1.3; color: var(--ink-strong); }
+        .evolve-sub { margin-top: 0.4em; font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted); }
+        .evolve-arrow { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--grad-brand); box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35); }
+        .evolve-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.7em; }
+        .evolve-chips span { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--c-violet); background: color-mix(in srgb, var(--c-violet) 10%, transparent); border: 1px solid color-mix(in srgb, var(--c-violet) 25%, transparent); }
+
+        .tldr { border: 1px solid var(--color-border); border-radius: 18px; padding: 1.4em 1.6em; margin: 1.6em 0 1em; background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(139, 92, 246, 0.08)); }
+        .tldr-label { display: flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.9em; }
+        .article-prose .tldr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75em; }
+        .article-prose .tldr li { display: flex; gap: 0.8em; margin: 0; font-size: 1rem; line-height: 1.6; }
+        .tldr li i { color: var(--c-sky); margin-top: 0.32em; }
+
+        /* Table of contents */
+        .toc { margin: 1.6em 0 0; padding: 1.3em 1.4em 1.4em; border-radius: 20px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .toc-head { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-bottom: 0.9em; }
+        .toc-title { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); }
+        .toc-note { font-size: 0.85rem; color: var(--color-text-muted); }
+        .article-prose .toc ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 18px; }
+        .article-prose .toc li { margin: 0; }
+        .article-prose .toc a { display: flex; align-items: baseline; gap: 10px; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; font-size: 0.95rem; line-height: 1.4; font-weight: 500; color: var(--ink-strong); text-decoration: none; transition: background 0.2s, color 0.2s; }
+        .article-prose .toc a:hover { background: rgba(139, 92, 246, 0.08); color: var(--c-violet); }
+        .toc-num { flex-shrink: 0; width: 1.8em; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--c-violet); }
+
+        /* Workflow comparison */
+        .flows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.6em 0; }
+        .flow { border-radius: 20px; padding: 1.3em 1.3em 1.4em; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .flow--new { border-color: rgba(139, 92, 246, 0.45); background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), transparent 40%), var(--color-surface); }
+        .flow-head { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+        .flow-badge { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 1.05rem; flex-shrink: 0; }
+        .flow-name { font-weight: 800; font-size: 1.05rem; line-height: 1.2; color: var(--ink-strong); }
+        .flow-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); letter-spacing: 0.04em; }
+        .article-prose .flow ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5em; counter-reset: fstep; }
+        .article-prose .flow li { margin: 0; display: grid; grid-template-columns: 26px 1fr; gap: 0.6em; font-size: 0.94rem; line-height: 1.45; counter-increment: fstep; }
+        .flow li::before { content: counter(fstep); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--color-text-muted); background: rgba(148, 163, 184, 0.16); margin-top: 0.12em; }
+        .flow--new li::before { color: #fff; background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .pullquote i { display: block; margin-bottom: 0.3em; font-size: 1.4rem; color: var(--c-violet); opacity: 0.7; }
+
+        /* Tiles */
+        .fundamentals { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 1em 0 1.6em; }
+        .fundamental { display: flex; align-items: center; gap: 12px; padding: 0.9em 1em; border-radius: 14px; border: 1px solid var(--color-border); background: var(--color-surface); font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+        .fundamental i { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; color: #fff; font-size: 0.95rem; }
+
+        .judgement-q { margin: 1.4em 0 1.6em; border-radius: 18px; overflow: hidden; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .jq-top { display: flex; align-items: center; gap: 10px; padding: 0.9em 1.2em; background: var(--code-bg); color: #e2e8f0; font-family: var(--font-mono); font-size: 0.85rem; }
+        .jq-top i { color: #34d399; }
+        .jq-top .tk-t { color: #f9a8d4; }
+        .jq-time { margin-left: auto; color: #94a3b8; font-size: 0.76rem; }
+        .article-prose .jq-list { list-style: none; padding: 1em 1.2em 1.1em; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; }
+        .article-prose .jq-list li { margin: 0; display: flex; gap: 0.6em; font-size: 0.96rem; line-height: 1.5; color: var(--ink-strong); }
+        .jq-list li i { color: var(--c-amber); margin-top: 0.3em; }
+        .jq-foot { padding: 0.8em 1.2em; border-top: 1px dashed var(--color-border); font-weight: 700; font-size: 0.98rem; color: var(--c-violet); }
+
+        /* Candidates */
+        .candidates { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 14px; margin: 1.8em 0; }
+        .candidate { border-radius: 20px; padding: 1.4em 1.4em 1.5em; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .candidate--a { border-color: rgba(139, 92, 246, 0.45); background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), transparent 40%), var(--color-surface); }
+        .candidate-head { display: flex; align-items: center; gap: 0.8em; margin-bottom: 1em; }
+        .candidate-avatar { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .candidate-name { font-weight: 800; font-size: 1.1rem; line-height: 1.2; color: var(--ink-strong); }
+        .candidate-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); letter-spacing: 0.04em; }
+        .article-prose .candidate ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6em; }
+        .article-prose .candidate li { margin: 0; display: flex; gap: 0.7em; font-size: 0.96rem; line-height: 1.5; }
+        .candidate--a li i { color: var(--c-violet); margin-top: 0.3em; }
+        .candidate--b li i { color: var(--color-text-muted); margin-top: 0.3em; }
+        .candidate-note { margin-top: 1em; padding-top: 0.9em; border-top: 1px dashed var(--color-border); font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted); }
+        .vs { align-self: center; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; color: #fff; background: var(--grad-brand); box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35); }
+
+        .manifesto { position: relative; overflow: hidden; margin: 2em 0; padding: 2.2em 2em; border-radius: 24px; text-align: center; color: #f8fafc; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.35), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.35), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .manifesto-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #67e8f9; margin-bottom: 0.8em; }
+        .article-prose .manifesto p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 500; line-height: 1.45; }
+        .manifesto strong { font-weight: 700; color: #67e8f9; }
+        .manifesto em { font-style: italic; color: #f9a8d4; }
+
+        /* Junior engineers */
+        .caveat { margin: 1.8em 0; padding: 1.4em 1.5em; border-radius: 18px; border: 1px solid rgba(244, 63, 94, 0.25); background: linear-gradient(135deg, rgba(244, 63, 94, 0.07), rgba(245, 158, 11, 0.07)); }
+        .article-prose .caveat p { margin: 0 0 0.9em; }
+        .article-prose .caveat p:last-child { margin-bottom: 0; }
+        .caveat-title { display: flex; align-items: center; gap: 0.6em; font-weight: 700; color: var(--c-rose); }
+        .failure-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .failure-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-border); font-size: 0.88rem; font-weight: 500; line-height: 1.35; }
+        .failure-chip i { color: var(--c-rose); }
+
+        .bug-chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 1.4em 0 1.6em; padding: 1.1em; border-radius: 18px; border: 2px dashed color-mix(in srgb, var(--c-rose) 35%, transparent); }
+        .bug-step { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-border); font-size: 0.92rem; font-weight: 600; color: var(--ink-strong); box-shadow: var(--shadow-md); }
+        .bug-step i { color: var(--c-rose); }
+        .bug-step--ask i { color: var(--c-violet); }
+        .bug-arrow { color: var(--color-text-muted); }
+        .bug-many { display: inline-flex; gap: 6px; }
+        .bug-many i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #fb7185, #e11d48); font-size: 0.85rem; }
+
+        .path-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 1.4em 0; }
+        .path-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; color: #fff; box-shadow: var(--shadow-md); }
+        .path-arrow { color: var(--color-text-muted); }
+
+        .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 1.6em 0; position: relative; }
+        .stage { --stage: var(--c-emerald); position: relative; display: flex; flex-direction: column; border-radius: 20px; padding: 1.3em 1.2em 1.3em; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; }
+        .stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--stage); }
+        .stage--sky { --stage: var(--c-sky); }
+        .stage--violet { --stage: var(--c-violet); }
+        .stage-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stage); }
+        .stage-title { margin: 0.3em 0 0.8em; font-weight: 800; font-size: 1.05rem; line-height: 1.3; color: var(--ink-strong); }
+        .article-prose .stage ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45em; }
+        .article-prose .stage li { margin: 0; display: flex; gap: 0.55em; font-size: 0.9rem; line-height: 1.45; }
+        .stage li i { color: var(--stage); margin-top: 0.3em; font-size: 0.75em; }
+        .stage-note { margin-top: auto; padding-top: 0.9em; font-size: 0.86rem; line-height: 1.5; font-style: italic; color: var(--color-text-muted); }
+
+        /* Pillars */
+        .pillar { --pillar: var(--c-sky); position: relative; margin: 1.6em 0; padding: 1.6em 1.6em 1.5em; border-radius: 22px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; }
+        .pillar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--pillar); }
+        .pillar--violet { --pillar: var(--c-violet); }
+        .pillar--amber { --pillar: var(--c-amber); }
+        .pillar--rose { --pillar: var(--c-rose); }
+        .pillar--emerald { --pillar: var(--c-emerald); }
+        .pillar-head { display: flex; align-items: center; gap: 0.9em; margin-bottom: 0.9em; }
+        .pillar-num { font-family: var(--font-mono); font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--pillar); opacity: 0.9; }
+        .pillar-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 1.15rem; flex-shrink: 0; }
+        .article-prose .pillar-title { margin: 0; font-family: var(--font-sans); font-size: 1.3rem; font-weight: 800; line-height: 1.25; color: var(--ink-strong); }
+        .article-prose .pillar p { margin-bottom: 0.9em; }
+        .article-prose .pillar p:last-child { margin-bottom: 0; }
+        .insight { display: flex; gap: 0.8em; align-items: flex-start; margin-top: 1em; padding: 0.9em 1.1em; border-radius: 14px; background: rgba(148, 163, 184, 0.1); font-size: 0.98rem; line-height: 1.6; }
+        .insight i { color: var(--pillar, var(--c-violet)); margin-top: 0.3em; }
+        .concept-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.4em 0 1em; }
+        .concept-chip { padding: 5px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: var(--pillar, var(--c-violet)); background: color-mix(in srgb, var(--pillar, var(--c-violet)) 12%, transparent); border: 1px solid color-mix(in srgb, var(--pillar, var(--c-violet)) 30%, transparent); }
+
+        /* Prompts */
+        .prompt { margin: 1em 0 1.2em; border-radius: 16px; overflow: hidden; background: var(--code-bg); border: 1px solid rgba(148, 163, 184, 0.2); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2); }
+        .prompt-bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 16px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+        .prompt-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #67e8f9; }
+        .prompt-copy { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.3); background: transparent; color: #cbd5e1; font-family: var(--font-sans); font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+        .prompt-copy:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+        .prompt-copy.copied { border-color: #34d399; color: #6ee7b7; }
+        .prompt-copy:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+        .article-prose .prompt-text { margin: 0; padding: 1em 1.2em 1.1em; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.7; color: #e2e8f0; white-space: pre-wrap; font-variant-ligatures: none; }
+        .prompt-text .sign { color: #22d3ee; font-weight: 700; margin-right: 0.4em; user-select: none; }
+
+        .prompt-vs { display: grid; gap: 10px; margin: 1em 0 1.2em; }
+        .pv-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; padding: 0.9em 1.1em; border-radius: 14px; border: 1px solid; font-size: 0.95rem; line-height: 1.6; }
+        .pv-row--bad { border-color: color-mix(in srgb, var(--c-rose) 30%, transparent); background: color-mix(in srgb, var(--c-rose) 6%, transparent); }
+        .pv-row--good { border-color: color-mix(in srgb, var(--c-emerald) 35%, transparent); background: color-mix(in srgb, var(--c-emerald) 7%, transparent); }
+        .pv-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 0.25em; }
+        .pv-row--bad .pv-tag { color: var(--c-rose); }
+        .pv-row--good .pv-tag { color: var(--c-emerald); }
+        .pv-text { font-family: var(--font-mono); font-size: 0.86rem; color: var(--ink-strong); }
+
+        .article-prose .checklist { list-style: none; padding: 0; margin: 0.6em 0 1em; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+        .article-prose .checklist li { margin: 0; display: flex; gap: 0.7em; font-size: 0.97rem; line-height: 1.5; }
+        .checklist li i { color: var(--pillar, var(--c-violet)); margin-top: 0.3em; }
+
+        .chip-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 1em 0 1.1em; }
+        .chip-card { display: flex; flex-direction: column; gap: 8px; padding: 0.9em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--pillar, var(--c-violet)) 28%, transparent); background: color-mix(in srgb, var(--pillar, var(--c-violet)) 6%, transparent); font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--ink-strong); }
+        .chip-card i { font-size: 1.05rem; color: var(--pillar, var(--c-violet)); }
+
+        .file-card { margin: 1.2em 0; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; }
+        .file-tab { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--color-border); background: rgba(148, 163, 184, 0.08); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--ink-strong); }
+        .file-tab i { color: var(--c-emerald); }
+        .article-prose .file-lines { list-style: none; margin: 0; padding: 0.8em 0; font-family: var(--font-mono); font-size: 0.84rem; counter-reset: fl; }
+        .article-prose .file-lines li { margin: 0; display: grid; grid-template-columns: 44px 1fr; line-height: 1.85; color: var(--ink-strong); counter-increment: fl; }
+        .file-lines li::before { content: counter(fl); text-align: right; padding-right: 14px; color: var(--color-text-muted); opacity: 0.6; }
+        .file-lines .md-h { color: var(--c-violet); font-weight: 700; }
+
+        /* Models */
+        .models { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin: 1.6em 0; }
+        .model { grid-column: span 2; }
+        .model:nth-child(n+4) { grid-column: span 3; }
+        @media (max-width: 1100px) { .models { grid-template-columns: repeat(2, minmax(0, 1fr)); } .model, .model:nth-child(n+4) { grid-column: span 1; } .model:last-child { grid-column: 1 / -1; } }
+        @media (max-width: 600px) { .models { grid-template-columns: minmax(0, 1fr); } }
+        .model { --model: var(--c-sky); position: relative; display: flex; flex-direction: column; padding: 1.3em 1.2em 1.2em; border-radius: 20px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; }
+        .model::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--model) 22%, transparent), transparent 70%); pointer-events: none; }
+        .model--violet { --model: var(--c-violet); } .model--amber { --model: var(--c-amber); } .model--rose { --model: var(--c-rose); } .model--emerald { --model: var(--c-emerald); }
+        .model-top { display: flex; align-items: center; gap: 12px; margin-bottom: 0.7em; }
+        .model-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 1.05rem; flex-shrink: 0; }
+        .model-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--model); }
+        .model-name { font-weight: 800; font-size: 1.05rem; line-height: 1.25; color: var(--ink-strong); }
+        .model-desc { font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted); margin-bottom: 0.8em; }
+        .model-use { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5em; }
+        .model-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .model-chips span { padding: 3px 9px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; line-height: 1.4; color: var(--ink-strong); background: color-mix(in srgb, var(--model) 9%, transparent); border: 1px solid color-mix(in srgb, var(--model) 22%, transparent); }
+        .model-tip { margin-top: auto; padding-top: 0.9em; display: flex; gap: 0.5em; font-size: 0.84rem; line-height: 1.5; color: var(--color-text-muted); }
+        .model-tip i { color: var(--model); margin-top: 0.25em; }
+
+        /* Agents */
+        .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.6em 0; }
+        .mode { border-radius: 20px; padding: 1.3em 1.3em 1.4em; border: 1px solid var(--color-border); background: var(--color-surface); }
+        .mode--agent { border-color: rgba(139, 92, 246, 0.45); background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), transparent 45%), var(--color-surface); }
+        .mode-name { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: var(--ink-strong); margin-bottom: 0.9em; }
+        .mode-name i { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #fff; font-size: 0.9rem; }
+        .mode-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .mode-steps span { padding: 6px 11px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; background: rgba(148, 163, 184, 0.14); color: var(--ink-strong); }
+        .mode--agent .mode-steps span { background: color-mix(in srgb, var(--c-violet) 12%, transparent); }
+        .mode-steps i { color: var(--color-text-muted); font-size: 0.7rem; }
+        .mode-foot { margin-top: 0.9em; font-size: 0.88rem; line-height: 1.5; color: var(--color-text-muted); }
+
+        .ai-console { margin: 1.8em 0; border-radius: 18px; overflow: hidden; background: var(--code-bg); border: 1px solid rgba(148, 163, 184, 0.18); box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25); }
+        .console-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+        .console-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot.r { background: #f87171; } .dot.y { background: #fbbf24; } .dot.g { background: #34d399; }
+        .console-title { margin-left: auto; margin-right: auto; font-family: var(--font-mono); font-size: 0.78rem; color: #94a3b8; }
+        .console-body { padding: 1.3em 1.5em 1.5em; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.7; font-variant-ligatures: none; }
+        .console-prompt { color: #e2e8f0; margin-bottom: 1em; }
+        .console-prompt .sign { color: #22d3ee; font-weight: 700; margin-right: 0.5em; }
+        .article-prose .agent-log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35em; }
+        .article-prose .agent-log li { margin: 0; display: grid; grid-template-columns: 20px 1fr auto; gap: 0.7em; color: #cbd5e1; }
+        .agent-log li i { margin-top: 0.38em; font-size: 0.8em; color: #34d399; }
+        .agent-log .t { color: #64748b; font-size: 0.78rem; }
+        .agent-log li.wait { margin-top: 0.4em; padding: 0.5em 0.7em; border-radius: 10px; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.35); color: #fef3c7; font-weight: 700; }
+        .agent-log li.wait i { color: #fbbf24; }
+
+        .guardrails { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 1em 0 1.4em; }
+        .guardrail { display: flex; align-items: center; gap: 10px; padding: 0.8em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c-emerald) 30%, transparent); background: color-mix(in srgb, var(--c-emerald) 6%, transparent); font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--ink-strong); }
+        .guardrail i { color: var(--c-emerald); font-size: 1rem; }
+
+        .agent-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 1em 0 1.2em; }
+        .agent-card { text-align: center; padding: 1em 0.8em 1.1em; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); font-size: 0.9rem; font-weight: 600; line-height: 1.4; color: var(--ink-strong); }
+        .agent-card i { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 0.6em; border-radius: 50%; color: #fff; font-size: 1rem; }
+        .agent-card span { display: block; margin-bottom: 0.2em; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
+
+        .trust-callout { display: flex; align-items: center; gap: 1em; margin: 1.4em 0; padding: 1em 1.2em; border-radius: 16px; background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(139, 92, 246, 0.1)); font-weight: 700; font-size: 1.08rem; line-height: 1.45; color: var(--ink-strong); }
+        .trust-callout i { font-size: 1.6rem; color: var(--c-rose); }
+        .trust-callout em { font-style: normal; color: var(--c-rose); }
+
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.6em 0 1.4em; }
+        .chip-row span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface); font-size: 0.88rem; font-weight: 600; color: var(--ink-strong); }
+        .chip-row i { color: var(--c-violet); }
+
+        /* Side-project loop */
+        .article-prose .loop { list-style: none; padding: 0; margin: 1.6em 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: loop; position: relative; }
+        .article-prose .loop li { position: relative; margin: 0; padding: 1em 1em 1.05em; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); font-size: 0.93rem; font-weight: 600; line-height: 1.4; color: var(--ink-strong); counter-increment: loop; }
+        .loop li::before { content: counter(loop); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 0.6em; border-radius: 50%; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--grad-brand); }
+        .loop-repeat { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -0.6em 0 1.6em; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--c-violet); }
+
+        /* Tokens */
+        .tips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 1.6em 0; }
+        .tip { position: relative; padding: 1.15em 1.2em 1.2em; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .tip--wide { grid-column: 1 / -1; }
+        .tip-head { display: flex; align-items: center; gap: 10px; margin-bottom: 0.5em; }
+        .tip-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--c-violet); }
+        .tip-head i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 0.85rem; flex-shrink: 0; }
+        .tip-title { font-weight: 800; font-size: 1rem; line-height: 1.3; color: var(--ink-strong); }
+        .article-prose .tip p { margin: 0 0 0.6em; font-size: 0.94rem; line-height: 1.6; }
+        .article-prose .tip p:last-child { margin-bottom: 0; }
+        .article-prose .tip .chip-row { margin: 0.4em 0 0; }
+        .article-prose .tip .chip-row span { font-size: 0.8rem; padding: 5px 10px; }
+        .article-prose .tip .prompt { margin: 0.6em 0 0; }
+
+        /* Presentations */
+        .exec-qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 1em 0 1.4em; }
+        .exec-q { display: flex; align-items: center; gap: 10px; padding: 0.85em 1em; border-radius: 14px; border: 1px solid var(--color-border); background: var(--color-surface); font-size: 0.94rem; font-weight: 600; line-height: 1.4; color: var(--ink-strong); }
+        .exec-q i { color: var(--c-sky); }
+        .slides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.6em 0; }
+        .slide { position: relative; aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: space-between; padding: 0.9em 1em; border-radius: 14px; color: #f8fafc; background: radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.5), transparent 50%), linear-gradient(150deg, #1e1b4b, #0b1224); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25); overflow: hidden; }
+        .slide:nth-child(2) { background: radial-gradient(circle at 85% 15%, rgba(244, 63, 94, 0.45), transparent 50%), linear-gradient(150deg, #2a1330, #0b1224); }
+        .slide:nth-child(3) { background: radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.45), transparent 50%), linear-gradient(150deg, #0b2b3b, #0b1224); }
+        .slide:nth-child(4) { background: radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.45), transparent 50%), linear-gradient(150deg, #0b2e25, #0b1224); }
+        .slide:nth-child(5) { background: radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.45), transparent 50%), linear-gradient(150deg, #2e2410, #0b1224); }
+        .slide:nth-child(6) { background: radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.45), transparent 50%), linear-gradient(150deg, #2b1033, #0b1224); }
+        .slide-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: rgba(248, 250, 252, 0.7); }
+        .slide-top i { font-size: 1.2rem; color: #fff; opacity: 0.9; }
+        .slide-title { font-weight: 800; font-size: 1.02rem; line-height: 1.2; }
+        .slide-sub { margin-top: 0.25em; font-size: 0.78rem; line-height: 1.35; color: rgba(226, 232, 240, 0.8); }
+
+        /* Cheatsheets */
+        .article-prose .steps { list-style: none; padding: 0; margin: 1.4em 0 1.8em; position: relative; counter-reset: step; }
+        .steps::before { content: ""; position: absolute; left: 23px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899); opacity: 0.6; }
+        .article-prose .steps > li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start; margin: 0 0 1.1em; counter-increment: step; }
+        .step-icon { position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--color-surface); border: 2px solid rgba(139, 92, 246, 0.5); color: var(--c-violet); font-size: 1rem; box-shadow: var(--shadow-md); }
+        .step-text { padding-top: 0.35em; font-size: 1rem; line-height: 1.6; min-width: 0; }
+        .step-label { display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+        .step-label::before { content: "Step " counter(step) " / "; }
+        .step-text strong { display: block; color: var(--ink-strong); }
+
+        .wallpaper { position: relative; margin: 1.6em 0; aspect-ratio: 16 / 10; padding: 1.4em; border-radius: 20px; color: #e2e8f0; background: radial-gradient(circle at 80% 10%, rgba(139, 92, 246, 0.45), transparent 45%), radial-gradient(circle at 10% 90%, rgba(34, 211, 238, 0.3), transparent 45%), linear-gradient(135deg, #070b1a, #141033 60%, #070b1a); box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); overflow: hidden; display: flex; flex-direction: column; }
+        .wp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-bottom: 1em; }
+
+        /* Reading ladder */
+        .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 1.6em 0; }
+        .rung { --rung: var(--c-sky); position: relative; display: flex; flex-direction: column; padding: 1.2em 1.1em; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; }
+        .rung::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--rung); }
+        .rung--violet { --rung: var(--c-violet); } .rung--amber { --rung: var(--c-amber); } .rung--rose { --rung: var(--c-rose); }
+        .rung-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rung); }
+        .rung-title { margin: 0.3em 0 0.6em; font-weight: 800; font-size: 1.02rem; line-height: 1.3; color: var(--ink-strong); }
+        .article-prose .rung ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4em; }
+        .article-prose .rung li { margin: 0; display: flex; gap: 0.5em; font-size: 0.88rem; line-height: 1.45; }
+        .rung li i { color: var(--rung); margin-top: 0.3em; font-size: 0.72em; }
+        .rung-note { margin-top: auto; padding-top: 0.8em; font-size: 0.84rem; font-style: italic; line-height: 1.5; color: var(--color-text-muted); }
+        @media (max-width: 1000px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .ladder { grid-template-columns: 1fr; } }
+
+        /* Diff card */
+        .diff-card { margin: 1.2em 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.2); background: var(--code-bg); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2); }
+        .diff-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(148, 163, 184, 0.14); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: #cbd5e1; }
+        .diff-head i { color: #fbbf24; }
+        .diff-head .diff-badge { margin-left: auto; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; color: #fef3c7; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.35); }
+        .article-prose .diff-body { margin: 0; padding: 1em 1.2em 1.1em; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.8; color: #e2e8f0; white-space: pre-wrap; font-variant-ligatures: none; }
+        .diff-body .del { color: #fda4af; } .diff-body .add { color: #86efac; } .diff-body .ctx { color: #94a3b8; } .diff-body .hunk { color: #67e8f9; font-weight: 700; }
+
+        /* Mistakes */
+        .mistakes { counter-reset: mk; list-style: none; padding: 0; margin: 1.2em 0 1.4em; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+        .mistakes li { counter-increment: mk; display: flex; gap: 0.8em; align-items: flex-start; padding: 0.9em 1em; border-radius: 14px; border: 1px solid rgba(244, 63, 94, 0.22); background: rgba(244, 63, 94, 0.05); font-size: 0.95rem; font-weight: 500; line-height: 1.5; color: var(--ink-strong); }
+        .mistakes li::before { content: counter(mk, decimal-leading-zero); flex-shrink: 0; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--c-rose); padding-top: 0.2em; }
+
+        .quality { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.6em 0 1.2em; }
+        .quality span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c-emerald) 35%, transparent); background: color-mix(in srgb, var(--c-emerald) 7%, transparent); font-size: 0.88rem; font-weight: 600; color: var(--ink-strong); }
+        .quality i { color: var(--c-emerald); }
+
+        /* Traits */
+        .future-traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 1em 0 1.4em; }
+        .trait { --tr: var(--c-violet); display: flex; align-items: center; gap: 10px; padding: 0.85em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--tr) 28%, transparent); background: color-mix(in srgb, var(--tr) 6%, transparent); font-size: 0.94rem; font-weight: 600; line-height: 1.4; color: var(--ink-strong); }
+        .trait i { color: var(--tr); }
+        .trait--star { --tr: var(--c-amber); border-color: color-mix(in srgb, var(--tr) 45%, transparent); background: color-mix(in srgb, var(--tr) 10%, transparent); }
+
+        /* Audience + final */
+        .audience { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.4em 0; }
+        .aud { display: flex; align-items: flex-start; gap: 10px; padding: 1em 1.1em; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); font-size: 0.92rem; line-height: 1.5; color: var(--color-text-muted); }
+        .aud i { margin-top: 0.2em; }
+        .aud-who { font-weight: 800; color: var(--ink-strong); }
+        .aud-what { font-size: 0.9rem; }
+
+        .final-q { margin: 2em 0 0.6em; padding: 2em 1.8em; border-radius: 22px; text-align: center; border: 1px solid var(--color-border); background: linear-gradient(180deg, rgba(14, 165, 233, 0.07), rgba(139, 92, 246, 0.07)), var(--color-surface); box-shadow: var(--shadow-md); }
+        .final-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.6em; }
+        .final-q p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; color: var(--ink-strong); margin: 0 0 1.2em; }
+        .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+        .cta:hover { transform: translateY(-1px); text-decoration: none; }
+        .cta--primary { color: #fff; background: var(--grad-brand); box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35); }
+        .cta--ghost { color: var(--ink-strong); border: 1px solid var(--color-border); background: var(--color-surface); }
+
+        /* Weekly reading plan */
+        .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 1.4em 0 1.6em; }
+        @media (max-width: 1000px) { .weeks { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .weeks { grid-template-columns: 1fr; } }
+        .week { --wk: var(--c-sky); display: flex; flex-direction: column; padding: 1.1em 1.05em 1.15em; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .week:nth-child(2) { --wk: var(--c-violet); } .week:nth-child(3) { --wk: var(--c-amber); } .week:nth-child(4) { --wk: var(--c-emerald); }
+        .week-top { display: flex; align-items: center; gap: 10px; margin-bottom: 0.6em; }
+        .week-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wk); white-space: nowrap; }
+        .week-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+        .week-bar span { display: block; height: 100%; border-radius: 999px; background: var(--wk); }
+        .week-title { font-weight: 800; font-size: 1rem; line-height: 1.3; color: var(--ink-strong); margin-bottom: 0.6em; }
+        .article-prose .week ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4em; }
+        .article-prose .week li { margin: 0; display: flex; gap: 0.5em; font-size: 0.88rem; line-height: 1.45; }
+        .week li i { color: var(--wk); margin-top: 0.3em; font-size: 0.72em; }
+        .week-note { margin-top: auto; padding-top: 0.7em; font-size: 0.84rem; font-style: italic; color: var(--color-text-muted); }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+
+        @media (max-width: 900px) { .flows, .modes, .tips { grid-template-columns: 1fr; } .candidates { grid-template-columns: 1fr; } .vs { justify-self: center; } .evolve { grid-template-columns: 1fr; } .evolve-arrow { justify-self: center; transform: rotate(90deg); } .article-prose .loop { grid-template-columns: 1fr; } .slides { grid-template-columns: 1fr; } .slide { aspect-ratio: auto; min-height: 120px; } }
+    </style>
+
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
+
+    <script src="/js/theme.js"></script>
+    <link href="/css/dark-mode.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/articles-rail.css" />
+    <script src="/js/articles-rail.js" defer></script>
+</head>
+
+<body>
+    <div class="reading-progress" id="reading-progress"></div>
+    <div id="desktop-nav-bar"></div>
+    <div class="nav-spacer"></div>
+
+    <div class="blog-layout has-rail">
+        <aside class="author-sidebar" id="author-sidebar"></aside>
+
+        <main class="article-container">
+            <article class="article-content">
+                <img src="/images/blogs/reading-over-writing.svg" alt="An AI robot streams endless lines of code on the left, an engineer with glasses reads on the right, and between them glows an open book made of code, above the words: reading beats typing in the age of AI-generated code." class="article-hero">
+
+                <div class="article-body">
+                    <header class="article-header">
+                        <span class="article-category">AI &amp; Engineering</span>
+                        <h1 class="article-title">Reading Code Is the New Superpower. <span class="title-hl">In the Age of AI-Generated Code, Understanding Beats Typing.</span></h1>
+                        <p class="standfirst">AI can write code faster than you ever could. It can write it in the language you don't know, in the framework you've never touched, at a speed no human keyboard can match. So the engineers who win this decade won't be the ones who type the fastest. They'll be the ones who read the deepest.</p>
+                        <div class="article-meta">
+                            <div class="article-meta-item"><i class="fas fa-user"></i><span>Manoj Satishkumar</span></div>
+                            <div class="article-meta-item"><i class="fas fa-clock"></i><span>16 min read</span></div>
+                            <div class="article-meta-item"><i class="fas fa-calendar"></i><span>22 Dec 2026</span></div>
+                        </div>
+                    </header>
+
+                    <div class="article-prose">
+
+                        <p class="lede">Here's an uncomfortable little truth nobody likes to say out loud: most of the code you wrote last year, you don't fully understand anymore.</p>
+
+                        <p>Not the code you loved, the clever functions you handcrafted at midnight. The other code. The boring code. The utility helpers, the API wrappers, the config plumbing, the migration scripts. Code you generated quickly, shipped quickly, and mentally filed under <em>someone else's problem</em>.</p>
+
+                        <p>And now AI writes even more of it. Sometimes most of it.</p>
+
+                        <div class="debate">
+                            <div class="debate-bubble reveal"><div class="debate-who"><i class="fas fa-keyboard g-sky" aria-hidden="true"></i>The old metric</div>&ldquo;Lines of code written.&rdquo;</div>
+                            <div class="debate-bubble reveal"><div class="debate-who"><i class="fas fa-gauge-high g-amber" aria-hidden="true"></i>The new metric</div>&ldquo;How fast can you ship?&rdquo;</div>
+                            <div class="debate-bubble reveal"><div class="debate-who"><i class="fas fa-book-open g-violet" aria-hidden="true"></i>The real metric</div>&ldquo;How much do you actually understand?&rdquo;</div>
+                        </div>
+
+                        <p>For thirty years, software engineering rewarded <strong>writers</strong>. People who could translate an idea into syntax, fast and accurately. That skill mattered. It still matters. But it stopped being the scarce skill the moment a machine got better at typing than you are.</p>
+
+                        <p>The scarce skill now is <strong>comprehension</strong>. Reading code. Understanding what it does, what it doesn't do, what it will do at 3am during an incident, and whether it should exist at all.</p>
+
+                        <p class="punchline"><span>Writing code is a skill AI has mostly commoditized. Reading code is the skill that appreciates in value.</span></p>
+
+                        <p>This article is about why that's true, what it means for your career, and how to train yourself into an engineer whose understanding runs far ahead of their keystrokes. It's a long read, deliberately. I want you to finish it with a habit, not just a vibe.</p>
+
+                        <div class="tldr reveal">
+                            <div class="tldr-label"><i class="fas fa-bolt"></i> The short version</div>
+                            <ul>
+                                <li><i class="fas fa-arrow-right"></i><span>AI made writing code cheap. It made <em>trusting</em> code expensive. Trust is earned by reading.</span></li>
+                                <li><i class="fas fa-arrow-right"></i><span>The value curve flipped: comprehension is now scarcer than composition.</span></li>
+                                <li><i class="fas fa-arrow-right"></i><span>Engineers who can't read what AI writes slowly become passengers in their own codebase.</span></li>
+                                <li><i class="fas fa-arrow-right"></i><span>Juniors should write some code the slow way on purpose, to build a mental model of how systems fail.</span></li>
+                                <li><i class="fas fa-arrow-right"></i><span>Reading is trainable: diffs, dependency source, error traces, and code archaeology are your gym.</span></li>
+                            </ul>
+                        </div>
+
+                        <nav class="toc" aria-label="In this article">
+                            <div class="toc-head">
+                                <span class="toc-title">What's inside</span>
+                                <span class="toc-note">Grab a coffee. This one pays off.</span>
+                            </div>
+                            <ol>
+                                <li><a href="#scarcity"><span class="toc-num">01</span>The scarcity flipped</a></li>
+                                <li><a href="#comprehension"><span class="toc-num">02</span>What reading code actually is</a></li>
+                                <li><a href="#trust"><span class="toc-num">03</span>The trust problem</a></li>
+                                <li><a href="#debt"><span class="toc-num">04</span>The silent technical debt</a></li>
+                                <li><a href="#juniors"><span class="toc-num">05</span>A message for juniors</a></li>
+                                <li><a href="#seniors"><span class="toc-num">06</span>A message for seniors</a></li>
+                                <li><a href="#skills"><span class="toc-num">07</span>The reading-first skill set</a></li>
+                                <li><a href="#ai-reading"><span class="toc-num">08</span>Reading AI code well</a></li>
+                                <li><a href="#drills"><span class="toc-num">09</span>Daily drills that work</a></li>
+                                <li><a href="#career"><span class="toc-num">10</span>What this does to your career</a></li>
+                                <li><a href="#thirty-days"><span class="toc-num">11</span>Your first 30 days</a></li>
+                                <li><a href="#mistakes"><span class="toc-num">12</span>Mistakes to avoid</a></li>
+                                <li><a href="#valuable"><span class="toc-num">13</span>The reader-engineer</a></li>
+                            </ol>
+                        </nav>
+
+                        <!-- ============ 1. Scarcity ============ -->
+                        <section id="scarcity">
+                            <div class="section-kicker">01 &middot; The flip</div>
+                            <h2>Writing code got cheap. Understanding code got expensive.</h2>
+
+                            <p>Economics 101: when the cost of producing something collapses, the value migrates to whatever is now scarce.</p>
+
+                            <p>When manufacturing got automated, value moved from making things to designing things and knowing where to sell them. When photography got automated, value moved from technical drawing skill to composition and vision. When code generation got automated&mdash;and it has&mdash;value moved from typing to <strong>comprehension</strong>.</p>
+
+                            <p>Think about what actually happens in a modern engineering day with AI in the loop:</p>
+
+                            <div class="flows">
+                                <div class="flow reveal">
+                                    <div class="flow-head">
+                                        <span class="flow-badge g-slate"><i class="fas fa-keyboard" aria-hidden="true"></i></span>
+                                        <div><div class="flow-name">The writing-first day</div><div class="flow-tag">scarce: typing</div></div>
+                                    </div>
+                                    <ol>
+                                        <li>Translate a requirement into syntax.</li>
+                                        <li>Debug your own translation errors.</li>
+                                        <li>Google the framework docs.</li>
+                                        <li>Repeat until it works.</li>
+                                        <li>Your value: you can produce code.</li>
+                                    </ol>
+                                </div>
+                                <div class="flow flow--new reveal">
+                                    <div class="flow-head">
+                                        <span class="flow-badge g-violet"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                                        <div><div class="flow-name">The reading-first day</div><div class="flow-tag">scarce: understanding</div></div>
+                                    </div>
+                                    <ol>
+                                        <li>Read the generated diff before approving it.</li>
+                                        <li>Read the dependency's source when the docs lie.</li>
+                                        <li>Read the error trace to find the real cause.</li>
+                                        <li>Read the codebase to find where this belongs.</li>
+                                        <li>Your value: you can judge, direct and trust.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <p>Notice something: in the reading-first day, <em>every single step is a reading task</em>. The writing is a one-line prompt. The judgement is the job.</p>
+
+                            <blockquote class="pullquote reveal">
+                                <i class="fas fa-quote-left" aria-hidden="true"></i>
+                                <p>AI didn't kill coding. It killed the illusion that producing code was the hard part.</p>
+                            </blockquote>
+
+                            <p>This is good news if you like understanding systems. It's brutal news if your entire professional identity was &ldquo;I can implement things.&rdquo; Because now everyone can implement things, fast, and the question becomes: <strong>who can tell whether the implementation is right?</strong></p>
+                        </section>
+
+                        <!-- ============ 2. Comprehension ============ -->
+                        <section id="comprehension">
+                            <div class="section-kicker">02 &middot; Definitions</div>
+                            <h2>&ldquo;Reading code&rdquo; is not what you think it is.</h2>
+
+                            <p>Let's be precise, because this is where most advice goes soft.</p>
+
+                            <p>Reading code is <strong>not</strong> scrolling through a file and nodding along. Nodding along is not reading. Nodding along is what your eyes do while your brain is writing an email.</p>
+
+                            <p>Real code reading is a hierarchy. Four layers, each one strictly harder than the last:</p>
+
+                            <div class="ladder">
+                                <div class="rung reveal">
+                                    <span class="rung-num">Layer 1</span>
+                                    <div class="rung-title">Syntax</div>
+                                    <ul>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>&ldquo;What does this line say?&rdquo;</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>Parsing what's in front of you.</span></li>
+                                    </ul>
+                                    <div class="rung-note">Everyone has this. It's the floor.</div>
+                                </div>
+                                <div class="rung rung--violet reveal">
+                                    <span class="rung-num">Layer 2</span>
+                                    <div class="rung-title">Semantics</div>
+                                    <ul>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>&ldquo;What does this block <em>do</em>?&rdquo;</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>Behaviour, side effects, data flow.</span></li>
+                                    </ul>
+                                    <div class="rung-note">Where most &ldquo;readers&rdquo; actually stop.</div>
+                                </div>
+                                <div class="rung rung--amber reveal">
+                                    <span class="rung-num">Layer 3</span>
+                                    <div class="rung-title">Intent</div>
+                                    <ul>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>&ldquo;Why does this exist?&rdquo;</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>History, trade-offs, the constraint it serves.</span></li>
+                                    </ul>
+                                    <div class="rung-note">git log and git blame are your friends here.</div>
+                                </div>
+                                <div class="rung rung--rose reveal">
+                                    <span class="rung-num">Layer 4</span>
+                                    <div class="rung-title">Consequences</div>
+                                    <ul>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>&ldquo;What breaks if this changes?&rdquo;</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>Blast radius, failure modes, ops cost.</span></li>
+                                    </ul>
+                                    <div class="rung-note">This layer is the job. Everything below is preparation.</div>
+                                </div>
+                            </div>
+
+                            <p>A writer only lives at layer 1. A reader lives at all four. When an AI generates 400 lines, the writer asks &ldquo;does it run?&rdquo; The reader asks &ldquo;what did it just do to my system's invariants?&rdquo;</p>
+
+                            <p>And here's the part that should sting a little: <strong>code you wrote yourself still gives you no comprehension for free.</strong> I've seen engineers spend six months debugging code <em>they</em> wrote, because they wrote it fast, under pressure, without ever building the mental model. The code was theirs. The understanding was missing.</p>
+
+                            <p>Reading is not a passive act. It's an engineering activity with the same rigour as writing&mdash;just with a different direction of travel.</p>
+                        </section>
+
+                        <!-- ============ 3. Trust ============ -->
+                        <section id="trust">
+                            <div class="section-kicker">03 &middot; The trust problem</div>
+                            <h2>You are now a reviewer of everything.</h2>
+
+                            <p>Every line of AI-generated code is a stranger's code. The stranger is very fast, very confident, very well-read, and has never seen your production system.</p>
+
+                            <p>This is the classic code review problem, except the review volume has multiplied by ten and the &ldquo;author&rdquo; is a probabilistic text generator that will absolutely hallucinate a plausible-looking function call with total sincerity.</p>
+
+                            <div class="candidates">
+                                <div class="candidate candidate--a reveal">
+                                    <div class="candidate-head">
+                                        <span class="candidate-avatar g-violet">R</span>
+                                        <div>
+                                            <div class="candidate-name">The Reader</div>
+                                            <div class="candidate-tag">understands more than they type</div>
+                                        </div>
+                                    </div>
+                                    <ul>
+                                        <li><i class="fas fa-check" aria-hidden="true"></i><span>Reads the diff before approving it.</span></li>
+                                        <li><i class="fas fa-check" aria-hidden="true"></i><span>Asks &ldquo;why&rdquo; before asking &ldquo;how many&rdquo;.</span></li>
+                                        <li><i class="fas fa-check" aria-hidden="true"></i><span>Knows which parts of the codebase are load-bearing.</span></li>
+                                        <li><i class="fas fa-check" aria-hidden="true"></i><span>Can delete AI-generated code without mercy.</span></li>
+                                    </ul>
+                                    <div class="candidate-note">Slow to approve. Fast to fix. Trustworthy at 3am.</div>
+                                </div>
+                                <span class="vs" aria-hidden="true">VS</span>
+                                <div class="candidate reveal">
+                                    <div class="candidate-head">
+                                        <span class="candidate-avatar g-slate">W</span>
+                                        <div>
+                                            <div class="candidate-name">The Writer</div>
+                                            <div class="candidate-tag">types more than they understand</div>
+                                        </div>
+                                    </div>
+                                    <ul>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>Approves diffs by vibes.</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>&ldquo;It works on my machine&rdquo; is the acceptance test.</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>Can't say what half the files in their repo do.</span></li>
+                                        <li><i class="fas fa-circle" aria-hidden="true"></i><span>Fixes bugs by pasting the error back into the AI.</span></li>
+                                    </ul>
+                                    <div class="candidate-note">Fast to ship. Slow to debug. Their codebase is a casino.</div>
+                                </div>
+                            </div>
+
+                            <p>I want to be careful here, because the Writer is not stupid. The Writer is often experienced, smart, and shipping more than ever. But the Writer has quietly handed over the one asset that made them irreplaceable: <strong>a mental model of their system</strong>.</p>
+
+                            <p>The Reader still owns that asset. And in an organization drowning in AI-generated code, the Reader becomes the person everyone needs in the incident channel.</p>
+
+                            <div class="trust-callout reveal">
+                                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                                <span>You don't get to <em>assume</em> trust in AI-generated code. You get to <em>build</em> it, line by line, or you don't get it at all.</span>
+                            </div>
+                        </section>
+
+                        <!-- ============ 4. Debt ============ -->
+                        <section id="debt">
+                            <div class="section-kicker">04 &middot; The bill</div>
+                            <h2>The silent technical debt no one is paying for.</h2>
+
+                            <p>Here's where reading-first engineering stops being a philosophy and becomes a survival skill.</p>
+
+                            <p>Technical debt has always been real. But AI changed the <em>velocity</em> of debt creation. When code is cheap, bad code is cheap too&mdash;and bad code compounds exactly like good code does, just in the opposite direction.</p>
+
+                            <p>The debt doesn't show up as a bug. It shows up as:</p>
+
+                            <div class="failure-chips reveal">
+                                <span class="failure-chip"><i class="fas fa-file-code" aria-hidden="true"></i> Six files doing the same thing, slightly differently</span>
+                                <span class="failure-chip"><i class="fas fa-ghost" aria-hidden="true"></i> A function nobody can delete because nobody understands it</span>
+                                <span class="failure-chip"><i class="fas fa-bug" aria-hidden="true"></i> A bug that appears in prod but never in tests</span>
+                                <span class="failure-chip"><i class="fas fa-lock" aria-hidden="true"></i> A security check that's &ldquo;handled&rdquo; somewhere, maybe</span>
+                                <span class="failure-chip"><i class="fas fa-arrows-spin" aria-hidden="true"></i> A refactor that takes three weeks because the blast radius is unknown</span>
+                                <span class="failure-chip"><i class="fas fa-user-slash" aria-hidden="true"></i> One engineer who is the only person who understands the billing module</span>
+                            </div>
+
+                            <p>Every one of those is an understanding gap that was never paid for at the moment of creation. And here's the cruel part: <strong>the cost always lands on someone else, later.</strong> Not on the person who generated the code. On the person who has to read it during an incident.</p>
+
+                            <p>That person should be you. Or, if you refuse to become a reader, the person who reports to you, or the person you replace.</p>
+
+                            <blockquote class="pullquote reveal">
+                                <i class="fas fa-quote-left" aria-hidden="true"></i>
+                                <p>Code you don't understand is a loan against your future self. AI makes the borrowing instant.</p>
+                            </blockquote>
+
+                            <p>The fix is not &ldquo;write less AI code.&rdquo; The fix is <strong>read everything you ship</strong>, as a non-negotiable professional discipline, until reading is as automatic to you as typing ever was.</p>
+                        </section>
+
+                        <!-- ============ 5. Juniors ============ -->
+                        <section id="juniors">
+                            <div class="section-kicker">05 &middot; For the early-career</div>
+                            <h2>Juniors: the slow lane is a feature, not a bug.</h2>
+
+                            <p>If you're early in your career, I genuinely worry about a specific failure mode, and I'd rather say it plainly than watch it happen to someone else.</p>
+
+                            <div class="caveat reveal">
+                                <div class="caveat-title"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> The trap</div>
+                                <p>AI lets a junior ship code they could never have written alone. That feels like a superpower. It's actually a <strong>comprehension debt machine</strong>: every feature you ship without understanding is a mental model you never built. After two years, you have the output of a senior and the mental model of an intern&mdash;and the gap between the two is where careers go to die.</p>
+                            </div>
+
+                            <p>This doesn't mean avoid AI. Use it constantly. Use it more than the seniors. But understand the difference between <em>using AI to learn</em> and <em>using AI to skip learning</em>.</p>
+
+                            <div class="path-strip reveal">
+                                <span class="path-pill g-sky"><i class="fas fa-seedling" aria-hidden="true"></i> Write some code slowly</span>
+                                <span class="path-arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                <span class="path-pill g-violet"><i class="fas fa-book-open" aria-hidden="true"></i> Read what AI wrote</span>
+                                <span class="path-arrow"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                <span class="path-pill g-amber"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Delegate the boring parts</span>
+                            </div>
+
+                            <p>Concretely, here's what I'd tell a junior:</p>
+
+                            <ol class="steps">
+                                <li class="reveal">
+                                    <span class="step-icon"><i class="fas fa-keyboard" aria-hidden="true"></i></span>
+                                    <div class="step-text"><span class="step-label">Protect the slow lane</span><strong>Write some code the long way, on purpose.</strong> Once a week, solve something without AI. Not because AI is bad&mdash;because your mental model is the asset, and mental models are built by struggle, not by output.</div>
+                                </li>
+                                <li class="reveal">
+                                    <span class="step-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                                    <div class="step-text"><span class="step-label">Read before you merge</span><strong>Treat every AI-generated diff as a PR from a stranger.</strong> Read it. Ask the AI to explain the parts you don't understand&mdash;that's a free tutor with infinite patience.</div>
+                                </li>
+                                <li class="reveal">
+                                    <span class="step-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+                                    <div class="step-text"><span class="step-label">Follow the error, not the prompt</span><strong>When something breaks, read the stack trace before pasting it into a chatbot.</strong> The trace is the system talking to you. Learning to read it is learning to read the system.</div>
+                                </li>
+                                <li class="reveal">
+                                    <span class="step-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></span>
+                                    <div class="step-text"><span class="step-label">Do code archaeology</span><strong>Once a week, find an old file and read its history.</strong> git log, git blame, the PR that introduced it. You're learning why code looks the way it does&mdash;which is really learning why software looks the way it does.</div>
+                                </li>
+                            </ol>
+
+                            <p>The juniors who do this will look, in three years, like they had ten years of experience. The ones who skipped it will look, in three years, like they had three months&mdash;repeatedly.</p>
+                        </section>
+
+                        <!-- ============ 6. Seniors ============ -->
+                        <section id="seniors">
+                            <div class="section-kicker">06 &middot; For the experienced</div>
+                            <h2>Seniors: your judgement is the product. Read accordingly.</h2>
+
+                            <p>If you're experienced, you already know this. You've felt it in your stomach every time you approve a diff you didn't fully read, because you were tired, or late, or confident.</p>
+
+                            <p>The senior's advantage in the AI era is not typing speed. It's:</p>
+
+                            <div class="fundamentals reveal">
+                                <div class="fundamental"><i class="fas fa-map g-violet" aria-hidden="true"></i> Knowing which parts of a system are load-bearing</div>
+                                <div class="fundamental"><i class="fas fa-scale-balanced g-sky" aria-hidden="true"></i> Knowing which trade-offs are real and which are vibes</div>
+                                <div class="fundamental"><i class="fas fa-clock-rotate-left g-amber" aria-hidden="true"></i> Having seen enough failure modes to predict new ones</div>
+                                <div class="fundamental"><i class="fas fa-hand g-rose" aria-hidden="true"></i> Knowing when to say &ldquo;no, don't build that&rdquo;</div>
+                                <div class="fundamental"><i class="fas fa-people-arrows g-emerald" aria-hidden="true"></i> Reading people as well as code&mdash;requirements are code too</div>
+                                <div class="fundamental"><i class="fas fa-shield-halved g-slate" aria-hidden="true"></i> Owning the consequence of every line that ships</div>
+                            </div>
+
+                            <p>None of those are typing skills. Every one of them is a reading skill&mdash;reading systems, reading history, reading requirements, reading risk.</p>
+
+                            <p>The senior who leans into this becomes a force multiplier: they read AI output fast, catch the one-in-ten thing that's subtly wrong, and direct agents with precision. The senior who doesn't quietly becomes a expensive typist with imposter syndrome, watching juniors ship faster than they do.</p>
+
+                            <p class="statement">Your value is no longer what you can build. It's what you can <span>see</span>.</p>
+                        </section>
+
+                        <!-- ============ 7. Skills ============ -->
+                        <section id="skills">
+                            <div class="section-kicker">07 &middot; The skill set</div>
+                            <h2>The reading-first skill set, concretely.</h2>
+
+                            <p>&ldquo;Read more code&rdquo; is useless advice. Here's what it actually means, as five trainable skills:</p>
+
+                            <div class="pillar reveal">
+                                <div class="pillar-head">
+                                    <span class="pillar-num">01</span>
+                                    <span class="pillar-icon g-sky"><i class="fas fa-code-compare" aria-hidden="true"></i></span>
+                                    <h3 class="pillar-title">Read diffs, not files</h3>
+                                </div>
+                                <p>A diff is the smallest unit of change, and change is where bugs live. Train yourself to read a diff the way a doctor reads an X-ray: what changed, what it touches, what it implies, what it doesn't touch that it probably should have.</p>
+                                <div class="concept-chips">
+                                    <span class="concept-chip">blast radius</span><span class="concept-chip">invariants</span><span class="concept-chip">hidden coupling</span><span class="concept-chip">missing tests</span>
+                                </div>
+                            </div>
+
+                            <div class="pillar pillar--violet reveal">
+                                <div class="pillar-head">
+                                    <span class="pillar-num">02</span>
+                                    <span class="pillar-icon g-violet"><i class="fas fa-cubes" aria-hidden="true"></i></span>
+                                    <h3 class="pillar-title">Read the dependency, not just the docs</h3>
+                                </div>
+                                <p>Docs describe intent. Source describes truth. When behaviour matters&mdash;concurrency, caching, error handling, auth&mdash;read the library's source. It's the fastest way to stop being scared of &ldquo;the framework&rdquo; and start treating it as what it is: code, written by people, with assumptions you can read.</p>
+                                <div class="concept-chips">
+                                    <span class="concept-chip">node_modules is a library</span><span class="concept-chip">read the source</span><span class="concept-chip">assumptions are visible</span>
+                                </div>
+                            </div>
+
+                            <div class="pillar pillar--amber reveal">
+                                <div class="pillar-head">
+                                    <span class="pillar-num">03</span>
+                                    <span class="pillar-icon g-amber"><i class="fas fa-terminal" aria-hidden="true"></i></span>
+                                    <h3 class="pillar-title">Read error traces like a native</h3>
+                                </div>
+                                <p>Every stack trace is a story the system is telling you about itself. Reading it fluently&mdash;finding the real frame, ignoring the noise, following the causal chain&mdash;is the difference between debugging and gambling. Paste-and-pray is not reading. It's outsourcing your understanding.</p>
+                                <div class="concept-chips">
+                                    <span class="concept-chip">causal chains</span><span class="concept-chip">root cause vs symptom</span><span class="concept-chip">the trace is the system talking</span>
+                                </div>
+                            </div>
+
+                            <div class="pillar pillar--rose reveal">
+                                <div class="pillar-head">
+                                    <span class="pillar-num">04</span>
+                                    <span class="pillar-icon g-rose"><i class="fas fa-timeline" aria-hidden="true"></i></span>
+                                    <h3 class="pillar-title">Read history (git log is a textbook)</h3>
+                                </div>
+                                <p>Code without history is a puzzle with missing pieces. git log, git blame, and the original PR tell you <em>why</em> the code looks the way it does&mdash;which is the only way to know whether a change is safe. Engineers who skip history repeat history.</p>
+                                <div class="concept-chips">
+                                    <span class="concept-chip">git blame</span><span class="concept-chip">PR archaeology</span><span class="concept-chip">why &gt; what</span>
+                                </div>
+                            </div>
+
+                            <div class="pillar pillar--emerald reveal">
+                                <div class="pillar-head">
+                                    <span class="pillar-num">05</span>
+                                    <span class="pillar-icon g-emerald"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
+                                    <h3 class="pillar-title">Read the system, not just the file</h3>
+                                </div>
+                                <p>The highest layer: reading architecture. Where does data live? Who calls this? What happens at 10x load? What's the failure mode? This is the layer AI is worst at and humans are best at&mdash;because it requires holding a whole system in your head, and AI holds a context window, not a system.</p>
+                                <div class="concept-chips">
+                                    <span class="concept-chip">data flow</span><span class="concept-chip">failure modes</span><span class="concept-chip">10x thinking</span><span class="concept-chip">the system in your head</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ============ 8. Reading AI code ============ -->
+                        <section id="ai-reading">
+                            <div class="section-kicker">08 &middot; In practice</div>
+                            <h2>How to read AI-generated code without losing your soul.</h2>
+
+                            <p>Reading AI code is a specific skill, because AI code has specific habits. Once you know the habits, you can read against them.</p>
+
+                            <h3 class="sub">The habits of AI-generated code</h3>
+
+                            <div class="chip-board reveal">
+                                <div class="chip-card"><i class="fas fa-layer-group" aria-hidden="true"></i> It duplicates instead of reusing</div>
+                                <div class="chip-card"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> It over-abstracts &ldquo;just in case&rdquo;</div>
+                                <div class="chip-card"><i class="fas fa-shield-halved" aria-hidden="true"></i> It fakes error handling that looks safe but isn't</div>
+                                <div class="chip-card"><i class="fas fa-clock" aria-hidden="true"></i> It assumes happy paths</div>
+                                <div class="chip-card"><i class="fas fa-comment-slash" aria-hidden="true"></i> It comments the obvious, skips the subtle</div>
+                                <div class="chip-card"><i class="fas fa-infinity" aria-hidden="true"></i> It never deletes&mdash;only adds</div>
+                            </div>
+
+                            <p>Here's a realistic diff you'd see in a real PR, and the questions a reader asks while scanning it:</p>
+
+                            <div class="diff-card reveal">
+                                <div class="diff-head"><i class="fas fa-code-commit" aria-hidden="true"></i> src/services/userService.js <span class="diff-badge">AI-generated &middot; unreviewed</span></div>
+<pre class="diff-body"><span class="hunk">@@ -12,6 +12,14 @@</span>
+<span class="ctx">  async function getUser(id) {</span>
+<span class="del">-    return db.query('SELECT * FROM users WHERE id = ?', [id]);</span>
+<span class="add">+    const user = await db.query('SELECT * FROM users WHERE id = ?', [id]);</span>
+<span class="add">+    if (!user) throw new Error('User not found');</span>
+<span class="add">+    // AI added a try/catch here &ldquo;for safety&rdquo;</span>
+<span class="add">+    try { return JSON.parse(user.profile); } catch { return {}; }</span>
+<span class="ctx">  }</span></pre>
+                            </div>
+
+                            <p>A writer sees: <em>it adds an error check, good.</em> A reader sees four things:</p>
+
+                            <ul class="checklist reveal">
+                                <li><i class="fas fa-question" aria-hidden="true"></i><span><code>SELECT *</code> &mdash; why is it fetching every column for a profile parse? That's a payload and a privacy question.</span></li>
+                                <li><i class="fas fa-question" aria-hidden="true"></i><span>The thrown error changes the function's contract &mdash; who calls this, and do they handle it?</span></li>
+                                <li><i class="fas fa-question" aria-hidden="true"></i><span>The silent <code>catch { return {} }</code> swallows real corruption &mdash; that's a bug factory disguised as safety.</span></li>
+                                <li><i class="fas fa-question" aria-hidden="true"></i><span>Nothing about this is tested. The &ldquo;safety&rdquo; is unverified.</span></li>
+                            </ul>
+
+                            <p>Same diff. Same ten seconds of reading. Completely different outcome. That's the whole article in one example.</p>
+
+                            <div class="prompt-vs">
+                                <div class="pv-row pv-row--bad">
+                                    <span class="pv-tag"><i class="fas fa-xmark" aria-hidden="true"></i> Writer</span>
+                                    <span class="pv-text">&ldquo;LGTM, ship it.&rdquo; (approved by vibes)</span>
+                                </div>
+                                <div class="pv-row pv-row--good">
+                                    <span class="pv-tag"><i class="fas fa-check" aria-hidden="true"></i> Reader</span>
+                                    <span class="pv-text">&ldquo;Why SELECT *? Who handles the throw? What happens when profile is malformed? Add a test for the catch path.&rdquo;</span>
+                                </div>
+                            </div>
+
+                            <h3 class="sub">Use AI to read, not just to write</h3>
+
+                            <p>Here's the move most people miss: <strong>AI is also the best reading tutor you've ever had.</strong> Instead of asking it to write code, ask it to help you understand code. This is how you compound:</p>
+
+                            <div class="prompt reveal">
+                                <div class="prompt-bar">
+                                    <span class="prompt-label"><i class="fas fa-book-open" aria-hidden="true"></i> Reading prompt</span>
+                                    <button class="prompt-copy" data-copy type="button"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+                                </div>
+<pre class="prompt-text"><span class="sign">&gt;</span> Here's a function I didn't write. Before you explain it, ask me
+  three questions about what I think it does. Then compare my answers
+  to the truth, and tell me where my mental model was wrong.</pre>
+                            </div>
+
+                            <p>That prompt turns every unfamiliar file into a lesson. Do it five times a week and your comprehension compounds faster than any course can teach it.</p>
+                        </section>
+
+                        <!-- ============ 9. Drills ============ -->
+                        <section id="drills">
+                            <div class="section-kicker">09 &middot; Training</div>
+                            <h2>Daily drills that actually build the muscle.</h2>
+
+                            <p>Reading is a muscle. Like any muscle, it grows with deliberate, slightly uncomfortable repetition&mdash;not with passive exposure. Here are drills I've seen work:</p>
+
+                            <div class="tips">
+                                <div class="tip reveal">
+                                    <div class="tip-head"><i class="fas fa-code-compare g-sky" aria-hidden="true"></i><span class="tip-title">The 10-minute diff</span></div>
+                                    <p>Every day, read one real diff (yours or a teammate's) for ten minutes. Ask: what changed, what it touches, what's missing. That's it. Ten minutes a day compounds into an intuitive blast-radius sense most engineers never develop.</p>
+                                </div>
+                                <div class="tip reveal">
+                                    <div class="tip-head"><i class="fas fa-cube g-violet" aria-hidden="true"></i><span class="tip-title">Read one dependency per week</span></div>
+                                    <p>Pick one library you use daily and read 30 minutes of its source. Not the docs&mdash;the source. You'll come away with a permanent, un-shakable respect for what &ldquo;it just works&rdquo; actually means.</p>
+                                </div>
+                                <div class="tip reveal">
+                                    <div class="tip-head"><i class="fas fa-timeline g-amber" aria-hidden="true"></i><span class="tip-title">Code archaeology Fridays</span></div>
+                                    <p>Find a file that confuses you. Read its git history, the PR that introduced it, and the issue it closed. You're learning that code is <em>frozen decisions</em>&mdash;and that every weird line has a story.</p>
+                                </div>
+                                <div class="tip reveal">
+                                    <div class="tip-head"><i class="fas fa-bug g-rose" aria-hidden="true"></i><span class="tip-title">Trace before you paste</span></div>
+                                    <p>When something breaks, read the stack trace fully before touching AI. Find the real frame. Follow the chain. Only then ask for help&mdash;and ask <em>informed</em> questions. The question you ask after reading is worth ten questions asked before.</p>
+                                </div>
+                                <div class="tip tip--wide reveal">
+                                    <div class="tip-head"><i class="fas fa-eye g-emerald" aria-hidden="true"></i><span class="tip-title">The &ldquo;explain it to me&rdquo; rule</span></div>
+                                    <p>Whenever you catch yourself nodding along to code you don't understand, stop and say (out loud, if you're brave): &ldquo;I cannot explain what this does.&rdquo; That sentence is the tripwire. Reading is what happens <em>after</em> the tripwire, not before. Nodding is not reading&mdash;it's the absence of reading wearing a costume.</p>
+                                </div>
+                            </div>
+
+                            <div class="loop-repeat reveal"><i class="fas fa-rotate" aria-hidden="true"></i> repeat weekly, not once, heroically</div>
+                        </section>
+
+                        <!-- ============ 10. Career ============ -->
+                        <section id="career">
+                            <div class="section-kicker">10 &middot; The career view</div>
+                            <h2>What this does to your career (honestly).</h2>
+
+                            <p>Let me spell out the career consequences, because they're real and they're accelerating:</p>
+
+                            <div class="exec-qs reveal">
+                                <div class="exec-q"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i> Readers get promoted. They're the ones who can be trusted with systems, not just tasks.</div>
+                                <div class="exec-q"><i class="fas fa-arrow-trend-down" aria-hidden="true"></i> Pure writers get commoditized. If your value is output volume, you're competing with a model.</div>
+                                <div class="exec-q"><i class="fas fa-user-shield" aria-hidden="true"></i> Readers become the incident-channel magnet. They're the ones who can fix what nobody else understands.</div>
+                                <div class="exec-q"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> Readers become teachers. They explain, review, and set the bar&mdash;which is how you become load-bearing.</div>
+                            </div>
+
+                            <p>There's a second-order effect nobody talks about: <strong>reading makes you dangerous in every direction.</strong> The engineer who reads code well also reads requirements well, reads org charts well, reads incentives well. Because reading, at the highest layer, is just <em>building accurate mental models of how things work</em>&mdash;and that skill transfers to everything.</p>
+
+                            <p>The engineers who thrive in the next five years will be the ones who treated this transition as a promotion, not a threat. They upgraded from &ldquo;I build things&rdquo; to &ldquo;I understand things,&rdquo; and understanding turned out to be the thing that was always scarce.</p>
+
+                            <blockquote class="pullquote reveal">
+                                <i class="fas fa-quote-left" aria-hidden="true"></i>
+                                <p>Typing was never the job. Understanding was. AI just made that obvious.</p>
+                            </blockquote>
+                        </section>
+
+                        <!-- ============ 11. 30 days ============ -->
+                        <section id="thirty-days">
+                            <div class="section-kicker">11 &middot; The plan</div>
+                            <h2>Your first 30 days as a reader.</h2>
+
+                            <p>Same shape as the AI-assisted coding plan, but inverted: this month is about comprehension, not output.</p>
+
+                            <div class="weeks">
+                                <div class="week reveal">
+                                    <div class="week-top"><span class="week-num">Week 1</span><span class="week-bar"><span style="width: 25%"></span></span></div>
+                                    <div class="week-title">Read your own code</div>
+                                    <ul>
+                                        <li><i class="fas fa-check"></i><span>Read every diff you approve this week&mdash;including your own.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Pick one file you wrote recently and explain it to a rubber duck.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Notice where you nod without understanding. That's the tripwire.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Start the &ldquo;explain it to me&rdquo; rule with AI.</span></li>
+                                    </ul>
+                                    <p class="week-note">Goal: stop shipping code you can't explain.</p>
+                                </div>
+                                <div class="week reveal">
+                                    <div class="week-top"><span class="week-num">Week 2</span><span class="week-bar"><span style="width: 50%"></span></span></div>
+                                    <div class="week-title">Read the dependencies</div>
+                                    <ul>
+                                        <li><i class="fas fa-check"></i><span>Pick one library you use daily; read 30 min of its source.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Trace one stack trace fully, without pasting it anywhere.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Read one PR from a teammate end to end.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Write down three assumptions the library makes.</span></li>
+                                    </ul>
+                                    <p class="week-note">Goal: stop fearing &ldquo;the framework.&rdquo;</p>
+                                </div>
+                                <div class="week reveal">
+                                    <div class="week-top"><span class="week-num">Week 3</span><span class="week-bar"><span style="width: 75%"></span></span></div>
+                                    <div class="week-title">Read the history</div>
+                                    <ul>
+                                        <li><i class="fas fa-check"></i><span>Do code archaeology on two confusing files.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Read the git log of the module that breaks most often.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Find the commit that introduced a bug you've suffered from.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Ask &ldquo;why&rdquo; three times about one design decision.</span></li>
+                                    </ul>
+                                    <p class="week-note">Goal: see code as frozen decisions.</p>
+                                </div>
+                                <div class="week reveal">
+                                    <div class="week-top"><span class="week-num">Week 4</span><span class="week-bar"><span style="width: 100%"></span></span></div>
+                                    <div class="week-title">Read the system</div>
+                                    <ul>
+                                        <li><i class="fas fa-check"></i><span>Draw your service's data flow from memory. Check it.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Predict one failure mode before it happens. Write it down.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Review an AI-generated PR and ask four reader questions.</span></li>
+                                        <li><i class="fas fa-check"></i><span>Teach one reading drill to a teammate. Teaching locks it in.</span></li>
+                                    </ul>
+                                    <p class="week-note">Goal: hold the system in your head, not in the repo.</p>
+                                </div>
+                            </div>
+
+                            <p>At the end of the month, ask yourself the only question that matters: <strong>how much of my codebase could I explain to a new joiner right now?</strong> If the answer grew, you're on the right side of this transition.</p>
+                        </section>
+
+                        <!-- ============ 12. Mistakes ============ -->
+                        <section id="mistakes">
+                            <div class="section-kicker">12 &middot; Watch out</div>
+                            <h2>The mistakes that keep people writers.</h2>
+
+                            <ol class="mistakes">
+                                <li class="reveal">Approving AI diffs by vibes because &ldquo;it looks fine.&rdquo;</li>
+                                <li class="reveal">Pasting stack traces into AI before reading them yourself.</li>
+                                <li class="reveal">Confusing &ldquo;I read it&rdquo; with &ldquo;I understood it.&rdquo; (Nodding is not reading.)</li>
+                                <li class="reveal">Letting AI write code in a language or framework you can't read.</li>
+                                <li class="reveal">Shipping code you couldn't explain to a new joiner.</li>
+                                <li class="reveal">Assuming the AI's error handling is real. It's usually theatre.</li>
+                                <li class="reveal">Reading only the happy path. The bugs live in the edges.</li>
+                                <li class="reveal">Skipping git history. You're reading a story with pages torn out.</li>
+                                <li class="reveal">Treating reading as a chore instead of the core skill. It <em>is</em> the job now.</li>
+                                <li class="reveal">Waiting for a manager to mandate this. The mandate is the market.</li>
+                            </ol>
+
+                            <p>None of these are hard to avoid. They're all just choices&mdash;made one diff at a time, usually when you're tired and late. The engineers who avoid them aren't more disciplined. They just decided early what their scarce skill was, and they trained it on purpose.</p>
+
+                            <div class="quality reveal">
+                                <span><i class="fas fa-check" aria-hidden="true"></i> Read the diff</span>
+                                <span><i class="fas fa-check" aria-hidden="true"></i> Read the trace</span>
+                                <span><i class="fas fa-check" aria-hidden="true"></i> Read the history</span>
+                                <span><i class="fas fa-check" aria-hidden="true"></i> Read the system</span>
+                                <span><i class="fas fa-check" aria-hidden="true"></i> Then&mdash;and only then&mdash;ship</span>
+                            </div>
+                        </section>
+
+                        <!-- ============ 13. Valuable ============ -->
+                        <section id="valuable">
+                            <div class="section-kicker">13 &middot; Looking ahead</div>
+                            <h2>The reader-engineer, defined.</h2>
+
+                            <p>If I had to describe the engineer who wins the next five years in one paragraph, it would be this:</p>
+
+                            <p>They read more than they write. They treat every AI-generated line as a claim to be verified, not a deliverable to be accepted. They know their system's failure modes better than its features. They can delete code without mercy and add code without ego. They use AI constantly&mdash;but they use it to <em>understand faster</em>, not to <em>skip understanding</em>.</p>
+
+                            <div class="future-traits">
+                                <span class="trait reveal"><i class="fas fa-book-open" aria-hidden="true"></i> Reads diffs like X-rays</span>
+                                <span class="trait reveal"><i class="fas fa-cubes" aria-hidden="true"></i> Reads dependency source, not just docs</span>
+                                <span class="trait reveal"><i class="fas fa-terminal" aria-hidden="true"></i> Reads stack traces fluently</span>
+                                <span class="trait reveal"><i class="fas fa-timeline" aria-hidden="true"></i> Reads git history as a textbook</span>
+                                <span class="trait reveal"><i class="fas fa-diagram-project" aria-hidden="true"></i> Reads systems, holds them in their head</span>
+                                <span class="trait reveal"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Uses AI as a reading tutor</span>
+                                <span class="trait reveal"><i class="fas fa-comments" aria-hidden="true"></i> Explains, reviews, teaches</span>
+                                <span class="trait trait--star reveal"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Owns the consequence of every line</span>
+                            </div>
+
+                            <p>That's not a harder job. It's the <em>original</em> job&mdash;engineering judgement&mdash;finally becoming the only job that matters, because the typing part got automated.</p>
+
+                            <p class="statement">The engineers who understand the most will write the least. And they'll be the ones everyone calls when something breaks.</p>
+                        </section>
+
+                        <!-- ============ Conclusion ============ -->
+                        <section id="conclusion">
+                            <div class="section-kicker">Wrapping up</div>
+                            <h2>Don't just ship. Understand.</h2>
+
+                            <p>I don't think AI-generated code is a crisis. I think it's a mirror. It shows you, every single day, whether you're an engineer who understands systems or an engineer who rents comprehension from a text generator.</p>
+
+                            <p>The good news: reading is trainable. Ten minutes a day. One diff at a time. One dependency, one stack trace, one git history at a time. In six months you will have a mental model that most of your peers&mdash;and most of the code they ship&mdash;will never have.</p>
+
+                            <div class="audience">
+                                <div class="aud reveal"><i class="fas fa-user-tie g-violet" aria-hidden="true"></i><div class="aud-who">Seniors</div><div class="aud-what">Your judgement is the product. Read accordingly, and become the person the incident channel needs.</div></div>
+                                <div class="aud reveal"><i class="fas fa-seedling g-emerald" aria-hidden="true"></i><div class="aud-who">Juniors</div><div class="aud-what">Write some code the slow way, on purpose. Your mental model is the asset. Protect it.</div></div>
+                                <div class="aud reveal"><i class="fas fa-people-group g-sky" aria-hidden="true"></i><div class="aud-who">Everyone</div><div class="aud-what">Read what you ship. If you can't explain it, you don't own it&mdash;you're just borrowing it.</div></div>
+                            </div>
+
+                            <p>Most importantly, remember this:</p>
+
+                            <div class="manifesto reveal">
+                                <p><strong>Writing code is a skill AI took from you.</strong> <em>Reading code is the skill AI can never take.</em></p>
+                            </div>
+
+                            <p>The next generation of software engineering won't be built by the fastest typists. It'll be built by the deepest readers&mdash;the engineers who look at 400 lines of AI-generated code and see not what it says, but what it does, what it costs, and what it will become.</p>
+
+                            <p>Be that engineer. Start with the next diff you approve.</p>
+
+                            <div class="final-q reveal">
+                                <div class="final-kicker">One last thing</div>
+                                <p>Don't just ship code. <span class="title-hl">Understand it.</span></p>
+                                <div class="cta-row">
+                                    <a class="cta cta--primary" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>Share it on LinkedIn</a>
+                                    <a class="cta cta--ghost" href="mailto:88manojs@gmail.com?subject=Reading%20code%20is%20the%20new%20superpower"><i class="fas fa-envelope" aria-hidden="true"></i>Tell me how you read code</a>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="share-strip">
+                        <span class="share-strip-label">Share this article:</span>
+                        <a href="https://twitter.com/intent/tweet?url=https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" target="_blank" rel="noopener" aria-label="Share on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://api.whatsapp.com/send?text=https://manojsatishkumar.com/blog/reading-code-is-the-new-superpower.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <div id="footer"></div>
+    <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="/lib/jquery/jquery.min.js"></script>
+    <script src="/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        $(function () { $("#desktop-nav-bar").load("/components/desktop-nav-bar.html"); $("#footer").load("/components/footer.html"); $("#author-sidebar").load("/components/side-profile.html"); });
+        window.addEventListener('scroll', function() { const article = document.querySelector('.article-content'); const progressBar = document.getElementById('reading-progress'); const backToTop = document.getElementById('back-to-top'); if (article) { const scrollY = window.scrollY; const articleTop = article.offsetTop; const articleHeight = article.offsetHeight; const progress = Math.min(100, Math.max(0, ((scrollY - articleTop + window.innerHeight) / articleHeight) * 100)); progressBar.style.width = progress + '%'; } backToTop.classList.toggle('visible', window.scrollY > 500); });
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var text = btn.closest('.prompt').querySelector('.prompt-text').textContent.trim();
+                var label = btn.querySelector('span');
+                var done = function () {
+                    btn.classList.add('copied');
+                    label.textContent = 'Copied';
+                    setTimeout(function () { btn.classList.remove('copied'); label.textContent = 'Copy'; }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {});
+                }
+            });
+        });
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
+    </script>
+</body>
+
+</html>
