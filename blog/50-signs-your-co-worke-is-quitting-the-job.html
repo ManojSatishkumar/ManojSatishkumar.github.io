@@ -41,7 +41,7 @@
     <link rel="shortcut icon" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
@@ -101,6 +101,74 @@
         .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transition: all 0.3s; cursor: pointer; z-index: 100; border: none; }
         .back-to-top.visible { opacity: 1; visibility: visible; }
     </style>
+    <style>
+        /* ================= Immersive design system (matches latest articles) ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+        .article-prose .highlight-box { border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(139, 92, 246, 0.06)); font-family: var(--font-serif); font-style: italic; font-size: 1.12em; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+        .article-prose .conclusion { position: relative; overflow: hidden; border: none; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.25), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); color: #f8fafc; box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .article-prose .conclusion p { margin-bottom: 0.9em; }
+        .article-prose .conclusion p:last-child { margin-bottom: 0; }
+        .article-prose .conclusion strong { color: #67e8f9; }
+
+        .reading-progress { background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); }
+
+        /* Immersive pass 2: pillar cards, lede, pullquote, hover motion */
+        .pillar { --pillar: var(--c-sky); position: relative; margin: 1.8em 0; padding: 1.5em 1.6em 1.4em; border-radius: 22px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .pillar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--pillar); }
+        .pillar--violet { --pillar: var(--c-violet); }
+        .pillar--amber { --pillar: var(--c-amber); }
+        .pillar--rose { --pillar: var(--c-rose); }
+        .pillar--emerald { --pillar: var(--c-emerald); }
+        .pillar-head { display: flex; align-items: center; gap: 0.9em; margin-bottom: 0.9em; }
+        .pillar-num { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--pillar); opacity: 0.9; }
+        .article-prose .pillar-title { margin: 0; font-family: var(--font-sans); font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: var(--ink-strong); }
+        .article-prose .pillar p { margin-bottom: 0.9em; }
+        .article-prose .pillar p:last-child { margin-bottom: 0; }
+        .article-prose .pillar h4 { display: none; }
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .share-strip a:hover { transform: translateY(-2px); }
+        .article-prose ol li::marker { color: var(--c-violet); font-weight: 700; }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/articles-rail.css" />
@@ -122,168 +190,368 @@
                 <div class="article-body">
                     <header class="article-header">
                         <span class="article-category">Workplace Insights</span>
-                        <h1 class="article-title">50 Signs Your Co-worker is Quitting the Job</h1>
+                        <h1 class="article-title">50 Signs Your Co-worker is <span class="title-hl">Quitting the Job</span></h1>
+                        <p class="standfirst">Recognize the telltale signs when a colleague is about to move on.</p>
                         <div class="article-meta">
                             <div class="article-meta-item"><i class="fas fa-user"></i><span>Manoj Satishkumar</span></div>
                             <div class="article-meta-item"><i class="fas fa-clock"></i><span>15 min read</span></div>
+                            <div class="article-meta-item"><i class="fas fa-calendar"></i><span>Jan 2024</span></div>
                         </div>
                     </header>
 
                     <div class="article-prose">
-                        <p>In the IT industry, switching jobs is a common thing and should not be taken too seriously. Every now and then we see our co-workers send the "last day" email and leave the company due to various reasons. One reason is a better opportunity.</p>
+                        <p class="lede reveal">In the IT industry, switching jobs is a common thing and should not be taken too seriously. Every now and then we see our co-workers send the "last day" email and leave the company due to various reasons. One reason is a better opportunity.</p>
 
                         <p>There are so many signs that a co-worker will exhibit when they are about to leave or have decided to leave the company. I will wrap them into the following major signs and provide you with a deep analysis. I'd highly recommend not to read only the headlines but to read the explanation as well because we are going to understand very deeply about what is going on.</p>
 
                         <p>I will refer to your co-worker who is leaving the company as <strong>"he"</strong> in this entire blog post so that you can relate the situation better.</p>
 
-                        <h4>Sign #1: He gets into trouble with management often.</h4>
+                        <div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">01</span><h3 class="pillar-title">Sign #1: He gets into trouble with management often.</h3></div>
+<div class="pillar-body">
                         <p>If he has decided to leave or has already put down papers, he constantly refuses certain management decisions and gets into a 'cold war' with the management. This is because he just doesn't want to agree with the management anymore as he doesn't 'care' for the decisions made. He doesn't have the need to impress that management anymore because he neither needs a pay increment nor needs a promotion anymore.</p>
 
-                        <h4>Sign #2: His performance/productivity is not as good as before.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">02</span><h3 class="pillar-title">Sign #2: His performance/productivity is not as good as before.</h3></div>
+<div class="pillar-body">
                         <p>Performance is subjective to the individual but if he was performing really well all these days and suddenly if it drops, he might have checked out already. This is because he doesn't find contributing to the project or the company useful anymore as he won't be there for too long to see the project's progress/success.</p>
 
-                        <h4>Sign #3: He takes long vacations.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">03</span><h3 class="pillar-title">Sign #3: He takes long vacations.</h3></div>
+<div class="pillar-body">
                         <p>All of a sudden he starts taking week offs and demands comp off vacations. He used to be very regular to the office but after deciding to leave, he starts taking more vacations to utilize all the vacation balance left before he moves out.</p>
 
-                        <h4>Sign #4: His attire gets professional.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">04</span><h3 class="pillar-title">Sign #4: His attire gets professional.</h3></div>
+<div class="pillar-body">
                         <p>If he was not always dressing well and suddenly changes to a more professional look, he might be attending interviews during lunch breaks or coffee breaks. He might be attending an interview before coming to the office so he should be dressed for the occasion.</p>
 
-                        <h4>Sign #5: His attitude towards co-workers changes suddenly.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">05</span><h3 class="pillar-title">Sign #5: His attitude towards co-workers changes suddenly.</h3></div>
+<div class="pillar-body">
                         <p>Since he has already decided to leave, he doesn't have to maintain a very good relationship with his co-workers anymore. He no longer needs help from others to perform tasks in the current project because he knows that he will stop working for the project eventually.</p>
 
-                        <h4>Sign #6: His office timings change and become stable.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">06</span><h3 class="pillar-title">Sign #6: His office timings change and become stable.</h3></div>
+<div class="pillar-body">
                         <p>He used to work late nights in the interest to achieve project deadlines but now he doesn't feel the need to do so. He makes the office a 9-6 job and refuses to work more than 9 hours. He also won't be willing to spend time during the weekends when the project/business demands because he has to attend/prepare for other interviews.</p>
 
-                        <h4>Sign #7: His involvement in the project reduces.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">07</span><h3 class="pillar-title">Sign #7: His involvement in the project reduces.</h3></div>
+<div class="pillar-body">
                         <p>The project's success is no longer affecting his future. He might not be getting enough time to involve deeply in the project because he has to prepare for interviews which consumes a lot of his time too.</p>
 
-                        <h4>Sign #8: He doesn't want to showcase his work much.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">08</span><h3 class="pillar-title">Sign #8: He doesn't want to showcase his work much.</h3></div>
+<div class="pillar-body">
                         <p>As he will be moving on, there is no need to showcase what he has done in the past. He is not expecting a pay scale rise anyway. Neither is he expecting any promotion from the company.</p>
 
-                        <h4>Sign #9: He reduces involvement in social activities.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">09</span><h3 class="pillar-title">Sign #9: He reduces involvement in social activities.</h3></div>
+<div class="pillar-body">
                         <p>There is no need to involve in Facebook posts or replying to a Slack channel. There's no need to write blog posts in the company's internal blog domain. His overall social activity reduces.</p>
 
-                        <h4>Sign #10: He is up-to-date with the latest technologies.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">10</span><h3 class="pillar-title">Sign #10: He is up-to-date with the latest technologies.</h3></div>
+<div class="pillar-body">
                         <p>Because he has been preparing for different interviews he's always up-to-date with the latest and greatest technologies. He starts writing syntactically correct code in the project work. He has developed so much knowledge on technologies that are not relevant for the project.</p>
 
-                        <h4>Sign #11: He gets very active on LinkedIn.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">11</span><h3 class="pillar-title">Sign #11: He gets very active on LinkedIn.</h3></div>
+<div class="pillar-body">
                         <p>You will find him spending long hours on LinkedIn. He will be connecting to different people and applying to jobs continuously. He will start writing articles and his profile is always up-to-date.</p>
 
-                        <h4>Sign #12: He wants to attend meetups, conferences and training workshops.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">12</span><h3 class="pillar-title">Sign #12: He wants to attend meetups, conferences and training workshops.</h3></div>
+<div class="pillar-body">
                         <p>He wants to keep himself up-to-date. The current company is not giving him enough information about the latest technologies. Conferences and meetups are also a great way to meet new people outside the company.</p>
 
-                        <h4>Sign #13: He becomes very quiet at the desk.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">13</span><h3 class="pillar-title">Sign #13: He becomes very quiet at the desk.</h3></div>
+<div class="pillar-body">
                         <p>He doesn't talk as much as before. He's avoiding generating many relationships with the co-workers. He also doesn't want them to know that he's been preparing for interviews.</p>
 
-                        <h4>Sign #14: He got a promotion recently.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">14</span><h3 class="pillar-title">Sign #14: He got a promotion recently.</h3></div>
+<div class="pillar-body">
                         <p>This is a shocker for a few people. The moment he gets a promotion, he is also awarded a lot of job offers which are better than the current company. So in spite of the fact that he recently got a promotion and a raise, he would choose a different opportunity which is far better.</p>
 
-                        <h4>Sign #15: He has not received a promotion for a long time.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">15</span><h3 class="pillar-title">Sign #15: He has not received a promotion for a long time.</h3></div>
+<div class="pillar-body">
                         <p>The longer he becomes stagnant in the current role, the more he thinks to leave the company. Nobody wants to remain as a software engineer for more than four years. People want to grow along with the company.</p>
 
-                        <h4>Sign #16: His major friends have all left the company recently.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">16</span><h3 class="pillar-title">Sign #16: His major friends have all left the company recently.</h3></div>
+<div class="pillar-body">
                         <p>He has been contacting them and getting to know about the different opportunities that are present outside of the current company. They might be pushing him to leave as well and influencing him with a lot of pay scale.</p>
 
-                        <h4>Sign #17: He gets into a war with co-workers.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">17</span><h3 class="pillar-title">Sign #17: He gets into a war with co-workers.</h3></div>
+<div class="pillar-body">
                         <p>Since there is no reason for him to maintain good relationships with the co-workers he decides to enter into conflicts. He doesn't agree with their emotions and inputs for the current project.</p>
 
-                        <h4>Sign #18: He starts delegating his work often.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">18</span><h3 class="pillar-title">Sign #18: He starts delegating his work often.</h3></div>
+<div class="pillar-body">
                         <p>Even though he knows how to do the work, he will start delegating to other workers. This way he gets extra time to prepare for different interviews.</p>
 
-                        <h4>Sign #19: He complains a lot.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">19</span><h3 class="pillar-title">Sign #19: He complains a lot.</h3></div>
+<div class="pillar-body">
                         <p>Whether it is completing office work in office time, or trying to spend some extra time at home for the office work, he starts complaining about everything.</p>
 
-                        <h4>Sign #20: He stops responding to emails and phone calls.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">20</span><h3 class="pillar-title">Sign #20: He stops responding to emails and phone calls.</h3></div>
+<div class="pillar-body">
                         <p>Even if the email is very important, he will choose not to respond to it or even simply ignore it. He doesn't want to be held accountable for anything that happens in the project.</p>
 
-                        <h4>Sign #21: His friend circle reduces in the company.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">21</span><h3 class="pillar-title">Sign #21: His friend circle reduces in the company.</h3></div>
+<div class="pillar-body">
                         <p>Since he has reduced all his social activities, his friend circle also reduces. He doesn't want to make more friends because he's leaving anyway. You will find him having lunch alone many times.</p>
 
-                        <h4>Sign #22: His friend circle increases outside the company.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">22</span><h3 class="pillar-title">Sign #22: His friend circle increases outside the company.</h3></div>
+<div class="pillar-body">
                         <p>He reduces his friend circle in the current company but there is a heavy need to increase his friend circle outside. He starts making new friends who are very professional whether it be on LinkedIn, Facebook or face-to-face.</p>
 
-                        <h4>Sign #23: He participates more in Hackathons outside the company.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">23</span><h3 class="pillar-title">Sign #23: He participates more in Hackathons outside the company.</h3></div>
+<div class="pillar-body">
                         <p>There are companies that give out jobs for the people who have won hackathons. Hackathons are a great way to participate and earn your rights to get a new job. He can also add this in his LinkedIn profile.</p>
 
-                        <h4>Sign #24: He starts taking remote education like MBA.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">24</span><h3 class="pillar-title">Sign #24: He starts taking remote education like MBA.</h3></div>
+<div class="pillar-body">
                         <p>He might be willing to have higher education. A better job or a better role will demand higher education. Sometimes in order to become a manager, you need to have MBA.</p>
 
-                        <h4>Sign #25: He joins a lot of job seeking groups on Facebook.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">25</span><h3 class="pillar-title">Sign #25: He joins a lot of job seeking groups on Facebook.</h3></div>
+<div class="pillar-body">
                         <p>Different recruiters start posting jobs on Facebook groups because they are very popular. Check out his activity on Facebook and the kind of groups that he's joining.</p>
 
-                        <h4>Sign #26: He starts contributing to many open source projects.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">26</span><h3 class="pillar-title">Sign #26: He starts contributing to many open source projects.</h3></div>
+<div class="pillar-body">
                         <p>If he can contribute to different open source projects, his GitHub profile increases. Some companies demand that you have to have contributed to different open source projects for them to consider you as technically competent.</p>
 
-                        <h4>Sign #27: He takes long coffee/lunch breaks.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">27</span><h3 class="pillar-title">Sign #27: He takes long coffee/lunch breaks.</h3></div>
+<div class="pillar-body">
                         <p>You will see him taking longer coffee breaks than usual. This is because he can take them as he is not so involved in the project anymore.</p>
 
-                        <h4>Sign #28: He uses his mouse more than the keyboard.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">28</span><h3 class="pillar-title">Sign #28: He uses his mouse more than the keyboard.</h3></div>
+<div class="pillar-body">
                         <p>Typically, in IT jobs, people use the keyboard more than the mouse. If you hear mouse clicks all the time, he might be just passing time on YouTube or Facebook.</p>
 
-                        <h4>Sign #29: He gets a lot of phone calls during office hours.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">29</span><h3 class="pillar-title">Sign #29: He gets a lot of phone calls during office hours.</h3></div>
+<div class="pillar-body">
                         <p>He might be getting phone calls from different recruiters due to updating his resume/CV in different job seeking websites. If you observe him leaving his desk to attend phone calls and finding private rooms, they could be from recruiters.</p>
 
-                        <h4>Sign #30: He suddenly gets sick and is perfectly healthy the next day.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">30</span><h3 class="pillar-title">Sign #30: He suddenly gets sick and is perfectly healthy the next day.</h3></div>
+<div class="pillar-body">
                         <p>He will suddenly start applying for vacation for the day saying that he is very sick. But the very next day you will find him perfectly healthy. This is because he had taken a vacation to attend a certain interview.</p>
 
-                        <h4>Sign #31: He is found a bit sad often.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">31</span><h3 class="pillar-title">Sign #31: He is found a bit sad often.</h3></div>
+<div class="pillar-body">
                         <p>Since he already knows that he will be leaving the company, and if he had some really close friends, he will definitely be a little bit sad that he now has to leave them all in the interest of a better opportunity.</p>
 
-                        <h4>Sign #32: He starts doing stuff that generates passive income.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">32</span><h3 class="pillar-title">Sign #32: He starts doing stuff that generates passive income.</h3></div>
+<div class="pillar-body">
                         <p>He will start looking out to generate passive income by doing certain jobs online or by trying to market a business that he owns. All this to provide a cushion in case he leaves the company and doesn't find a job quickly.</p>
 
-                        <h4>Sign #33: He has knowledge of unnecessary topics that are not required for the job.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">33</span><h3 class="pillar-title">Sign #33: He has knowledge of unnecessary topics that are not required for the job.</h3></div>
+<div class="pillar-body">
                         <p>As he is now up-to-date with so many other technologies, he has a lot of knowledge to attend interviews. Sometimes unknowingly, he will exhibit it during meetings.</p>
 
-                        <h4>Sign #34: He becomes a bit secretive.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">34</span><h3 class="pillar-title">Sign #34: He becomes a bit secretive.</h3></div>
+<div class="pillar-body">
                         <p>His usual activities tend to be a bit secretive as he now has to attend phone calls in private rooms and has to take care that his laptop screen is covered. He starts installing screen filters so that a co-worker is unaware of which websites he is visiting.</p>
 
-                        <h4>Sign #35: He is trying to shift his house far from the campus.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">35</span><h3 class="pillar-title">Sign #35: He is trying to shift his house far from the campus.</h3></div>
+<div class="pillar-body">
                         <p>He might have already got a different job and is getting ready to make the move by shifting his family as well.</p>
 
-                        <h4>Sign #36: He is selling all the household items.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">36</span><h3 class="pillar-title">Sign #36: He is selling all the household items.</h3></div>
+<div class="pillar-body">
                         <p>If you suddenly see him selling all the house furniture and you observe some of the above-mentioned signs, then the reason could be to shift to a different city/country as he got a better opportunity over there.</p>
 
-                        <h4>Sign #37: He starts suggesting other co-workers to quit.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">37</span><h3 class="pillar-title">Sign #37: He starts suggesting other co-workers to quit.</h3></div>
+<div class="pillar-body">
                         <p>Suggesting/influencing other employees to quit is prohibited in most companies. If he is doing this in spite of knowing the consequences, he has already checked out and it doesn't affect him much.</p>
 
-                        <h4>Sign #38: He exhibits happiness all the time and is relieved.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">38</span><h3 class="pillar-title">Sign #38: He exhibits happiness all the time and is relieved.</h3></div>
+<div class="pillar-body">
                         <p>He is now relieved from the project work, deadlines or even milestones. When everyone on the team is busy and tensed of the pending work before the deadline, you will find him happy and relieved.</p>
 
-                        <h4>Sign #39: He doesn't carry work tension to home.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">39</span><h3 class="pillar-title">Sign #39: He doesn't carry work tension to home.</h3></div>
+<div class="pillar-body">
                         <p>If you have known that he was carrying his office work to home and all of a sudden there is no work at home, he has checked out from the company.</p>
 
-                        <h4>Sign #40: He complains about his economic status and debts he has.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">40</span><h3 class="pillar-title">Sign #40: He complains about his economic status and debts he has.</h3></div>
+<div class="pillar-body">
                         <p>If the reason for him to leave was a low salary hike, he might have had a fight with the management. He will complain about his own status as he needs more money due to various responsibilities.</p>
 
-                        <h4>Sign #41: He complains about work-life balance.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">41</span><h3 class="pillar-title">Sign #41: He complains about work-life balance.</h3></div>
+<div class="pillar-body">
                         <p>If you see him complaining about it publicly, he is just trying to find out reasons to go home early as the project is not valuable to him anymore.</p>
 
-                        <h4>Sign #42: He had a major life event/change.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">42</span><h3 class="pillar-title">Sign #42: He had a major life event/change.</h3></div>
+<div class="pillar-body">
                         <p>Some employees tend to change their profession along with a major life event like marriage. This is because more responsibilities will be added in life and they need to accommodate enough expenses as a result.</p>
 
-                        <h4>Sign #43: He stops giving innovative ideas to the team/project.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">43</span><h3 class="pillar-title">Sign #43: He stops giving innovative ideas to the team/project.</h3></div>
+<div class="pillar-body">
                         <p>What's the point in giving out innovative ideas and make the project a grand success when he knows that he will not be at the bar when they celebrate after the success?</p>
 
-                        <h4>Sign #44: He doesn't help his team during roadblocks.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">44</span><h3 class="pillar-title">Sign #44: He doesn't help his team during roadblocks.</h3></div>
+<div class="pillar-body">
                         <p>If he is a senior engineer and you have always seen him helping others in resolving their roadblocks, and if he stops helping all of a sudden, it is a sign that he doesn't care about the project anymore.</p>
 
-                        <h4>Sign #45: There are rumours about him leaving.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">45</span><h3 class="pillar-title">Sign #45: There are rumours about him leaving.</h3></div>
+<div class="pillar-body">
                         <p>Rumours are still valid when they come from different sources. If he has told some of his close friends that he has applied resignation papers, they might have told others too.</p>
 
-                        <h4>Sign #46: He starts doing freelancing work.</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">46</span><h3 class="pillar-title">Sign #46: He starts doing freelancing work.</h3></div>
+<div class="pillar-body">
                         <p>Websites like freelancers.com are very popular these days and they generate a lot of passive income. If you see him logging into such websites often, he is definitely preparing to quit the company soon.</p>
 
-                        <h4>Sign #47: He is actively involved in getting his Passport/Visa.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">47</span><h3 class="pillar-title">Sign #47: He is actively involved in getting his Passport/Visa.</h3></div>
+<div class="pillar-body">
                         <p>Unless he has been assigned an onsite travel or has planned a trip with his family, if he is actively involved in getting his visa and the management has no clue why, he is definitely moving to a different company.</p>
 
-                        <h4>Sign #48: He starts playing games in the office.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">48</span><h3 class="pillar-title">Sign #48: He starts playing games in the office.</h3></div>
+<div class="pillar-body">
                         <p>If you always have seen him work and now he is participating in all sorts of games and starts playing using the office laptop or his mobile phone more than usual, he has definitely lost interest in the project.</p>
 
-                        <h4>Sign #49: He starts marketing his business.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">49</span><h3 class="pillar-title">Sign #49: He starts marketing his business.</h3></div>
+<div class="pillar-body">
                         <p>He starts marketing some other business that he is planning to start or one that he already owns. He wants to attract certain potential clients and grow the business so that he can get relieved from his duties.</p>
 
-                        <h4>Sign #50: He starts praising other companies.</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">50</span><h3 class="pillar-title">Sign #50: He starts praising other companies.</h3></div>
+<div class="pillar-body">
                         <p>He will start praising other companies and will yell about the salary that is currently being paid in the market. He will start these discussions and will have long 1-on-1s with his manager.</p>
 
                         <div id="mock-interview-ad"></div>
@@ -319,7 +587,21 @@
         window.addEventListener('scroll', function() { const article = document.querySelector('.article-content'); const progressBar = document.getElementById('reading-progress'); const backToTop = document.getElementById('back-to-top'); if (article) { const scrollY = window.scrollY; const articleTop = article.offsetTop; const articleHeight = article.offsetHeight; const progress = Math.min(100, Math.max(0, ((scrollY - articleTop + window.innerHeight) / articleHeight) * 100)); progressBar.style.width = progress + '%'; } backToTop.classList.toggle('visible', window.scrollY > 500); });
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
+
     </script>
 </body>
 
 </html>
+</div>
+</div>

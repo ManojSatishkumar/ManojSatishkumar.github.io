@@ -180,6 +180,57 @@
         .js-reveal .reveal.in-view { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
     </style>
+
+    <style>
+        /* ================= Immersive components (matches latest articles) ================= */
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .pullquote i { display: block; margin-bottom: 0.3em; font-size: 1.4rem; color: var(--c-violet); opacity: 0.7; }
+
+        .tldr { border: 1px solid var(--color-border); border-radius: 18px; padding: 1.4em 1.6em; margin: 1.6em 0; background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(139, 92, 246, 0.08)); }
+        .tldr-label { display: flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.9em; }
+        .article-prose .tldr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75em; }
+        .article-prose .tldr li { display: flex; gap: 0.8em; margin: 0; font-size: 1rem; line-height: 1.6; }
+        .tldr li i { color: var(--c-sky); margin-top: 0.32em; }
+
+        .pillar { --pillar: var(--c-sky); position: relative; margin: 1.6em 0; padding: 1.6em 1.6em 1.5em; border-radius: 22px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+        .pillar:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .pillar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--pillar); }
+        .pillar--violet { --pillar: var(--c-violet); }
+        .pillar--amber { --pillar: var(--c-amber); }
+        .pillar--rose { --pillar: var(--c-rose); }
+        .pillar--emerald { --pillar: var(--c-emerald); }
+        .pillar-head { display: flex; align-items: center; gap: 0.9em; margin-bottom: 0.9em; }
+        .pillar-num { font-family: var(--font-mono); font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--pillar); opacity: 0.9; }
+        .pillar-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 1.15rem; flex-shrink: 0; }
+        .article-prose .pillar-title { margin: 0; font-family: var(--font-sans); font-size: 1.3rem; font-weight: 800; line-height: 1.25; color: var(--ink-strong); }
+        .article-prose .pillar p { margin-bottom: 0.9em; }
+        .article-prose .pillar p:last-child { margin-bottom: 0; }
+
+        .article-prose .checklist { list-style: none; padding: 0; margin: 0.6em 0 1em; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+        .article-prose .checklist li { margin: 0; display: flex; gap: 0.7em; font-size: 0.97rem; line-height: 1.5; }
+        .checklist li i { color: var(--c-emerald); margin-top: 0.3em; }
+
+        .chip-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 1em 0 1.1em; }
+        .chip-card { --pillar: var(--c-violet); display: flex; flex-direction: column; gap: 8px; padding: 0.9em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--pillar) 28%, transparent); background: color-mix(in srgb, var(--pillar) 6%, transparent); font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--ink-strong); transition: transform 0.2s; }
+        .chip-card:hover { transform: translateY(-2px); }
+        .chip-card i { font-size: 1.05rem; color: var(--pillar); }
+        .chip-card--sky { --pillar: var(--c-sky); } .chip-card--amber { --pillar: var(--c-amber); } .chip-card--rose { --pillar: var(--c-rose); } .chip-card--emerald { --pillar: var(--c-emerald); }
+
+        .final-q { margin: 2em 0 0.6em; padding: 2em 1.8em; border-radius: 22px; text-align: center; border: 1px solid var(--color-border); background: linear-gradient(180deg, rgba(14, 165, 233, 0.07), rgba(139, 92, 246, 0.07)), var(--color-surface); box-shadow: var(--shadow-md); }
+        .final-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.6em; }
+        .final-q p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; color: var(--ink-strong); margin: 0 0 1.2em; }
+        .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+        .cta:hover { transform: translateY(-1px); text-decoration: none; }
+        .cta--primary { color: #fff; background: var(--grad-brand); box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35); }
+        .cta--ghost { color: var(--ink-strong); border: 1px solid var(--color-border); background: var(--color-surface); }
+
+        html[data-theme="dark"] .article-prose .conclusion { color: #f8fafc; }
+    </style>
     <script>
         if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
     </script>
@@ -214,45 +265,82 @@
                     </header>
 
                     <div class="article-prose">
-                        <p>As an interviewer myself, I get so many chat messages on LinkedIn from job seekers asking for a referral. While it is extremely difficult to reply to all of them, I do look at some of them every now and then. Unknowingly, <strong>few messages and profiles catch my attention</strong> and I dig deeper into profiles.</p>
-                        
+                        <p class="lede reveal">As an interviewer myself, I get so many chat messages on LinkedIn from job seekers asking for a referral. While it is extremely difficult to reply to all of them, I do look at some of them every now and then. Unknowingly, <strong>few messages and profiles catch my attention</strong> and I dig deeper into profiles.</p>
+
                         <p>Internet is a powerful place and a tool to use. It has changed the world forever. It has changed the way people meet, get opportunities and also make a living for themselves.</p>
-                        
+
                         <p>Back in those days, when I was searching for a job at one of the Fortune Top 10 companies, I wish I was aware of the mistakes that I was doing before asking for a job referral. So I decided to write this blog post on what I learned from my past experience.</p>
 
-                        <h4 class="reveal">#1 - Build up your portfolio first</h4>
-                        
-                        <p>Your LinkedIn profile should have crisp details and all the information needed for a viewer <strong>at first glance</strong>. You need to have a cover pic that describes the kind of skills you possess or at least gives a positive impression.</p>
-                        
-                        <p>Your <strong>"About"</strong> section should have the details about your areas of expertise, your email ID, and demo links if you have done any projects and hosted them online. Also, describe your passion towards the work area. It helps to connect better.</p>
-                        
-                        <p>Attachments play a big role too. Make sure to attach your CV in your profile's featured section and that the viewer is able to download it if needed.</p>
-
-                        <h4 class="reveal">#2 - GitHub repositories are noticed</h4>
-                        
-                        <p>Software developers sometimes ask for referrals but forget to put a link to their GitHub profile in the Resume. Your GitHub profile reflects your enthusiasm and involvement in software development.</p>
-                        
-                        <div class="highlight-box">
-                            <em>As an interviewer myself, when I get a resume from my HR, the <strong>first thing I do is check the first GitHub repository</strong> in the profile and see if their coding style is good and if they have added proper configuration like linters and pre-commit hooks.</em>
+                        <div class="tldr reveal">
+                            <div class="tldr-label"><i class="fas fa-bolt"></i> The 5 ways, fast</div>
+                            <ul>
+                                <li><i class="fas fa-id-badge"></i><span><strong>Build your portfolio first</strong> — make your profile sell itself at first glance.</span></li>
+                                <li><i class="fas fa-code-branch"></i><span><strong>GitHub gets noticed</strong> — interviewers check it before anything else.</span></li>
+                                <li><i class="fas fa-handshake"></i><span><strong>Know your referring buddy</strong> — relationship before request.</span></li>
+                                <li><i class="fas fa-chart-line"></i><span><strong>Bring quantitative facts</strong> — numbers, demos, scores.</span></li>
+                                <li><i class="fas fa-ban"></i><span><strong>Skip the career page</strong> — a referral outranks a duplicate application.</span></li>
+                            </ul>
                         </div>
 
-                        <h4 class="reveal">#3 - Know your referring buddy better</h4>
-                        
-                        <p>If you are randomly texting someone and attaching your CV to the chat, 9/10 times you won't get a reply because there are many people like you doing the same. They have work to do and they are doing their best to help few people.</p>
-                        
-                        <p>Before asking for a referral, please <strong>get to know the person</strong>. Look at their posts and try to have a casual conversation and tell them that you like their work. By directly jumping to the referral topic, it shows that you only care for what you want.</p>
+                        <div class="pillar reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">01</span>
+                                <span class="pillar-icon g-sky"><i class="fas fa-id-badge" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Build up your portfolio first</h3>
+                            </div>
+                            <p>Your LinkedIn profile should have crisp details and all the information needed for a viewer <strong>at first glance</strong>. You need to have a cover pic that describes the kind of skills you possess or at least gives a positive impression.</p>
+                            <p>Your <strong>"About"</strong> section should have the details about your areas of expertise, your email ID, and demo links if you have done any projects and hosted them online. Also, describe your passion towards the work area. It helps to connect better.</p>
+                            <p>Attachments play a big role too. Make sure to attach your CV in your profile's featured section and that the viewer is able to download it if needed.</p>
+                        </div>
 
-                        <h4 class="reveal">#4 - Bring quantitative points &amp; facts</h4>
-                        
-                        <p>As much as your profile, your approach, and words are important, the facts that you bring along have a significant impact on the impression. Include a demo of a recent project you made, the number of open-source contributions, your Stack Overflow points, or the number of articles you have published.</p>
-                        
-                        <p><strong>Hacker Rank, LeetCode scores are also valuable.</strong></p>
+                        <div class="pillar pillar--violet reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">02</span>
+                                <span class="pillar-icon g-violet"><i class="fas fa-code-branch" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">GitHub repositories are noticed</h3>
+                            </div>
+                            <p>Software developers sometimes ask for referrals but forget to put a link to their GitHub profile in the Resume. Your GitHub profile reflects your enthusiasm and involvement in software development.</p>
 
-                        <h4 class="reveal">#5 - Don't apply on the company career page</h4>
-                        
-                        <p>When employees refer a profile, it gets a <strong>higher priority</strong> than profiles uploaded on career page by job seekers. But when the employee tries to refer you, and the CV already exists in the system, many companies don't accept duplicate entries.</p>
-                        
-                        <p>So please try to get a referral by showing your skills and don't hurry up and upload your profile on the company website career page.</p>
+                            <div class="highlight-box">
+                                <em>As an interviewer myself, when I get a resume from my HR, the <strong>first thing I do is check the first GitHub repository</strong> in the profile and see if their coding style is good and if they have added proper configuration like linters and pre-commit hooks.</em>
+                            </div>
+                        </div>
+
+                        <div class="pillar pillar--amber reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">03</span>
+                                <span class="pillar-icon g-amber"><i class="fas fa-handshake" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Know your referring buddy better</h3>
+                            </div>
+                            <p>If you are randomly texting someone and attaching your CV to the chat, 9/10 times you won't get a reply because there are many people like you doing the same. They have work to do and they are doing their best to help few people.</p>
+                            <p>Before asking for a referral, please <strong>get to know the person</strong>. Look at their posts and try to have a casual conversation and tell them that you like their work. By directly jumping to the referral topic, it shows that you only care for what you want.</p>
+                        </div>
+
+                        <div class="pillar pillar--rose reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">04</span>
+                                <span class="pillar-icon g-rose"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Bring quantitative points &amp; facts</h3>
+                            </div>
+                            <p>As much as your profile, your approach, and words are important, the facts that you bring along have a significant impact on the impression. The stronger your evidence, the easier it is for your referring buddy to advocate for you:</p>
+                            <ul class="checklist">
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>A demo of a recent project you made</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Number of open-source contributions</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Stack Overflow points</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Articles you have published</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>HackerRank / LeetCode scores</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="pillar pillar--emerald reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">05</span>
+                                <span class="pillar-icon g-emerald"><i class="fas fa-ban" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Don't apply on the company career page</h3>
+                            </div>
+                            <p>When employees refer a profile, it gets a <strong>higher priority</strong> than profiles uploaded on career page by job seekers. But when the employee tries to refer you, and the CV already exists in the system, many companies don't accept duplicate entries.</p>
+                            <p>So please try to get a referral by showing your skills and don't hurry up and upload your profile on the company website career page.</p>
+                        </div>
 
                         <div id="mock-interview-ad"></div>
 
@@ -260,6 +348,15 @@
                             <p><strong>That being said,</strong></p>
                             <p>Remember, you need to work for it and then gain some insights, build a few projects and make your profile worthy to look at. You will have a higher chance of getting into that dream company of yours.</p>
                             <p><strong>All the best!</strong> 🚀</p>
+                        </div>
+
+                        <div class="final-q reveal">
+                            <div class="final-kicker">One last thing</div>
+                            <p>A referral opens the door. <span class="title-hl">Your profile walks through it.</span></p>
+                            <div class="cta-row">
+                                <a class="cta cta--primary" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://manojsatishkumar.com/blog/linkedin-job-referral.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>Share it on LinkedIn</a>
+                                <a class="cta cta--ghost" href="/blog/zoom-interview-tips.html"><i class="fas fa-arrow-right" aria-hidden="true"></i>Read: Zoom interview tips</a>
+                            </div>
                         </div>
                     </div>
 

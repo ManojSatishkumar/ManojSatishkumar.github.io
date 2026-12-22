@@ -29,7 +29,7 @@
     <link rel="shortcut icon" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
@@ -66,6 +66,119 @@
         .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transition: all 0.3s; cursor: pointer; z-index: 100; border: none; }
         .back-to-top.visible { opacity: 1; visibility: visible; }
   </style>
+    <style>
+        /* ================= Immersive design system (matches latest articles) ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+        .article-prose .highlight-box { border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(139, 92, 246, 0.06)); font-family: var(--font-serif); font-style: italic; font-size: 1.12em; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+        .article-prose .conclusion { position: relative; overflow: hidden; border: none; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.25), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); color: #f8fafc; box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .article-prose .conclusion p { margin-bottom: 0.9em; }
+        .article-prose .conclusion p:last-child { margin-bottom: 0; }
+        .article-prose .conclusion strong { color: #67e8f9; }
+
+        .reading-progress { background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+
+        /* ===== Redesign: Engineer-vs-Architect dual identity theme ===== */
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* Dimension comparison cards */
+        .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.6em 0; }
+        @media (max-width: 700px) { .duo { grid-template-columns: 1fr; } }
+        .role { --role: var(--c-sky); position: relative; padding: 1.3em 1.3em 1.4em; border-radius: 20px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .role:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .role::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--role); }
+        .role--arch { --role: var(--c-violet); background: linear-gradient(180deg, color-mix(in srgb, var(--c-violet) 7%, transparent), transparent 55%), var(--color-surface); }
+        .role-head { display: flex; align-items: center; gap: 0.7em; margin-bottom: 0.8em; }
+        .role-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 1rem; flex-shrink: 0; }
+        .role-name { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--role); }
+        .article-prose .role p { margin-bottom: 0.8em; font-size: 1rem; line-height: 1.65; }
+        .article-prose .role p:last-child { margin-bottom: 0; }
+        .role p strong { color: var(--ink-strong); }
+
+        /* Focus-mode toggle: isolate one role across the whole article */
+        .focus-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 1.6em 0 0.4em; padding: 0.9em 1.1em; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); position: sticky; top: 84px; z-index: 50; }
+        .focus-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
+        .focus-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--color-border); background: transparent; color: var(--ink-strong); font-family: var(--font-sans); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .focus-btn:hover { border-color: var(--c-violet); color: var(--c-violet); }
+        .focus-btn:focus-visible { outline: 2px solid var(--c-violet); outline-offset: 2px; }
+        .focus-btn[aria-pressed="true"] { color: #fff; border-color: transparent; background: var(--grad-brand); }
+        .focus-hint { margin-left: auto; font-size: 0.8rem; color: var(--color-text-muted); font-style: italic; }
+        body[data-focus="eng"] .role--arch,
+        body[data-focus="arch"] .role--eng { opacity: 0.32; filter: saturate(0.4); }
+        body[data-focus="eng"] .role--eng,
+        body[data-focus="arch"] .role--arch { box-shadow: 0 0 0 2px var(--role), var(--shadow-lg); }
+        @media (prefers-reduced-motion: reduce) { .role, .focus-btn { transition: none; } }
+        @media (max-width: 900px) { .focus-bar { top: 64px; } }
+
+        /* Pull quote */
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .pullquote i { display: block; margin-bottom: 0.3em; font-size: 1.4rem; color: var(--c-violet); opacity: 0.7; }
+
+        /* Section kicker */
+        .section-kicker { display: inline-flex; align-items: center; gap: 0.6em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin: 2.6em 0 0.7em; }
+        .section-kicker::before { content: ""; width: 26px; height: 2px; background: var(--grad-brand); border-radius: 2px; }
+
+        /* Final CTA */
+        .final-q { margin: 2em 0 0.6em; padding: 2em 1.8em; border-radius: 22px; text-align: center; border: 1px solid var(--color-border); background: linear-gradient(180deg, rgba(14, 165, 233, 0.07), rgba(139, 92, 246, 0.07)), var(--color-surface); box-shadow: var(--shadow-md); }
+        .final-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.6em; }
+        .final-q p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; color: var(--ink-strong); margin: 0 0 1.2em; }
+        .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+        .cta:hover { transform: translateY(-1px); text-decoration: none; }
+        .cta--primary { color: #fff; background: var(--grad-brand); box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35); }
+        .cta--ghost { color: var(--ink-strong); border: 1px solid var(--color-border); background: var(--color-surface); }
+        .share-strip a:hover { transform: translateY(-2px); }
+
+        /* Prose section headings */
+        .article-prose .section-h2 { font-family: var(--font-sans); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 2.4em 0 0.7em; color: var(--ink-strong); }
+        .article-prose .section-h2 + p { margin-top: 0; }
+
+        /* Path list (career habits) */
+        .article-prose .path-list { list-style: none; padding: 0; margin: 1.4em 0 1.6em; display: grid; gap: 10px; }
+        .article-prose .path-list li { margin: 0; display: flex; gap: 0.8em; align-items: flex-start; padding: 0.9em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c-violet) 25%, transparent); background: color-mix(in srgb, var(--c-violet) 5%, transparent); font-size: 0.98rem; line-height: 1.55; color: var(--ink-strong); }
+        .path-list li i { flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 0.8rem; color: #fff; background: linear-gradient(135deg, #a78bfa, #7c3aed); margin-top: 0.1em; }
+
+        /* Focus-mode dimming */
+        body[data-focus="eng"] .role--arch, body[data-focus="arch"] .role--eng { opacity: 0.35; filter: saturate(0.4); }
+        body[data-focus="eng"] .role--eng, body[data-focus="arch"] .role--arch { box-shadow: 0 0 0 2px var(--role), var(--shadow-lg); }
+    </style>
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/articles-rail.css" />
@@ -87,35 +200,142 @@
                 <div class="article-body">
                     <header class="article-header">
                         <span class="article-category">Career Growth</span>
-                        <h1 class="article-title">Software Engineer vs Architect</h1>
+                        <h1 class="article-title">Software Engineer vs <span class="title-hl">Architect</span></h1>
+                        <p class="standfirst">What an Architect does differently: five differences that separate the roles.</p>
                         <div class="article-meta">
                             <div class="article-meta-item"><i class="fas fa-user"></i><span>Manoj Satishkumar</span></div>
                             <div class="article-meta-item"><i class="fas fa-clock"></i><span>6 min read</span></div>
+                            <div class="article-meta-item"><i class="fas fa-calendar"></i><span>Jan 2024</span></div>
           </div>
                     </header>
 
                     <div class="article-prose">
-                        <p>I previously wrote an article on <a href="/blog/how-to-get-promoted-to-senior-software-engineer.html">Software Engineer vs Sr. Software Engineer</a> and received an overwhelming response. This time I want to shed light on what a <strong>Software Architect</strong> does differently compared to a Jr./Sr. Software Engineer.</p>
+                        <p class="lede reveal">I previously wrote an article on <a href="/blog/how-to-get-promoted-to-senior-software-engineer.html">Software Engineer vs Sr. Software Engineer</a> and received an overwhelming response. This time I want to shed light on what a <strong>Software Architect</strong> does differently compared to a Jr./Sr. Software Engineer.</p>
 
-                        <h4>1. Technical Design of the System</h4>
-                        <p><strong>Software Engineers</strong> usually implement an already created design. They also add new features to the existing technical design of the system.</p>
-                        <p><strong>Software Architects</strong> will analyze the gaps in the software system and create new design documents for reference. They ensure that the design is ambiguity-free because it will be implemented by engineers in the future.</p>
+                        <div class="focus-bar" role="group" aria-label="Focus one role">
+                            <span class="focus-label">Focus:</span>
+                            <button type="button" class="focus-btn" data-focus="all" aria-pressed="true">Both</button>
+                            <button type="button" class="focus-btn" data-focus="eng" aria-pressed="false"><i class="fas fa-laptop-code" aria-hidden="true"></i> Engineer</button>
+                            <button type="button" class="focus-btn" data-focus="arch" aria-pressed="false"><i class="fas fa-sitemap" aria-hidden="true"></i> Architect</button>
+                            <span class="focus-hint">Toggle to spotlight one role across all five dimensions</span>
+                        </div>
 
-                        <h4>2. The Code</h4>
-                        <p><strong>Software Engineers</strong> write good quality code and implement a system. They make sure a certain functionality is completed for integration with the entire application workflow.</p>
-                        <p><strong>Software Architects</strong> also write code. The difference is that they create an initial framework or base classes and define interfaces of the system. They remain involved in understanding all features until they are integrated and tested.</p>
+                        <h2 class="section-h2">Five dimensions, one career</h2>
 
-                        <h4>3. Application Ownership</h4>
-                        <p><strong>Software Engineers</strong> possess ownership of the features they implement. They ensure the app is tested and integrated, and take account of issues during application integration and maintenance.</p>
-                        <p><strong>Software Architects</strong> take up <strong>end-to-end application ownership</strong> including all features that make up the complete product. They predict integration issues before features are merged and are responsible for the requirement-to-delivery match.</p>
+                        <p>Most articles about this comparison stay at the level of a table: role A does X, role B does Y. That is useful, but it hides the more interesting question: <em>how does a person actually move from one column to the other?</em> So this article does two things at once. First, it lays out the five dimensions where the two roles diverge, so you can see the difference clearly. Second, it reads those dimensions as a career map, so you can recognise which ones you already operate in and which are still ahead of you.</p>
 
-                        <h4>4. Project Roadmap</h4>
-                        <p><strong>Software Engineers</strong> know about the current project roadmap and ensure tasks are completed that achieve the required software functionality.</p>
-                        <p><strong>Software Architects</strong> are involved in <strong>creating these roadmaps</strong>, timelines, and are responsible for delivery deadlines and code cut-off dates. They break the epic into independent tasks for distribution among engineers.</p>
+                        <p>Keep the focus toggle at the top of the comparison cards in mind as you read. It is not decoration: it exists to help you answer, dimension by dimension, "which one am I today, and which one am I becoming?"</p>
 
-                        <h4>5. What's Next?</h4>
-                        <p><strong>Software Engineers</strong> usually make sure the software implementation + testing is completed and wait for the next functionality to implement.</p>
-                        <p><strong>Software Architects</strong> have a pretty good idea about what's coming next. They don't wait for inputs. They <strong>create opportunities</strong> and investigate gaps in the system, keeping them ready for proposing solutions to Leadership.</p>
+                        <div class="section-kicker">01 &middot; Technical design</div>
+                        <div class="duo">
+                            <div class="role role--eng reveal">
+                                <div class="role-head"><span class="role-icon g-sky"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="role-name">Software Engineer</span></div>
+                                <p>Usually implements an already created design. Also adds new features to the existing technical design of the system.</p>
+                            </div>
+                            <div class="role role--arch reveal">
+                                <div class="role-head"><span class="role-icon g-violet"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="role-name">Software Architect</span></div>
+                                <p>Analyzes the gaps in the software system and creates new design documents for reference. Ensures that the design is ambiguity-free because it will be implemented by engineers in the future.</p>
+                            </div>
+                        </div>
+
+                        <div class="section-kicker">02 &middot; The code</div>
+                        <div class="duo">
+                            <div class="role role--eng reveal">
+                                <div class="role-head"><span class="role-icon g-sky"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="role-name">Software Engineer</span></div>
+                                <p>Writes good quality code and implements a system. Makes sure a certain functionality is completed for integration with the entire application workflow.</p>
+                            </div>
+                            <div class="role role--arch reveal">
+                                <div class="role-head"><span class="role-icon g-violet"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="role-name">Software Architect</span></div>
+                                <p>Also writes code. The difference: creates an initial framework or base classes and defines interfaces of the system. Remains involved in understanding all features until they are integrated and tested.</p>
+                            </div>
+                        </div>
+
+                        <div class="section-kicker">03 &middot; Application ownership</div>
+                        <div class="duo">
+                            <div class="role role--eng reveal">
+                                <div class="role-head"><span class="role-icon g-sky"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="role-name">Software Engineer</span></div>
+                                <p>Possesses ownership of the features they implement. Ensures the app is tested and integrated, and takes account of issues during application integration and maintenance.</p>
+                            </div>
+                            <div class="role role--arch reveal">
+                                <div class="role-head"><span class="role-icon g-violet"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="role-name">Software Architect</span></div>
+                                <p>Takes up <strong>end-to-end application ownership</strong> including all features that make up the complete product. Predicts integration issues before features are merged and is responsible for the requirement-to-delivery match.</p>
+                            </div>
+                        </div>
+
+                        <div class="section-kicker">04 &middot; Project roadmap</div>
+                        <div class="duo">
+                            <div class="role role--eng reveal">
+                                <div class="role-head"><span class="role-icon g-sky"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="role-name">Software Engineer</span></div>
+                                <p>Knows about the current project roadmap and ensures tasks are completed that achieve the required software functionality.</p>
+                            </div>
+                            <div class="role role--arch reveal">
+                                <div class="role-head"><span class="role-icon g-violet"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="role-name">Software Architect</span></div>
+                                <p>Involved in <strong>creating these roadmaps</strong>, timelines, and is responsible for delivery deadlines and code cut-off dates. Breaks the epic into independent tasks for distribution among engineers.</p>
+                            </div>
+                        </div>
+
+                        <div class="section-kicker">05 &middot; What's next?</div>
+                        <div class="duo">
+                            <div class="role role--eng reveal">
+                                <div class="role-head"><span class="role-icon g-sky"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="role-name">Software Engineer</span></div>
+                                <p>Usually makes sure the software implementation + testing is completed and waits for the next functionality to implement.</p>
+                            </div>
+                            <div class="role role--arch reveal">
+                                <div class="role-head"><span class="role-icon g-violet"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span class="role-name">Software Architect</span></div>
+                                <p>Has a pretty good idea about what's coming next. Doesn't wait for inputs. <strong>Creates opportunities</strong> and investigates gaps in the system, keeping them ready for proposing solutions to Leadership.</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="pullquote reveal">
+                            <i class="fas fa-quote-left" aria-hidden="true"></i>
+                            <p>Point #5 is probably the most important one. It clearly separates an Architect from a developer.</p>
+                        </blockquote>
+
+                        <h2 class="section-h2">The pattern behind all five dimensions</h2>
+
+                        <p>Put the five dimensions side by side and a pattern emerges. In every single one, the Engineer's sentence starts with <em>executing</em> something: implementing, writing, possessing, knowing, waiting. The Architect's sentence starts with <em>creating</em> something: designing, defining, owning, breaking down, proposing. Same company, same codebase, same salary band sometimes, but the direction of travel is opposite. The Engineer moves from a plan toward working software. The Architect moves from a vague opportunity toward a plan.</p>
+
+                        <p>This is why the two roles are complementary rather than hierarchical. An excellent Engineer without an Architect is a fleet of fast engines with no steering. An excellent Architect without Engineers is a beautiful blueprint nobody builds. The tension between "make it work" and "make it right" is the engine of every good software organisation, and the reason both roles keep getting harder to hire for as systems grow.</p>
+
+                        <p>It also explains a familiar career moment: the Engineer who suddenly starts asking questions about the roadmap instead of just completing tasks. That is not a mid-life crisis; it is dimension #4 and #5 pulling them toward the Architect chair. Understanding the five dimensions is how you recognise the shift before it surprises you, and prepare for it deliberately instead of accidentally.</p>
+
+                        <h2 class="section-h2">The path from Engineer to Architect</h2>
+
+                        <p>Nobody is born an Architect. The transition is a slow re-weighting of where your value comes from. Along the way, five habits do most of the work:</p>
+
+                        <ul class="path-list">
+                            <li class="reveal"><i class="fas fa-drafting-compass" aria-hidden="true"></i><span><strong>Write the design doc before the code.</strong> Even a one-pager. Forcing ambiguity out of your head onto paper is the core Architect muscle, and dimension #1 practised weekly.</span></li>
+                            <li class="reveal"><i class="fas fa-puzzle-piece" aria-hidden="true"></i><span><strong>Own a feature end-to-end, not just a ticket.</strong> Requirement to production, including the integration pain. That is dimension #3 learned by living it.</span></li>
+                            <li class="reveal"><i class="fas fa-map" aria-hidden="true"></i><span><strong>Propose the roadmap, even unofficially.</strong> When your lead sketches next quarter's plan, ask why it is shaped that way. Dimension #4 is a conversation, not a promotion prerequisite.</span></li>
+                            <li class="reveal"><i class="fas fa-compass" aria-hidden="true"></i><span><strong>Investigate gaps before anyone asks.</strong> The Architect in dimension #5 doesn't wait for inputs. Start treating "what's missing here?" as part of your job description.</span></li>
+                            <li class="reveal"><i class="fas fa-comments" aria-hidden="true"></i><span><strong>Translate between levels.</strong> Explain technical trade-offs to product, and business intent to engineers. Architects live in the translation layer; practise living there early.</span></li>
+                        </ul>
+
+                        <p>Notice that none of these require a title change first. Every habit is available to you in your current role, today. The title follows the habits, not the other way around.</p>
+
+                        <p>There is also a quiet cost to skipping these habits. An engineer who stays purely in execution mode for years builds depth but not range: they can solve any problem handed to them, but rarely get to choose which problems are worth solving. The five habits above are simply the reverse investment: trading a little comfort now for the ability to decide, later, what gets built.</p>
+
+                        <h2 class="section-h2">When the roles blend (and why that's fine)</h2>
+
+                        <p>In smaller teams the five dimensions collapse back together, and that is healthy. The founding Engineer IS the Architect: designing on Monday morning, coding on Monday afternoon, owning the roadmap by Friday. The danger is not the blend. The danger is the unexamined blend, where an organisation quietly assumes "senior" means "architect" and never says so out loud.</p>
+
+                        <p>So use this article as a mirror. Read it and ask which dimensions you already operate in, which ones you flirt with, and which ones are still someone else's job. The engineers who answer that question honestly are the ones who wake up one day and find they have been an Architect for a year, without anyone having to announce it.</p>
+
+                        <h2 class="section-h2">Questions to ask yourself</h2>
+
+                        <p>A career article is only as useful as the questions it leaves you with. Here are five, one per dimension. Answer them honestly, and the answer tells you which chair you are sitting in today:</p>
+
+                        <ul class="checklist">
+                            <li class="reveal"><i class="fas fa-question" aria-hidden="true"></i><span><strong>Design:</strong> when a feature arrives, do you first ask "what should the system look like?" or "how do I build this ticket?"</span></li>
+                            <li class="reveal"><i class="fas fa-question" aria-hidden="true"></i><span><strong>Code:</strong> do you write code that finishes features, or code that defines how features must be written?</span></li>
+                            <li class="reveal"><i class="fas fa-question" aria-hidden="true"></i><span><strong>Ownership:</strong> is your scope "my feature works" or "the product delivers"?</span></li>
+                            <li class="reveal"><i class="fas fa-question" aria-hidden="true"></i><span><strong>Roadmap:</strong> does next quarter's plan arrive to you as a gift, or as a proposal you shaped?</span></li>
+                            <li class="reveal"><i class="fas fa-question" aria-hidden="true"></i><span><strong>Next:</strong> are you waiting for the next task, or already investigating the gap before it?</span></li>
+                        </ul>
+
+                        <h2 class="section-h2">Both begin with the same two letters</h2>
+
+                        <p><strong>Engineer</strong> and <strong>Architect</strong> share more than a company. Both begin with the same two letters: <em>Ar</em>. It is a small coincidence, but a useful one: an architect draws; an engineer builds. One removes ambiguity, the other removes doubt about whether it can be built. You need both, and the best careers in this field are the ones that quietly become both.</p>
 
                         <div id="mock-interview-ad"></div>
 
@@ -123,6 +343,15 @@
                             <p><strong>Point #5 is probably the most important one</strong> and it clearly separates an Architect from a developer.</p>
                             <p>I'll close this article by saying: <strong>'Architecting' is an 'Art'</strong>. Both of them begin with the same 2 letters. 🎨</p>
             </div>
+
+                        <div class="final-q reveal">
+                            <div class="final-kicker">One last thing</div>
+                            <p>The Engineer makes it work. <span class="title-hl">The Architect makes it inevitable.</span></p>
+                            <div class="cta-row">
+                                <a class="cta cta--primary" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://manojsatishkumar.com/blog/software-engineer-versus-architect.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>Share it on LinkedIn</a>
+                                <a class="cta cta--ghost" href="/blog/how-to-get-promoted-to-senior-software-engineer.html"><i class="fas fa-arrow-right" aria-hidden="true"></i>Read: Getting promoted to Senior</a>
+                            </div>
+                        </div>
           </div>
 
                     <div class="share-strip">
@@ -148,6 +377,31 @@
         window.addEventListener('scroll', function() { const article = document.querySelector('.article-content'); const progressBar = document.getElementById('reading-progress'); const backToTop = document.getElementById('back-to-top'); if (article) { const scrollY = window.scrollY; const articleTop = article.offsetTop; const articleHeight = article.offsetHeight; const progress = Math.min(100, Math.max(0, ((scrollY - articleTop + window.innerHeight) / articleHeight) * 100)); progressBar.style.width = progress + '%'; } backToTop.classList.toggle('visible', window.scrollY > 500); });
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Focus toggle: spotlight one role across all comparison cards
+        (function () {
+            var buttons = document.querySelectorAll('.focus-btn');
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var focus = btn.getAttribute('data-focus');
+                    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+                    if (focus === 'all') { document.body.removeAttribute('data-focus'); }
+                    else { document.body.setAttribute('data-focus', focus); }
+                });
+            });
+        })();
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
+
   </script>
 </body>
 

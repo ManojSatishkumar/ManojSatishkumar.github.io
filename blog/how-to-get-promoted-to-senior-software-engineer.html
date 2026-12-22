@@ -28,7 +28,7 @@
     <link rel="shortcut icon" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
@@ -64,6 +64,123 @@
         .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transition: all 0.3s; cursor: pointer; z-index: 100; border: none; }
         .back-to-top.visible { opacity: 1; visibility: visible; }
     </style>
+    <style>
+        /* ================= Immersive design system (matches latest articles) ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+        .article-prose .highlight-box { border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(139, 92, 246, 0.06)); font-family: var(--font-serif); font-style: italic; font-size: 1.12em; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+        .article-prose .conclusion { position: relative; overflow: hidden; border: none; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.25), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); color: #f8fafc; box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .article-prose .conclusion p { margin-bottom: 0.9em; }
+        .article-prose .conclusion p:last-child { margin-bottom: 0; }
+        .article-prose .conclusion strong { color: #67e8f9; }
+
+        .reading-progress { background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); }
+
+        /* Immersive pass 2: pillar cards, lede, pullquote, hover motion */
+        .pillar { --pillar: var(--c-sky); position: relative; margin: 1.8em 0; padding: 1.5em 1.6em 1.4em; border-radius: 22px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .pillar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--pillar); }
+        .pillar--violet { --pillar: var(--c-violet); }
+        .pillar--amber { --pillar: var(--c-amber); }
+        .pillar--rose { --pillar: var(--c-rose); }
+        .pillar--emerald { --pillar: var(--c-emerald); }
+        .pillar-head { display: flex; align-items: center; gap: 0.9em; margin-bottom: 0.9em; }
+        .pillar-num { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--pillar); opacity: 0.9; }
+        .article-prose .pillar-title { margin: 0; font-family: var(--font-sans); font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: var(--ink-strong); }
+        .article-prose .pillar p { margin-bottom: 0.9em; }
+        .article-prose .pillar p:last-child { margin-bottom: 0; }
+        .article-prose .pillar h4 { display: none; }
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .share-strip a:hover { transform: translateY(-2px); }
+        .article-prose ol li::marker { color: var(--c-violet); font-weight: 700; }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+
+        /* ===== Redesign: Promotion ladder theme ===== */
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+        .article-prose .section-h2 { font-family: var(--font-sans); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 2.4em 0 0.7em; color: var(--ink-strong); }
+        .article-prose .pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .article-prose .pillar { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+
+        /* Checklist (practice plan) */
+        .article-prose .checklist { list-style: none; padding: 0; margin: 1.4em 0 1.6em; display: grid; gap: 10px; }
+        .article-prose .checklist li { margin: 0; display: flex; gap: 0.8em; align-items: flex-start; padding: 0.9em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c-emerald) 25%, transparent); background: color-mix(in srgb, var(--c-emerald) 5%, transparent); font-size: 0.98rem; line-height: 1.55; color: var(--ink-strong); }
+        .checklist li i { flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 0.8rem; color: #fff; background: linear-gradient(135deg, #34d399, #059669); margin-top: 0.1em; }
+
+        /* Promotion ladder (interactive) */
+        .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1.6em 0; }
+        .rung { --rung: var(--c-sky); position: relative; display: flex; flex-direction: column; gap: 6px; padding: 1.1em 1.05em; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; }
+        .rung::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--rung); }
+        .rung--emerald { --rung: var(--c-emerald); } .rung--amber { --rung: var(--c-amber); } .rung--rose { --rung: var(--c-rose); }
+        .rung-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rung); }
+        .rung-title { font-weight: 800; font-size: 1.02rem; line-height: 1.3; color: var(--ink-strong); }
+        .rung-note { font-size: 0.86rem; line-height: 1.5; color: var(--color-text-muted); }
+
+        /* Mindset flip (interactive) */
+        .flip { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 1.6em 0; }
+        @media (max-width: 700px) { .flip { grid-template-columns: 1fr; } }
+        .flip-card { padding: 1.2em 1.2em 1.3em; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); }
+        .flip-card--after { border-color: rgba(139, 92, 246, 0.45); background: linear-gradient(180deg, rgba(139, 92, 246, 0.08), transparent 55%), var(--color-surface); }
+        .flip-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.6em; }
+        .flip-card--after .flip-label { color: var(--c-violet); }
+        .article-prose .flip-card p { margin-bottom: 0.7em; font-size: 0.97rem; line-height: 1.6; }
+        .article-prose .flip-card p:last-child { margin-bottom: 0; }
+        .flip-mid { align-self: center; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--grad-brand); box-shadow: 0 10px 24px rgba(139, 92, 246, 0.35); }
+        @media (max-width: 700px) { .flip-mid { justify-self: center; transform: rotate(90deg); } }
+
+        /* Pull quote */
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .pullquote i { display: block; margin-bottom: 0.3em; font-size: 1.4rem; color: var(--c-violet); opacity: 0.7; }
+
+        /* Final CTA */
+        .final-q { margin: 2em 0 0.6em; padding: 2em 1.8em; border-radius: 22px; text-align: center; border: 1px solid var(--color-border); background: linear-gradient(180deg, rgba(14, 165, 233, 0.07), rgba(139, 92, 246, 0.07)), var(--color-surface); box-shadow: var(--shadow-md); }
+        .final-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.6em; }
+        .final-q p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; color: var(--ink-strong); margin: 0 0 1.2em; }
+        .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+        .cta:hover { transform: translateY(-1px); text-decoration: none; }
+        .cta--primary { color: #fff; background: var(--grad-brand); box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35); }
+        .cta--ghost { color: var(--ink-strong); border: 1px solid var(--color-border); background: var(--color-surface); }
+        .share-strip a:hover { transform: translateY(-2px); }
+    </style>
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/articles-rail.css" />
@@ -85,49 +202,221 @@
                 <div class="article-body">
                     <header class="article-header">
                         <span class="article-category">Career Growth</span>
-                        <h1 class="article-title">8 Tips to Get Promoted to a Senior Software Engineer</h1>
+                        <h1 class="article-title">8 Tips to Get Promoted to a <span class="title-hl">Senior Software Engineer</span></h1>
+                        <p class="standfirst">Actionable strategies to accelerate your path to senior engineer.</p>
                         <div class="article-meta">
                             <div class="article-meta-item"><i class="fas fa-user"></i><span>Manoj Satishkumar</span></div>
                             <div class="article-meta-item"><i class="fas fa-clock"></i><span>12 min read</span></div>
+                            <div class="article-meta-item"><i class="fas fa-calendar"></i><span>Jan 2024</span></div>
                         </div>
                     </header>
 
                     <div class="article-prose">
-                        <p>So you are now a software engineer and you want to get promoted to a Senior Software Engineer. You want to know what you should do so that management promotes you in the upcoming appraisal cycle.</p>
+                        <p class="lede reveal">So you are now a software engineer and you want to get promoted to a Senior Software Engineer. You want to know what you should do so that management promotes you in the upcoming appraisal cycle.</p>
                         
                         <p>I myself have undergone this change and became a software architect. So I believe I am qualified to give you the right tips and tricks that you can perform to get promoted.</p>
 
-                        <h4>#1 Writing Code</h4>
+                        <h2 class="section-h2">The misconception that blocks most promotions</h2>
+
+                        <p>Most engineers waiting for a promotion are waiting for the right moment: the right project, the right manager, the right appraisal cycle. None of those moments decide anything on their own. What decides them is a pattern that management has already observed and can defend upward. The engineer waits to be chosen; the senior makes being chosen the least surprising outcome in the team.</p>
+
+                        <p>This is why the eight tips below are written as pairs rather than as a checklist. A checklist asks "have I done this?" A pair asks "in which column am I operating today?" The second question is the one that changes a career, because it can be answered honestly every single week, and the answer is what compounds.</p>
+
+                        <h2 class="section-h2">First, understand what "senior" actually means</h2>
+
+                        <p>Before any tip, one reframe. "Senior software engineer" is not a larger software engineer. It is a different job wearing a similar name. The engineer's job is to solve the problem they are given. The senior's job is to change the conditions under which problems get solved: the codebase, the standards, the process, the people. Every tip below is a variation on that single reframe, and every one of them can be started today, without permission, in your current role.</p>
+
+                        <p>There is also a timing insight worth internalising early: promotions follow behaviour, not intentions. Management does not promote what you say you want to do; they promote what they have already watched you do, repeatedly, in ways their own managers can verify. So the goal of this article is not to convince anyone. It is to give you a set of behaviours that make the decision easy for the people who do convinced it.</p>
+
+                        <h2 class="section-h2">The eight dimensions of a promotion</h2>
+
+                        <p>Here is the uncomfortable truth about promotions: nobody is promoted for doing the job they already do. They are promoted for already doing the job one level up. The title change is a formality that happens after the behaviour change is obvious. So the question is not "what do I need to do to get promoted?" but "which of these eight dimensions can I start operating in today?"</p>
+
+                        <p>Each tip below pairs the two mindsets side by side: what a software engineer does, and what a senior software engineer does in the same situation. Read each pair as a switch you can flip, one dimension at a time. The ladder at the end of this article shows the order in which the dimensions tend to matter most.</p>
+
+                        <div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">01</span><h3 class="pillar-title">#1 Writing Code</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> writes good quality code and implements a functionality for a project.</p>
                         <p><strong>Sr. Software engineer</strong> creates projects, libraries and enhances the underlying framework. They write unit tests for all edge case scenarios and know when a unit test should fail. They also create design documents and implement new workflows.</p>
 
-                        <h4>#2 Reviewing Code</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">02</span><h3 class="pillar-title">#2 Reviewing Code</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> provides comments about static analysis and lint errors, and following the coding standard.</p>
                         <p><strong>Sr. Software engineer</strong> sets up the static analyzer and linter for the project. They create sophisticated coding standards and provide guidance on how issues can be fixed.</p>
 
-                        <h4>#3 Development Process</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">03</span><h3 class="pillar-title">#3 Development Process</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> follows the software development process end to end and complies with all protocols.</p>
                         <p><strong>Sr. Software engineer</strong> creates different processes and approaches in the development ecosystem. They give KT sessions to other engineers and train them to comply with the processes.</p>
 
-                        <h4>#4 Code Quality</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">04</span><h3 class="pillar-title">#4 Code Quality</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> writes high-quality code that is tested and bug-free.</p>
                         <p><strong>Sr. Software engineer</strong> writes code tested with all edge cases and covers a wide range of unit tests and integration tests. They also validate whether the libraries/dependencies used are the right ones.</p>
 
-                        <h4>#5 Ownership</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">05</span><h3 class="pillar-title">#5 Ownership</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> partly takes ownership of the feature that needs to be implemented.</p>
                         <p><strong>Sr. Software engineer</strong> takes <strong>end-to-end ownership</strong>. They make sure quality code is written, well tested, and ensure successful deployment of the artifact.</p>
 
-                        <h4>#6 Mentorship</h4>
+                        </div>
+</div>
+<div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">06</span><h3 class="pillar-title">#6 Mentorship</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> usually receives mentorship and tries to mentor new developers.</p>
                         <p><strong>Sr. Software engineer</strong> regularly mentors software engineers, provides guidance on tackling problems, and helps them find a way out of roadblocks.</p>
 
-                        <h4>#7 Mentality</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">07</span><h3 class="pillar-title">#7 Mentality</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> may complain when asked to spend extra hours.</p>
                         <p><strong>Sr. Software engineer</strong> generally avoids complaining and takes that extra mile in the interest of getting work done. They ensure collaboration between testing and deployment teams.</p>
 
-                        <h4>#8 Relationship</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">08</span><h3 class="pillar-title">#8 Relationship</h3></div>
+<div class="pillar-body">
                         <p><strong>Software engineer</strong> maintains good relationships with team members.</p>
                         <p><strong>Sr. Software engineer</strong> develops good relationships with <strong>multiple teams</strong> in the organization. This helps build rapport that leads to project success. They ask for more ownership and responsibilities, which eventually leads to higher pay.</p>
+                        </div>
+</div>
+
+                        <h2 class="section-h2">Flip the mindset, dimension by dimension</h2>
+
+                        <p>The eight pairs above all follow one pattern. The left column is reactive: the engineer waits for the work, the standard, the process, the mentorship. The right column is proactive: the senior creates the work, sets the standard, builds the process, becomes the mentor. You can practise the switch on any given day without asking anyone for anything:</p>
+
+                        <div class="flip">
+                            <div class="flip-card reveal">
+                                <div class="flip-label">Today: the engineer</div>
+                                <p>Waits for tickets, comments on lint errors, follows the process, owns a feature, receives mentorship, complains about extra hours, knows their team.</p>
+                            </div>
+                            <span class="flip-mid" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                            <div class="flip-card flip-card--after reveal">
+                                <div class="flip-label">This quarter: the senior</div>
+                                <p>Creates libraries and design docs, sets up the linter and writes the standards, trains others on the process, owns end-to-end delivery, mentors regularly, takes the extra mile, builds rapport across teams.</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="pullquote reveal">
+                            <i class="fas fa-quote-left" aria-hidden="true"></i>
+                            <p>You are not promoted for doing the job you have. You are promoted for already doing the job one level up.</p>
+                        </blockquote>
+
+                        <h2 class="section-h2">Common traps on the way to senior</h2>
+
+                        <p>Three traps catch capable engineers on this path, and each one maps to a dimension being skipped. The first is the volume trap: believing that more output equals more seniority, when output without direction is just noise (dimensions 1 and 4 unexamined). The second is the gatekeeper trap: doing excellent reviews but never leaving the review seat, so your influence stays confined to pull requests (dimension 2 never becomes dimension 3). The third is the visibility trap: doing senior work quietly and then being surprised when the appraisal cycle does not reflect it. Ownership (dimension 5) and relationship (dimension 8) exist because promotions are granted in rooms you are not in.</p>
+
+                        <p>None of these traps require you to become a different person. They require you to notice, dimension by dimension, when you have slipped back into the reactive column. The flip diagram above is not decoration; it is the diagnostic. Run it monthly.</p>
+
+                        <h2 class="section-h2">A quarter-long practice plan</h2>
+
+                        <p>Reading the eight tips changes nothing on its own. What changes a career is a rhythm. Here is a simple quarterly rhythm built directly from the eight dimensions, small enough to sustain and visible enough to matter:</p>
+
+                        <ul class="checklist">
+                            <li class="reveal"><i class="fas fa-check" aria-hidden="true"></i><span><strong>Every week:</strong> write one thing beyond the ticket (a library extraction, an edge-case test, a design note). Dimension 1.</span></li>
+                            <li class="reveal"><i class="fas fa-check" aria-hidden="true"></i><span><strong>Every review:</strong> leave one comment that teaches rather than blocks. Dimension 2.</span></li>
+                            <li class="reveal"><i class="fas fa-check" aria-hidden="true"></i><span><strong>Every month:</strong> document one process improvement as if a new hire had to follow it. Dimension 3.</span></li>
+                            <li class="reveal"><i class="fas fa-check" aria-hidden="true"></i><span><strong>Every feature:</strong> claim end-to-end ownership out loud, in writing, before the work starts. Dimension 5.</span></li>
+                            <li class="reveal"><i class="fas fa-check" aria-hidden="true"></i><span><strong>Every month:</strong> mentor one person through one roadblock, and build one cross-team relationship. Dimensions 6 and 8.</span></li>
+                        </ul>
+
+                        <p>Run this for two appraisal cycles and the promotion conversation stops being a request. It becomes a confirmation of something everyone already agrees on. That is the point of the whole exercise: make the behaviour change first, and let the title catch up.</p>
+
+                        <h2 class="section-h2">The order of the climb</h2>
+
+                        <p>The eight tips are not a checklist to complete in order; they compound in a rough sequence. Most engineers make the first move somewhere in dimensions 1 and 4 (code and quality), get noticed in dimensions 2 and 3 (review and process), and are finally promoted through dimensions 5 to 8 (ownership, mentorship, mentality, relationship), because those are the ones management can see from above:</p>
+
+                        <div class="ladder">
+                            <div class="rung reveal">
+                                <span class="rung-label">Stage 1</span>
+                                <div class="rung-title">Dimensions 1 &amp; 4</div>
+                                <div class="rung-note">Write code beyond the ticket: libraries, edge-case tests, framework work. This is where credibility starts.</div>
+                            </div>
+                            <div class="rung rung--emerald reveal">
+                                <span class="rung-label">Stage 2</span>
+                                <div class="rung-title">Dimensions 2 &amp; 3</div>
+                                <div class="rung-note">Set the standards, build the process, train others on it. Now the team depends on your judgement, not just your output.</div>
+                            </div>
+                            <div class="rung rung--amber reveal">
+                                <span class="rung-label">Stage 3</span>
+                                <div class="rung-title">Dimension 5</div>
+                                <div class="rung-note">Take end-to-end ownership. Requirement to production. This is the dimension promotions are actually decided on.</div>
+                            </div>
+                            <div class="rung rung--rose reveal">
+                                <span class="rung-label">Stage 4</span>
+                                <div class="rung-title">Dimensions 6, 7 &amp; 8</div>
+                                <div class="rung-note">Mentor, carry the mentality, build cross-team rapport. Management sees these from above, and they are what make the case for you in the room.</div>
+                            </div>
+                        </div>
+
+                        <h2 class="section-h2">Why the pattern repeats eight times</h2>
+
+                        <p>Before the eight tips, notice the shape they share. Every single one is the same sentence with the subject changed: "the engineer does X, the senior does Y, where Y is X plus creation." Writing code becomes creating libraries. Commenting on lint errors becomes creating standards. Following the process becomes creating processes. Owning a feature becomes owning the outcome. Receiving mentorship becomes giving it. Complaining becomes bridging. Knowing your team becomes knowing the organisation.</p>
+
+                        <p>This is not a coincidence; it is the definition of the level. A senior engineer is not an engineer who does everything faster. They are an engineer whose default direction of contribution has rotated from consuming to producing. Once you see the pattern, the eight tips stop being eight separate pieces of advice and become one habit practised eight ways.</p>
+
+                        <h2 class="section-h2">Dimension 1 in depth: writing code that gets you noticed</h2>
+
+                        <p>Writing code is the dimension everyone starts with, and the one most engineers overestimate. "I wrote a lot of code this year" is not an argument for promotion; it is an argument for a linter. What separates the two columns in tip #1 is not volume but direction. The engineer's code solves the ticket in front of them. The senior's code solves the class of tickets that will arrive next quarter, and then makes solving them cheaper.</p>
+
+                        <p>Concretely, that looks like three habits. First, when you finish a feature, ask what it would take to build the next five features like it, and extract the pattern into a library or a base component. Second, write the unit test that proves the edge case fails for the right reason; knowing when a test should fail is a judgement, and judgement is visible. Third, write the design document before the code, even when nobody asked for one. A senior engineer's code is easy to promote because it arrives with a story about why it exists.</p>
+
+                        <h2 class="section-h2">Dimension 2 in depth: reviewing code is where standards are born</h2>
+
+                        <p>Most engineers treat code review as a gate: approve, comment, move on. The senior treats it as a manufacturing process for standards. Every lint error they comment on is a chance to either fix the symptom or fix the system that produced it. Tip #2 says the senior sets up the static analyzer and writes the coding standard. That is the whole difference in one sentence: the engineer consumes standards, the senior produces them.</p>
+
+                        <p>There is a quiet skill here that few engineers practise: reviewing in a way that teaches. A comment that says "this violates the standard" closes a loop. A comment that says "this violates the standard, here is why the standard exists, and here is the rule of thumb that would have caught it earlier" opens one. Do that consistently and reviewers start asking you to set the guidelines, which is dimension 2 handing you dimension 3.</p>
+
+                        <h2 class="section-h2">Dimension 3 in depth: process is a product</h2>
+
+                        <p>Every development team runs on a process someone chose, whether or not anyone chose it deliberately. Tip #3 flips the engineer from process-compliant to process-author. The senior creates approaches in the development ecosystem and runs KT sessions so others can follow them. That last part matters more than it looks: a process only scales when it is teachable. If the process lives in your head, you have created a dependency, not a standard.</p>
+
+                        <p>The habit to build is simple. Whenever you notice friction in how the team works (a release that always slips, a review that always stalls, an onboarding that always confuses), write down the fix as if a new hire had to follow it. You are not asking for permission to improve the process. You are building the artefact that makes the improvement obvious.</p>
+
+                        <h2 class="section-h2">Dimensions 4 and 5: quality and ownership are the promotion triggers</h2>
+
+                        <p>If dimensions 1 to 3 are how you build credibility, dimensions 4 and 5 are how you earn the title. Tip #4 says the senior validates whether the libraries and dependencies used are the right ones. That is a bigger statement than it sounds: it means the senior's judgement is trusted at the point where technology decisions are made, not just at the point where code is written. Dependency choices outlive sprints; being the person whose judgement keeps the stack healthy is a durable form of influence.</p>
+
+                        <p>Tip #5 is the one promotions are actually decided on. End-to-end ownership means the artefact ships, or it is your problem. Part-ownership is comfortable precisely because someone else is carrying the other half. When you take the whole half, three things happen: you see the failure modes nobody tells you about, you build relationships across the teams that own those failure modes (dimension 8 arrives for free), and management starts describing you in the language of outcomes rather than tasks. That language change is the promotion, arrived at early.</p>
+
+                        <h2 class="section-h2">Dimensions 6 to 8: the people dimensions</h2>
+
+                        <p>Mentorship, mentality and relationship are the dimensions engineers resist most, because they cannot be completed in a sprint and cannot be measured in a pull request. They are also the dimensions that decide promotions, because they are the only ones visible to people above your team. A manager promotes the engineer their whole organisation already trusts.</p>
+
+                        <p>Mentorship (tip #6) is the cheapest credential you can earn: it costs conversation time, not budget. Mentality (tip #7) is the hardest to fake and the easiest to overdo; the senior takes the extra mile "in the interest of getting work done", which is a different sentence from "the senior suffers silently". Note the framing in tip #7: the senior ensures collaboration between testing and deployment teams. That is mentality expressed as bridge-building, not as endurance. Relationship (tip #8) closes the loop: cross-team rapport is what turns your individual behaviour change into an organisational one, and it is the reason the asking-for-more-ownership conversation eventually leads to higher pay, as the tip itself observes.</p>
+
+                        <h2 class="section-h2">What the promotion conversation actually looks like</h2>
+
+                        <p>Finally, a note on the appraisal conversation itself. When you sit down with your manager, do not ask for the promotion; present the record. Managers have little appetite for advocating for people whose evidence they cannot name. The eight dimensions give you a natural agenda: one example per dimension, stated as an outcome, not an activity. "I set up the linter and wrote the standard" is an activity. "Reviews dropped from days to hours because the standard was explicit" is an outcome. "I owned the release end to end" is an activity. "The release shipped on time and the rollback never fired" is an outcome. Walk in with outcomes and the conversation becomes a formality.</p>
+
+                        <p>And if the answer is not yet yes, that is information, not a verdict. Ask which dimension is weakest in the record and what evidence would close it. Then run the practice plan for one quarter and come back with evidence, not requests. The engineers who get promoted are rarely the ones who asked the loudest. They are the ones who arrived with the least to argue about.</p>
+
+                        <h2 class="section-h2">The promotion conversation, in the record</h2>
+
+                        <p>When the appraisal cycle comes, the conversation is rarely about lines of code. It is about evidence: which of these dimensions did you already operate in, and what changed in the team because you did? That is why the tips above matter more than any single project. A promotion is a summary of behaviour, not a reward for hours.</p>
+
+                        <p>Two practical habits make the evidence undeniable. First, keep a running note of the moments you acted at the next level: the design doc you wrote before being asked, the linter you set up, the junior you unblocked. Second, make your ownership visible to the people who decide: when you take end-to-end responsibility (dimension 5), say so early, in writing, before the work starts. Promotion committees promote patterns they can already see.</p>
+
+                        <p>One last distinction is worth holding onto. The eight dimensions do not ask you to be better than everyone else. They ask you to be visibly different from your own previous self, in ways that the team can measure. That is a much easier bar to clear, and it has the side effect of making the promotion decision the easiest one your manager makes all year.</p>
+
+                        <p>Start this week, not next quarter. Pick one dimension from the flip diagram, do one senior behaviour in it, and write down the outcome. Then do it again next week. Promotions are not won in appraisal cycles. They are won in the accumulation of small, visible decisions to act one level above the one you are paid for.</p>
 
                         <div id="mock-interview-ad"></div>
 
@@ -135,6 +424,15 @@
                             <p><strong>Conclusion:</strong> If you want to become a senior engineer, get the mindset of taking up more responsibilities. Life only gets harder, but as we grow, our skills evolve and we uplift ourselves to senior positions.</p>
                             <p>We need to keep evolving because that's what life is all about. We take newer, harder challenges and achieve them. Once we get personal satisfaction, we will be ready for the next level.</p>
                             <p><strong>Good luck!</strong> 🚀</p>
+                        </div>
+
+                        <div class="final-q reveal">
+                            <div class="final-kicker">One last thing</div>
+                            <p>The promotion does not change the job. <span class="title-hl">It recognises the job you were already doing.</span></p>
+                            <div class="cta-row">
+                                <a class="cta cta--primary" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://manojsatishkumar.com/blog/how-to-get-promoted-to-senior-software-engineer.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>Share it on LinkedIn</a>
+                                <a class="cta cta--ghost" href="/blog/software-engineer-versus-architect.html"><i class="fas fa-arrow-right" aria-hidden="true"></i>Read: Engineer vs Architect</a>
+                            </div>
                         </div>
                     </div>
 
@@ -161,7 +459,21 @@
         window.addEventListener('scroll', function() { const article = document.querySelector('.article-content'); const progressBar = document.getElementById('reading-progress'); const backToTop = document.getElementById('back-to-top'); if (article) { const scrollY = window.scrollY; const articleTop = article.offsetTop; const articleHeight = article.offsetHeight; const progress = Math.min(100, Math.max(0, ((scrollY - articleTop + window.innerHeight) / articleHeight) * 100)); progressBar.style.width = progress + '%'; } backToTop.classList.toggle('visible', window.scrollY > 500); });
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
+
     </script>
 </body>
 
 </html>
+</div>
+</div>

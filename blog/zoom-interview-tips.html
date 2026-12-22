@@ -538,6 +538,57 @@
         .js-reveal .reveal.in-view { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
     </style>
+
+    <style>
+        /* ================= Immersive components (matches latest articles) ================= */
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .pullquote i { display: block; margin-bottom: 0.3em; font-size: 1.4rem; color: var(--c-violet); opacity: 0.7; }
+
+        .tldr { border: 1px solid var(--color-border); border-radius: 18px; padding: 1.4em 1.6em; margin: 1.6em 0; background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(139, 92, 246, 0.08)); }
+        .tldr-label { display: flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.9em; }
+        .article-prose .tldr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75em; }
+        .article-prose .tldr li { display: flex; gap: 0.8em; margin: 0; font-size: 1rem; line-height: 1.6; }
+        .tldr li i { color: var(--c-sky); margin-top: 0.32em; }
+
+        .pillar { --pillar: var(--c-sky); position: relative; margin: 1.6em 0; padding: 1.6em 1.6em 1.5em; border-radius: 22px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+        .pillar:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .pillar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--pillar); }
+        .pillar--violet { --pillar: var(--c-violet); }
+        .pillar--amber { --pillar: var(--c-amber); }
+        .pillar--rose { --pillar: var(--c-rose); }
+        .pillar--emerald { --pillar: var(--c-emerald); }
+        .pillar-head { display: flex; align-items: center; gap: 0.9em; margin-bottom: 0.9em; }
+        .pillar-num { font-family: var(--font-mono); font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--pillar); opacity: 0.9; }
+        .pillar-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 1.15rem; flex-shrink: 0; }
+        .article-prose .pillar-title { margin: 0; font-family: var(--font-sans); font-size: 1.3rem; font-weight: 800; line-height: 1.25; color: var(--ink-strong); }
+        .article-prose .pillar p { margin-bottom: 0.9em; }
+        .article-prose .pillar p:last-child { margin-bottom: 0; }
+
+        .article-prose .checklist { list-style: none; padding: 0; margin: 0.6em 0 1em; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+        .article-prose .checklist li { margin: 0; display: flex; gap: 0.7em; font-size: 0.97rem; line-height: 1.5; }
+        .checklist li i { color: var(--c-emerald); margin-top: 0.3em; }
+
+        .chip-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 1em 0 1.1em; }
+        .chip-card { --pillar: var(--c-violet); display: flex; flex-direction: column; gap: 8px; padding: 0.9em 1em; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--pillar) 28%, transparent); background: color-mix(in srgb, var(--pillar) 6%, transparent); font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--ink-strong); transition: transform 0.2s; }
+        .chip-card:hover { transform: translateY(-2px); }
+        .chip-card i { font-size: 1.05rem; color: var(--pillar); }
+        .chip-card--sky { --pillar: var(--c-sky); } .chip-card--amber { --pillar: var(--c-amber); } .chip-card--rose { --pillar: var(--c-rose); } .chip-card--emerald { --pillar: var(--c-emerald); }
+
+        .final-q { margin: 2em 0 0.6em; padding: 2em 1.8em; border-radius: 22px; text-align: center; border: 1px solid var(--color-border); background: linear-gradient(180deg, rgba(14, 165, 233, 0.07), rgba(139, 92, 246, 0.07)), var(--color-surface); box-shadow: var(--shadow-md); }
+        .final-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-violet); margin-bottom: 0.6em; }
+        .final-q p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.4; color: var(--ink-strong); margin: 0 0 1.2em; }
+        .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+        .cta:hover { transform: translateY(-1px); text-decoration: none; }
+        .cta--primary { color: #fff; background: var(--grad-brand); box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35); }
+        .cta--ghost { color: var(--ink-strong); border: 1px solid var(--color-border); background: var(--color-surface); }
+
+        html[data-theme="dark"] .article-prose .conclusion { color: #f8fafc; }
+    </style>
     <script>
         if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
     </script>
@@ -581,56 +632,88 @@
                     </header>
 
                     <div class="article-prose">
-                        <p>I have sat in both a candidate and an interviewer's seat in my career. So I know exactly what is going on in both the minds before, during and after the interview process. I want to help you crack those interviews by providing you with the necessary resources on this website and also by giving some useful tips to keep in mind during the interview.</p>
-                        
+                        <p class="lede reveal">I have sat in both a candidate and an interviewer's seat in my career. So I know exactly what is going on in both the minds before, during and after the interview process. I want to help you crack those interviews by providing you with the necessary resources on this website and also by giving some useful tips to keep in mind during the interview.</p>
+
                         <p>With most companies moving to work from home model, interviews over video conferencing (especially over Zoom) have become the only option lately. The world has changed and we software developers love "change" because we were told that's the only "constant" in our career.</p>
-                        
+
                         <p>Traditionally, interviews have been mostly face-to-face. A few years ago, when I was continuously giving interviews, I was asked to write code on a whiteboard and express my approach to the problem with a touch of body language. But nowadays, since our lives are pretty much virtual, it's kind of hard to express what you are thinking about. Especially if you have not turned on the webcam.</p>
 
-                        <div class="highlight-box">
-                            <em>Speaking of expressing what you are thinking, when the interviewer presents you with a problem, you should <strong>never ever jump directly to coding</strong>. You should first explain your approach to the problem and give a pause, then wait till you get an acknowledgement from the interviewer.</em>
+                        <div class="tldr reveal">
+                            <div class="tldr-label"><i class="fas fa-bolt"></i> The 5 tips, fast</div>
+                            <ul>
+                                <li><i class="fas fa-video"></i><span><strong>Webcam ON, on time</strong> — you get noticed immediately when most candidates don't.</span></li>
+                                <li><i class="fas fa-code"></i><span><strong>Your own editor</strong> — muscle memory is worth minutes you don't have.</span></li>
+                                <li><i class="fas fa-rocket"></i><span><strong>Bootstrap ready</strong> — never burn interview time on <code>npm install</code>.</span></li>
+                                <li><i class="fas fa-plug"></i><span><strong>Environment setup</strong> — power, mic, light, DND, UPS. The boring stuff wins interviews.</span></li>
+                                <li><i class="fas fa-comments"></i><span><strong>Approach first, code second</strong> — never jump straight to coding.</span></li>
+                            </ul>
                         </div>
 
-                        <h4 class="reveal">#1. Join the call on time and turn the Webcam ON</h4>
-                        
-                        <p>There are high chances that the HR is probably arranging the zoom interview for you as a host and they might start breakout rooms as candidates join one by one on the interview drive day. Make sure you <strong>turn the Webcam ON</strong>. By doing so, you get immediately noticed as most candidates and interviewers will not turn it on.</p>
-                        
-                        <p>Before turning it ON, choose a place where light is directed towards your face (sit in front of a window). Most laptop webcams are bad, so proper lighting is your only option here. And please make sure you have a good microphone. Having either a gaming headset or an external mic is incredibly useful.</p>
+                        <blockquote class="pullquote reveal">
+                            <i class="fas fa-quote-left" aria-hidden="true"></i>
+                            <p>Never ever jump directly to coding. Explain your approach, pause, and wait for the interviewer's acknowledgement.</p>
+                        </blockquote>
 
-                        <h4 class="reveal">#2. Keep your favourite code editor handy</h4>
-                        
-                        <p>Few companies will prefer an online code editor like CodeSandbox or CoderPad. However, many companies and interviewers don't prefer it. The interviewer may ask you to open in your local machine due to VPN issues, blocked websites or maybe they want to see how you set up the coding environment.</p>
-                        
-                        <p><strong>Time is money</strong> when it comes to interviews. The faster you write code and arrive at solutions, the higher your chances to get selected. You will be fast in the code editor you use daily due to muscle memory. Ask the interviewer if you can use your local editor to write code.</p>
+                        <div class="pillar reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">01</span>
+                                <span class="pillar-icon g-sky"><i class="fas fa-video" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Join the call on time and turn the Webcam ON</h3>
+                            </div>
+                            <p>There are high chances that the HR is probably arranging the zoom interview for you as a host and they might start breakout rooms as candidates join one by one on the interview drive day. Make sure you <strong>turn the Webcam ON</strong>. By doing so, you get immediately noticed as most candidates and interviewers will not turn it on.</p>
+                            <p>Before turning it ON, choose a place where light is directed towards your face (sit in front of a window). Most laptop webcams are bad, so proper lighting is your only option here. And please make sure you have a good microphone. Having either a gaming headset or an external mic is incredibly useful.</p>
+                        </div>
 
-                        <h4 class="reveal">#3. Keep a sample project bootstrap ready</h4>
-                        
-                        <p>The last thing you want is getting stuck in setting up a sample project during the interview. Even today, when I am taking interviews, I still see candidates starting from scratch. It would have easily saved 10 minutes if a sample bootstrap was already ready.</p>
-                        
-                        <p>Keep a sample React project (a blank create-react-app) and make sure Node is installed. Also, <strong>install all the dependencies</strong> beforehand. Don't waste time during the interview installing packages.</p>
+                        <div class="pillar pillar--violet reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">02</span>
+                                <span class="pillar-icon g-violet"><i class="fas fa-code" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Keep your favourite code editor handy</h3>
+                            </div>
+                            <p>Few companies will prefer an online code editor like CodeSandbox or CoderPad. However, many companies and interviewers don't prefer it. The interviewer may ask you to open in your local machine due to VPN issues, blocked websites or maybe they want to see how you set up the coding environment.</p>
+                            <p><strong>Time is money</strong> when it comes to interviews. The faster you write code and arrive at solutions, the higher your chances to get selected. You will be fast in the code editor you use daily due to muscle memory. Ask the interviewer if you can use your local editor to write code.</p>
+                        </div>
 
-                        <h4 class="reveal">#4. Environment setup is crucial</h4>
-                        
-                        <p>Before the zoom interview starts, make sure you have done the following:</p>
-                        
-                        <ol>
-                            <li>Set a professional-looking background in Zoom if your background is cluttered</li>
-                            <li>Keep your mobile in DND mode (or switch it off)</li>
-                            <li>Make sure your laptop is connected to power supply</li>
-                            <li>Place the webcam in proper position with external mic close to your mouth</li>
-                            <li>Make sure your wifi router is connected to a UPS</li>
-                            <li>Inform family members that an interview is going on</li>
-                            <li>Wear something formal even if you're not visiting the office</li>
-                            <li>Update your OS to avoid interruption</li>
-                            <li>Turn off notifications on your computer</li>
-                            <li>Make sure your hands are visible in webcam for appropriate body language</li>
-                        </ol>
+                        <div class="pillar pillar--amber reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">03</span>
+                                <span class="pillar-icon g-amber"><i class="fas fa-rocket" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Keep a sample project bootstrap ready</h3>
+                            </div>
+                            <p>The last thing you want is getting stuck in setting up a sample project during the interview. Even today, when I am taking interviews, I still see candidates starting from scratch. It would have easily saved 10 minutes if a sample bootstrap was already ready.</p>
+                            <p>Keep a sample React project (a blank create-react-app) and make sure Node is installed. Also, <strong>install all the dependencies</strong> beforehand. Don't waste time during the interview installing packages.</p>
+                        </div>
 
-                        <h4 class="reveal">#5. First the approach, then the code</h4>
-                        
-                        <p>In the zoom call, after the interviewer presents you the problem, carefully read the problem and start asking questions back if something is not clear. <strong>Don't jump into coding</strong>. Break the problem into understandable statements and clarify your doubts.</p>
-                        
-                        <p>Your next step is to explain your approach. If the interviewer says "go ahead" or "start coding", you can be sure that this is their expectation. If they ask for a different approach, you've saved coding time on a wrong approach.</p>
+                        <div class="pillar pillar--rose reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">04</span>
+                                <span class="pillar-icon g-rose"><i class="fas fa-plug" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">Environment setup is crucial</h3>
+                            </div>
+                            <p>Before the zoom interview starts, run through this checklist &mdash; every item here has saved someone an interview:</p>
+                            <ul class="checklist">
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Professional-looking Zoom background if yours is cluttered</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Mobile in DND mode (or switched off)</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Laptop connected to power supply</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Webcam positioned, external mic close to your mouth</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>WiFi router on a UPS</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Family informed that an interview is going on</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Something formal worn, even working from home</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>OS updates done, to avoid mid-call interruptions</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Notifications turned off on your computer</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Hands visible in webcam for body language</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="pillar pillar--emerald reveal">
+                            <div class="pillar-head">
+                                <span class="pillar-num">05</span>
+                                <span class="pillar-icon g-emerald"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                                <h3 class="pillar-title">First the approach, then the code</h3>
+                            </div>
+                            <p>In the zoom call, after the interviewer presents you the problem, carefully read the problem and start asking questions back if something is not clear. <strong>Don't jump into coding</strong>. Break the problem into understandable statements and clarify your doubts.</p>
+                            <p>Your next step is to explain your approach. If the interviewer says "go ahead" or "start coding", you can be sure that this is their expectation. If they ask for a different approach, you've saved coding time on a wrong approach.</p>
+                        </div>
 
                         <div id="mock-interview-ad"></div>
 
@@ -638,6 +721,15 @@
                             <p><strong>That being said,</strong></p>
                             <p>I wish you have a great interview experience and succeed in your career. The world has changed and our work timings are becoming stricter since we're not wasting time running from one meeting room to another. This is the new normal and we need to adjust and move on.</p>
                             <p><strong>All the best!</strong> 👍</p>
+                        </div>
+
+                        <div class="final-q reveal">
+                            <div class="final-kicker">One last thing</div>
+                            <p>Preparation is invisible work. <span class="title-hl">The interviewer never sees it &mdash; but they feel it.</span></p>
+                            <div class="cta-row">
+                                <a class="cta cta--primary" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://manojsatishkumar.com/blog/zoom-interview-tips.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>Share it on LinkedIn</a>
+                                <a class="cta cta--ghost" href="/blog/ai-era-software-engineering-interviews.html"><i class="fas fa-arrow-right" aria-hidden="true"></i>Read: AI-era engineering interviews</a>
+                            </div>
                         </div>
                     </div>
 

@@ -41,7 +41,7 @@
     <link rel="shortcut icon" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
@@ -80,6 +80,74 @@
         .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transition: all 0.3s; cursor: pointer; z-index: 100; border: none; }
         .back-to-top.visible { opacity: 1; visibility: visible; }
     </style>
+    <style>
+        /* ================= Immersive design system (matches latest articles) ================= */
+        :root {
+            --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+            --ink-strong: #0f172a;
+            --c-sky: #0284c7;
+            --c-violet: #7c3aed;
+            --c-amber: #b45309;
+            --c-rose: #e11d48;
+            --c-emerald: #059669;
+            --grad-brand: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+        }
+
+        html[data-theme="dark"] {
+            --ink-strong: #f1f5f9;
+            --c-sky: #38bdf8;
+            --c-violet: #a78bfa;
+            --c-amber: #fbbf24;
+            --c-rose: #fb7185;
+            --c-emerald: #34d399;
+            --grad-brand: linear-gradient(90deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+        }
+
+        .title-hl { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .standfirst { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 18px; max-width: 46em; }
+
+        .article-prose h4 { position: relative; padding-left: 0.9em; letter-spacing: -0.01em; }
+        .article-prose h4::before { content: ""; position: absolute; left: 0; top: 0.28em; bottom: 0.28em; width: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+        .article-prose .highlight-box { border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(139, 92, 246, 0.06)); font-family: var(--font-serif); font-style: italic; font-size: 1.12em; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+        .article-prose .conclusion { position: relative; overflow: hidden; border: none; background: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.25), transparent 40%), radial-gradient(circle at 90% 90%, rgba(236, 72, 153, 0.25), transparent 45%), linear-gradient(135deg, #0b1224, #1e1b4b 60%, #0b1224); color: #f8fafc; box-shadow: 0 28px 60px rgba(15, 23, 42, 0.3); }
+        .article-prose .conclusion p { margin-bottom: 0.9em; }
+        .article-prose .conclusion p:last-child { margin-bottom: 0; }
+        .article-prose .conclusion strong { color: #67e8f9; }
+
+        .reading-progress { background: linear-gradient(90deg, #22d3ee, #8b5cf6, #ec4899); }
+
+        /* Immersive pass 2: pillar cards, lede, pullquote, hover motion */
+        .pillar { --pillar: var(--c-sky); position: relative; margin: 1.8em 0; padding: 1.5em 1.6em 1.4em; border-radius: 22px; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .pillar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--pillar); }
+        .pillar--violet { --pillar: var(--c-violet); }
+        .pillar--amber { --pillar: var(--c-amber); }
+        .pillar--rose { --pillar: var(--c-rose); }
+        .pillar--emerald { --pillar: var(--c-emerald); }
+        .pillar-head { display: flex; align-items: center; gap: 0.9em; margin-bottom: 0.9em; }
+        .pillar-num { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; line-height: 1; color: var(--pillar); opacity: 0.9; }
+        .article-prose .pillar-title { margin: 0; font-family: var(--font-sans); font-size: 1.25rem; font-weight: 800; line-height: 1.25; color: var(--ink-strong); }
+        .article-prose .pillar p { margin-bottom: 0.9em; }
+        .article-prose .pillar p:last-child { margin-bottom: 0; }
+        .article-prose .pillar h4 { display: none; }
+        .article-prose .lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink-strong); }
+        .article-prose .lede::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.8; font-weight: 700; margin: 0.06em 0.12em 0 0; background: linear-gradient(135deg, #0ea5e9, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .pullquote { position: relative; margin: 2em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 5px solid transparent; border-image: linear-gradient(180deg, #22d3ee, #8b5cf6, #ec4899) 1; }
+        .article-prose .pullquote p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; font-style: italic; line-height: 1.35; color: var(--ink-strong); }
+        .share-strip a:hover { transform: translateY(-2px); }
+        .article-prose ol li::marker { color: var(--c-violet); font-weight: 700; }
+
+        /* Scroll reveal: only hides content when JS has confirmed it can show it again */
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js-reveal .reveal.in-view { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <script>
+        if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    </script>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
     <style>
@@ -104,21 +172,25 @@
                 <div class="article-body">
                     <header class="article-header">
                         <span class="article-category">Leadership</span>
-                        <h1 class="article-title">5 Mistakes You Should Avoid as a Manager in IT</h1>
+                        <h1 class="article-title">5 Mistakes You Should Avoid as a <span class="title-hl">Manager</span> in IT</h1>
+                        <p class="standfirst">Common pitfalls that new and experienced managers make &mdash; and how to avoid them.</p>
                         <div class="article-meta">
                             <div class="article-meta-item"><i class="fas fa-user"></i><span>Manoj Satishkumar</span></div>
                             <div class="article-meta-item"><i class="fas fa-clock"></i><span>10 min read</span></div>
+                            <div class="article-meta-item"><i class="fas fa-calendar"></i><span>Jan 2024</span></div>
                         </div>
                     </header>
 
                     <div class="article-prose">
-                        <p><strong>"Management is not about being in charge. It's about taking care of those in your charge."</strong></p>
+                        <p class="lede reveal"><strong>"Management is not about being in charge. It's about taking care of those in your charge."</strong></p>
 
                         <p>Welcome to a journey that will transform your approach to management! Whether you're a seasoned leader or just stepping into your first managerial role, this article is your ultimate guide to avoiding the most common—and costly—mistakes in IT management.</p>
 
                         <p>Why should you care? Because great managers don't just deliver projects—they inspire, nurture, and build high-performing teams that innovate and grow. Let's dive deep into the art and science of management!</p>
 
-                        <h4>Mistake #1: Playing the Blame Game</h4>
+                        <div class="pillar reveal ">
+<div class="pillar-head"><span class="pillar-num">01</span><h3 class="pillar-title">Mistake #1: Playing the Blame Game</h3></div>
+<div class="pillar-body">
                         <p>It's tempting to point fingers when deadlines slip. But remember: <strong>Accountability starts at the top.</strong> If your direct reports aren't delivering, ask yourself:</p>
                         <ul>
                             <li>Did I provide clear requirements and context?</li>
@@ -127,7 +199,11 @@
                         </ul>
                         <p><strong>Pro Tip:</strong> Use root cause analysis instead of blame. Foster a culture where mistakes are learning opportunities, not career-enders.</p>
 
-                        <h4>Mistake #2: Setting Unrealistic Expectations</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--violet">
+<div class="pillar-head"><span class="pillar-num">02</span><h3 class="pillar-title">Mistake #2: Setting Unrealistic Expectations</h3></div>
+<div class="pillar-body">
                         <p>Ambition is great, but <strong>burnout is real</strong>. Setting the bar too high can demotivate and exhaust your team. Remember:</p>
                         <ul>
                             <li>Not everyone works at the same pace or has the same strengths.</li>
@@ -136,7 +212,11 @@
                         </ul>
                         <p><strong>Pro Tip:</strong> Involve your team in planning. Use SMART goals to set clear, achievable targets.</p>
 
-                        <h4>Mistake #3: Micromanaging ("Is it done? Is it done?")</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--amber">
+<div class="pillar-head"><span class="pillar-num">03</span><h3 class="pillar-title">Mistake #3: Micromanaging ("Is it done? Is it done?")</h3></div>
+<div class="pillar-body">
                         <p>Constant check-ins signal <strong>distrust</strong>. Instead of motivating, it stifles creativity and autonomy. Here's why micromanagement fails:</p>
                         <ul>
                             <li>Reduces ownership and accountability.</li>
@@ -145,7 +225,11 @@
                         </ul>
                         <p><strong>Pro Tip:</strong> Set clear expectations, then trust your team. Use regular check-ins (like weekly standups) instead of hourly pings.</p>
 
-                        <h4>Mistake #4: Measuring Everyone by the Same Yardstick</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--rose">
+<div class="pillar-head"><span class="pillar-num">04</span><h3 class="pillar-title">Mistake #4: Measuring Everyone by the Same Yardstick</h3></div>
+<div class="pillar-body">
                         <p>Every team is a mosaic of talents, backgrounds, and aspirations. <strong>One-size-fits-all metrics</strong> ignore individual strengths and growth areas.</p>
                         <ul>
                             <li>High performers may need stretch goals; others need support and mentorship.</li>
@@ -154,7 +238,11 @@
                         </ul>
                         <p><strong>Pro Tip:</strong> Use strengths-based management. Celebrate diversity and tailor your approach to each team member.</p>
 
-                        <h4>Mistake #5: Not Leading by Example</h4>
+                        </div>
+</div>
+<div class="pillar reveal pillar--emerald">
+<div class="pillar-head"><span class="pillar-num">05</span><h3 class="pillar-title">Mistake #5: Not Leading by Example</h3></div>
+<div class="pillar-body">
                         <p>Your actions speak louder than your words. <strong>If you want your team to be punctual, collaborative, and innovative—be the role model.</strong></p>
                         <ul>
                             <li>Show up on time, prepared and engaged.</li>
@@ -195,7 +283,21 @@
         window.addEventListener('scroll', function() { const article = document.querySelector('.article-content'); const progressBar = document.getElementById('reading-progress'); const backToTop = document.getElementById('back-to-top'); if (article) { const scrollY = window.scrollY; const articleTop = article.offsetTop; const articleHeight = article.offsetHeight; const progress = Math.min(100, Math.max(0, ((scrollY - articleTop + window.innerHeight) / articleHeight) * 100)); progressBar.style.width = progress + '%'; } backToTop.classList.toggle('visible', window.scrollY > 500); });
         function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
         document.addEventListener('contextmenu', e => e.preventDefault());
+
+        if ('IntersectionObserver' in window) {
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { revealObserver.observe(el); });
+        }
+
     </script>
 </body>
 
 </html>
+</div>
+</div>
