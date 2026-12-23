@@ -1242,10 +1242,6 @@
     --tone: 13, 148, 136;
   }
 
-  .home-profile__actions {
-    margin-top: 16px;
-  }
-
   .wow {
     animation: fadeInUp 1s;
   }
@@ -1291,580 +1287,12 @@
       width: 100% !important;
     }
   }
-  @keyframes animateHello {
-    0% {
-      opacity: 0;
-      transform: scale(0.7) rotate(-10deg) translateY(30px);
-      letter-spacing: 20px;
-    }
-    60% {
-      opacity: 1;
-      transform: scale(1.1) rotate(2deg) translateY(-10px);
-      letter-spacing: 4px;
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1) rotate(0deg) translateY(0);
-      letter-spacing: 2px;
-    }
-  }
 
-  /* ---------- 3D stage ----------
-     A fixed canvas at z-index -1 in the root stacking context: above the
-     body background, below all page content. .intro-shell must therefore
-     never become a stacking context (no z-index, transform or filter). */
-  .intro-stage {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 1s ease;
-  }
-
-  .intro-stage.is-live {
-    opacity: 1;
-  }
-
-  .intro-stage canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* During the cinematic the stage, then the cards, rise above the curtain
-     (199999 in index.html) and every fixed bar */
-  .intro-shell.is-cine .intro-stage {
-    z-index: 200000;
-    transition: none;
-  }
-
-  .intro-shell.is-cine > .container {
-    position: relative;
-    z-index: 200001;
-  }
-
-  /* ---------- Cinematic overlay ---------- */
-  .intro-cine-ui {
-    display: none;
-  }
-
-  .intro-shell.is-cine .intro-cine-ui {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 200002;
-    overflow: hidden;
-    color: #f8fafc;
-    font-family: "Poppins", sans-serif;
-    touch-action: none;
-    -webkit-user-select: none;
-    user-select: none;
-    transition: opacity 0.6s ease;
-  }
-
-  .intro-cine-ui.is-leaving {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .intro-cine-caption {
-    position: absolute;
-    left: 50%;
-    bottom: 15vh;
-    width: min(92vw, 1000px);
-    margin: 0;
-    transform: translateX(-50%);
-    color: #f8fafc;
-    font-size: clamp(1.3rem, 2.9vw, 2.5rem);
-    font-weight: 300;
-    line-height: 1.35;
-    letter-spacing: 0.16em;
-    text-align: center;
-    text-shadow: 0 0 28px rgba(129, 140, 248, 0.55);
-    opacity: 0;
-    filter: blur(14px);
-    transition:
-      opacity 0.9s ease,
-      filter 0.9s ease,
-      transform 0.9s ease,
-      letter-spacing 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .intro-cine-caption.is-on,
-  .intro-cine-caption.is-off {
-    letter-spacing: 0.015em;
-  }
-
-  .intro-cine-caption.is-on {
-    opacity: 1;
-    filter: blur(0);
-  }
-
-  .intro-cine-caption.is-off {
-    transform: translate(-50%, -18px);
-    filter: blur(10px);
-  }
-
-  /* Sits under the particle name; js/intro-scene.js sets its top */
-  .intro-cine-sub {
-    position: absolute;
-    top: 60%;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 0;
-    transform: translateX(-50%);
-    color: #cbd5e1;
-    font-size: clamp(0.62rem, 1.15vw, 0.95rem);
-    font-weight: 500;
-    letter-spacing: 0.6em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    opacity: 0;
-    filter: blur(8px);
-    transition:
-      opacity 0.9s ease,
-      filter 0.9s ease,
-      letter-spacing 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .intro-cine-sub::before,
-  .intro-cine-sub::after {
-    content: "";
-    width: clamp(24px, 6vw, 90px);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.8));
-  }
-
-  .intro-cine-sub::after {
-    background: linear-gradient(90deg, rgba(196, 181, 253, 0.8), transparent);
-  }
-
-  .intro-cine-sub.is-on,
-  .intro-cine-sub.is-off {
-    letter-spacing: 0.34em;
-  }
-
-  .intro-cine-sub.is-on {
-    opacity: 1;
-    filter: blur(0);
-  }
-  /* Career chapters: a column on the left while the particles build each
-     logo on the right; js/intro-scene.js sets its top to the logo centre */
-  .intro-cine-career {
-    position: absolute;
-    top: 50%;
-    left: max(7vw, 32px);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(32px, 6vh, 60px);
-    width: min(42vw, 660px);
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .intro-cine-career__stack {
-    display: grid;
-  }
-
-  .intro-cine-co {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    grid-area: 1 / 1;
-    gap: clamp(12px, 1.8vh, 18px);
-    margin: 0;
-    text-align: left;
-    visibility: hidden;
-    transition: visibility 0s linear 0.7s;
-  }
-
-  .intro-cine-co.is-on {
-    visibility: visible;
-    transition-delay: 0s;
-  }
-
-  .intro-cine-co > span {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateX(-36px);
-    transition:
-      opacity 0.5s ease,
-      filter 0.5s ease,
-      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .intro-cine-co.is-on > span {
-    opacity: 1;
-    filter: blur(0);
-    transform: none;
-  }
-
-  .intro-cine-co.is-on > span:nth-child(2) {
-    transition-delay: 0.14s;
-  }
-
-  .intro-cine-co.is-off > span {
-    transform: translateY(-14px);
-    transition-duration: 0.35s, 0.35s, 0.5s;
-  }
-
-  .intro-cine-co__name {
-    padding-bottom: 0.06em;
-    background: linear-gradient(100deg, #fff 0%, var(--brand-a) 45%, var(--brand-b) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-size: clamp(3rem, 7.2vw, 6.8rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.01em;
-  }
-
-  .intro-cine-co > .intro-cine-co__name {
-    filter: blur(10px) drop-shadow(0 0 0 transparent);
-  }
-
-  .intro-cine-co.is-on > .intro-cine-co__name {
-    filter: blur(0) drop-shadow(0 0 26px color-mix(in srgb, var(--brand-a) 45%, transparent));
-  }
-
-  .intro-cine-co__role {
-    color: #e2e8f0;
-    font-size: clamp(1.05rem, 1.9vw, 1.55rem);
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    line-height: 1.6;
-    text-transform: uppercase;
-    text-wrap: balance;
-    text-shadow: 0 0 24px rgba(165, 180, 252, 0.35);
-  }
-
-  .intro-cine-ui.is-stacked .intro-cine-career {
-    left: 50%;
-    width: min(88vw, 520px);
-    transform: translateX(-50%);
-    gap: 22px;
-  }
-
-  .intro-cine-ui.is-stacked .intro-cine-co {
-    align-items: center;
-    text-align: center;
-  }
-
-  .intro-cine-ui.is-stacked .intro-cine-co > span {
-    transform: translateY(16px);
-  }
-
-  .intro-cine-ui.is-stacked .intro-cine-co.is-on > span {
-    transform: none;
-  }
-
-  .intro-cine-ui.is-stacked .intro-cine-co__name {
-    font-size: clamp(2.4rem, 12vw, 3.6rem);
-  }
-
-  .intro-cine-rail {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    opacity: 0;
-    transition: opacity 0.7s ease;
-  }
-
-  .intro-cine-rail.is-on {
-    opacity: 1;
-  }
-
-  .intro-cine-rail::before,
-  .intro-cine-rail__fill {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    right: 4px;
-    height: 1px;
-    background: rgba(148, 163, 184, 0.28);
-  }
-
-  .intro-cine-rail__fill {
-    background: linear-gradient(90deg, #818cf8, #f472b6);
-    box-shadow: 0 0 10px rgba(244, 114, 182, 0.7);
-    transform: scaleX(var(--rail, 0));
-    transform-origin: left center;
-  }
-
-  .intro-cine-rail__node {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    width: 9px;
-    color: rgba(148, 163, 184, 0.7);
-    font-size: clamp(0.68rem, 1vw, 0.82rem);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    font-variant-numeric: tabular-nums;
-    transition: color 0.4s ease;
-  }
-
-  .intro-cine-rail__node::before {
-    content: "";
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #0b1120;
-    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.5);
-    transition:
-      background-color 0.4s ease,
-      box-shadow 0.4s ease;
-  }
-
-  .intro-cine-rail__node.is-reached {
-    color: #e2e8f0;
-  }
-
-  .intro-cine-rail__node.is-reached::before {
-    background: #f0abfc;
-    box-shadow: 0 0 12px 2px rgba(240, 171, 252, 0.75);
-  }
-
-  .intro-cine-roles {
-    width: min(94vw, 1100px);
-    font-size: clamp(1.05rem, 2.3vw, 2rem);
-    letter-spacing: 0.1em;
-  }
-
-  /* Each role lands a beat after the last */
-  .intro-cine-roles span {
-    display: inline-block;
-    margin: 0 0.25em;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.5s ease calc(var(--i) * 0.16s),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.16s);
-  }
-
-  .intro-cine-roles span + span::before {
-    content: "\00b7";
-    margin-right: 0.7em;
-    color: #f0abfc;
-  }
-
-  .intro-cine-roles.is-on span {
-    opacity: 1;
-    transform: none;
-  }
-
-  .intro-cine-hint {
-    position: absolute;
-    left: 50%;
-    bottom: calc(5vh + env(safe-area-inset-bottom));
-    margin: 0;
-    transform: translateX(-50%);
-    color: rgba(203, 213, 225, 0.72);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-  }
-
-  .intro-cine-hint.is-on {
-    opacity: 1;
-  }
-
-  .intro-cine-hint i {
-    margin-right: 6px;
-    color: #a5b4fc;
-  }
-
-  .intro-cine-hint--touch {
-    display: none;
-  }
-
-  @media (hover: none) {
-    .intro-cine-hint--pointer {
-      display: none;
-    }
-    .intro-cine-hint--touch {
-      display: inline;
-    }
-    .intro-cine-skip kbd {
-      display: none;
-    }
-  }
-
-  .intro-cine-skip {
-    position: absolute;
-    right: 24px;
-    bottom: calc(24px + env(safe-area-inset-bottom));
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px 8px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.06);
-    color: #e2e8f0;
-    font: 600 0.8rem/1 "Poppins", sans-serif;
-    letter-spacing: 0.04em;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .intro-cine-skip:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.32);
-  }
-
-  .intro-cine-skip:focus-visible {
-    outline: 2px solid #a5b4fc;
-    outline-offset: 3px;
-  }
-
-  .intro-cine-sound {
-    position: absolute;
-    left: 24px;
-    bottom: calc(24px + env(safe-area-inset-bottom));
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 8px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #e2e8f0;
-    font: 600 0.8rem/1 "Poppins", sans-serif;
-    letter-spacing: 0.04em;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
-  }
-
-  .intro-cine-sound:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.32);
-  }
-
-  .intro-cine-sound:focus-visible {
-    outline: 2px solid #a5b4fc;
-    outline-offset: 3px;
-  }
-
-  .intro-cine-sound.is-muted {
-    color: rgba(226, 232, 240, 0.62);
-  }
-
-  .intro-cine-skip kbd {
-    padding: 3px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: none;
-    color: #cbd5e1;
-    font: 600 0.64rem/1 "Poppins", sans-serif;
-  }
-
-  .intro-cine-progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #667eea, #a855f7, #ec4899);
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
-  @media (max-width: 600px) {
-    .intro-cine-sub {
-      letter-spacing: 0.4em;
-    }
-    .intro-cine-sub.is-on,
-    .intro-cine-sub.is-off {
-      letter-spacing: 0.22em;
-    }
-    .intro-cine-sub::before,
-    .intro-cine-sub::after {
-      display: none;
-    }
-    .intro-cine-skip {
-      right: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-    }
-    .intro-cine-sound {
-      left: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-    }
-    .intro-cine-hint {
-      bottom: calc(76px + env(safe-area-inset-bottom));
-    }
-  }
-
-  /* ---------- Cards over the scene ----------
-     Frosted glass, so the scene glows through them */
-  .intro-shell.has-scene .home-profile,
-  .intro-shell.has-scene .intro-lead-card,
-  .intro-shell.has-scene .intro-journey-card,
-  .intro-shell.has-scene .intro-edu-card {
-    background: rgba(255, 255, 255, 0.82);
-    -webkit-backdrop-filter: blur(8px) saturate(160%);
-    backdrop-filter: blur(8px) saturate(160%);
-  }
-
-  .intro-shell.has-scene .intro-quote-card {
-    background: linear-gradient(
-      135deg,
-      rgba(249, 251, 255, 0.82),
-      rgba(241, 245, 255, 0.82)
-    );
-    -webkit-backdrop-filter: blur(8px) saturate(160%);
-    backdrop-filter: blur(8px) saturate(160%);
-  }
-
-  html[data-theme="dark"] .intro-shell.has-scene .home-profile,
-  html[data-theme="dark"] .intro-shell.has-scene .intro-lead-card,
-  html[data-theme="dark"] .intro-shell.has-scene .intro-journey-card,
-  html[data-theme="dark"] .intro-shell.has-scene .intro-edu-card {
-    background: rgba(19, 28, 46, 0.7);
-  }
-
-  html[data-theme="dark"] .intro-shell.has-scene .intro-quote-card {
-    background: linear-gradient(
-      135deg,
-      rgba(21, 31, 53, 0.7),
-      rgba(18, 26, 44, 0.7)
-    );
-  }
-
-  /* The column and card load animations give way to the 3D entrance */
   .intro-shell.has-fx .intro-panel,
   .intro-shell.has-fx .home-profile {
     animation: none;
   }
 
-  .intro-shell.cine-hold .home-profile,
-  .intro-shell.cine-hold .intro-lead-card,
-  .intro-shell.cine-hold .intro-journey-card,
-  .intro-shell.cine-hold .intro-edu-card,
-  .intro-shell.cine-hold .intro-quote-card {
-    opacity: 0;
-    transition: opacity 0.45s ease;
-  }
 
   .intro-shell.cine-enter .home-profile,
   .intro-shell.cine-enter .intro-lead-card,
@@ -1930,224 +1358,27 @@
     opacity: 1;
   }
 
-  .home-profile__replay {
-    position: relative;
-    display: none;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    margin: 0;
-    padding: 10px 18px 10px 10px;
-    border: 0;
-    border-radius: 999px;
-    background:
-      radial-gradient(circle at 85% 80%, rgba(246, 79, 89, 0.5), transparent 55%),
-      linear-gradient(120deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
-    box-shadow:
-      0 12px 26px rgba(124, 58, 237, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    text-align: left;
-    cursor: pointer;
-    overflow: hidden;
-    transition:
-      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-      box-shadow 0.25s ease;
-  }
-
-  /* A sheen that sweeps across now and then */
-  .home-profile__replay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      100deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.28) 50%,
-      transparent 70%
-    );
-    transform: translateX(-100%);
-    animation: replaySheen 4.5s ease-in-out 1.5s infinite;
-    pointer-events: none;
-  }
-
-  .home-profile__replay-icon {
-    position: relative;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: #ffffff;
-    color: #7c3aed;
-    font-size: 1.05rem;
-    box-shadow: 0 4px 12px rgba(30, 27, 75, 0.3);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  /* Nudge the triangle so it looks centred */
-  .home-profile__replay-icon i {
-    margin-left: 3px;
-  }
-
-  .home-profile__replay-icon::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.75);
-    animation: replayPulse 2.2s ease-out infinite;
-  }
-
-  .home-profile__replay-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-  }
-
-  .home-profile__replay-text strong {
-    font-size: 1.02rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-  }
-
-  .home-profile__replay-text span {
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.74rem;
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  .home-profile__replay:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 16px 32px rgba(124, 58, 237, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  }
-
-  .home-profile__replay:hover .home-profile__replay-icon {
-    transform: scale(1.1);
-  }
-
-  .home-profile__replay:active {
-    transform: translateY(0) scale(0.98);
-  }
-
-  .home-profile__replay:focus-visible {
-    outline: 2px solid #a855f7;
-    outline-offset: 3px;
-  }
-
-  @keyframes replayPulse {
+  @keyframes animateHello {
     0% {
-      opacity: 0.9;
-      transform: scale(1);
-    }
-    100% {
       opacity: 0;
-      transform: scale(1.32);
+      transform: scale(0.7) rotate(-10deg) translateY(30px);
+      letter-spacing: 20px;
     }
-  }
-
-  @keyframes replaySheen {
-    0%,
     60% {
-      transform: translateX(-100%);
+      opacity: 1;
+      transform: scale(1.1) rotate(2deg) translateY(-10px);
+      letter-spacing: 4px;
     }
     100% {
-      transform: translateX(100%);
+      opacity: 1;
+      transform: scale(1) rotate(0deg) translateY(0);
+      letter-spacing: 2px;
     }
   }
 
-  .intro-shell.has-scene .home-profile__replay {
-    display: inline-flex;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .intro-shell.has-scene .home-profile__replay {
-      display: none;
-    }
-  }
 </style>
 
 <div class="intro-shell">
-  <!-- WebGL layer (js/intro-scene.js): the opening cinematic, then the
-       backdrop behind the cards -->
-  <div class="intro-stage" aria-hidden="true"></div>
-  <div class="intro-cine-ui">
-    <p class="intro-cine-sub" data-cue="name" aria-hidden="true">
-      Software Architect <span>&middot;</span> Walt Disney
-    </p>
-
-    <!-- The career, one company at a time; js/intro-scene.js builds each
-         logo in particles on the right and fills the rail -->
-    <div class="intro-cine-career" aria-hidden="true">
-      <div class="intro-cine-rail" data-cue="rail">
-        <span class="intro-cine-rail__fill"></span>
-        <span class="intro-cine-rail__node" data-node="0">2013</span>
-        <span class="intro-cine-rail__node" data-node="1">2015</span>
-        <span class="intro-cine-rail__node" data-node="2">2019</span>
-        <span class="intro-cine-rail__node" data-node="3">2021</span>
-        <span class="intro-cine-rail__node" data-node="4">Now</span>
-      </div>
-      <div class="intro-cine-career__stack">
-        <p class="intro-cine-co" data-cue="co0" style="--brand-a: #93c5fd; --brand-b: #a5b4fc">
-          <span class="intro-cine-co__name">GRL Labs</span>
-          <span class="intro-cine-co__role">Software Engineer</span>
-        </p>
-        <p class="intro-cine-co" data-cue="co1" style="--brand-a: #38bdf8; --brand-b: #bef264">
-          <span class="intro-cine-co__name">Cerner</span>
-          <span class="intro-cine-co__role">Engineer to Technical Team Lead</span>
-        </p>
-        <p class="intro-cine-co" data-cue="co2" style="--brand-a: #60a5fa; --brand-b: #fcd34d">
-          <span class="intro-cine-co__name">Walmart</span>
-          <span class="intro-cine-co__role">Staff Engineer</span>
-        </p>
-        <p class="intro-cine-co" data-cue="co3" style="--brand-a: #818cf8; --brand-b: #38bdf8">
-          <span class="intro-cine-co__name">PayPal</span>
-          <span class="intro-cine-co__role">Member of Technical Staff</span>
-        </p>
-        <p class="intro-cine-co" data-cue="co4" style="--brand-a: #e0e7ff; --brand-b: #f0abfc">
-          <span class="intro-cine-co__name">Disney</span>
-          <span class="intro-cine-co__role">Software Architect</span>
-        </p>
-      </div>
-    </div>
-
-    <p class="intro-cine-caption intro-cine-roles" data-cue="roles" aria-hidden="true">
-      <span style="--i: 0">Architect</span>
-      <span style="--i: 1">Inventor</span>
-      <span style="--i: 2">Speaker</span>
-      <span style="--i: 3">Mentor</span>
-      <span style="--i: 4">Instructor</span>
-    </p>
-    <p class="intro-cine-hint" data-cue="hint" aria-hidden="true">
-      <span class="intro-cine-hint--pointer"
-        ><i class="fa-solid fa-film"></i> Sit back &middot; press Esc to
-        skip</span
-      >
-      <span class="intro-cine-hint--touch"
-        ><i class="fa-solid fa-film"></i> Sit back &middot; swipe to skip</span
-      >
-    </p>
-    <button
-      type="button"
-      class="intro-cine-sound"
-      aria-pressed="true"
-    >
-      <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
-      <span data-sound-label>Sound on</span>
-    </button>
-    <button type="button" class="intro-cine-skip">
-      Skip intro <kbd>Esc</kbd>
-    </button>
-    <div class="intro-cine-progress" aria-hidden="true"></div>
-  </div>
-
   <div class="container">
     <div class="row">
       <!-- Profile card -->
@@ -2186,18 +1417,6 @@
               <li><strong>70K</strong><span>followers</span></li>
               <li><strong>5</strong><span>companies</span></li>
             </ul>
-
-            <div class="home-profile__actions">
-              <button type="button" class="home-profile__replay">
-                <span class="home-profile__replay-icon" aria-hidden="true">
-                  <i class="fa-solid fa-play"></i>
-                </span>
-                <span class="home-profile__replay-text">
-                  <strong>Play my intro</strong>
-                  <span>My story in 30 seconds</span>
-                </span>
-              </button>
-            </div>
 
             <ul class="home-profile__facts">
               <li>
@@ -3981,8 +3200,7 @@
     }
     show(0);
 
-    // The intro entrance (see the 3D intro script below) restarts autoplay
-    // from the first slide, so a cinematic opening doesn't use up its time
+    // The intro entrance script below restarts autoplay from the first slide
     const shell = card.closest(".intro-shell");
     if (shell) {
       shell.addEventListener("intro:enter", function () {
@@ -4128,13 +3346,11 @@
     });
   })();
 
-  // 3D intro. The cinematic only plays from the "Play my intro" button; this
-  // hands the scene to js/intro-scene.js and owns the card entrance, the
-  // cursor effects and the fallback when WebGL can't start.
+  // Intro card entrance: staggered 3D entrance, cursor glow and tilt, and
+  // stats count-up once the homepage loads.
   (function () {
     const shell = document.querySelector(".intro-shell");
     if (!shell) return;
-    const root = document.documentElement;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -4144,15 +3360,6 @@
       ),
     );
     const profile = shell.querySelector(".home-profile");
-    const cinematic =
-      root.classList.contains("intro-cine") && window.scrollY < 40;
-
-    // The intro can be loaded more than once; keep a single scene
-    if (window.introScene) {
-      window.introScene.dispose();
-      window.introScene = null;
-    }
-    if (!cinematic) root.classList.remove("intro-cine");
     cards.forEach(function (card, i) {
       card.style.setProperty("--fx-i", i);
     });
@@ -4193,7 +3400,7 @@
     let tiltTimer;
     function enterCards() {
       clearTimeout(tiltTimer);
-      shell.classList.remove("cine-hold", "cine-enter", "has-tilt");
+      shell.classList.remove("cine-enter", "has-tilt");
       void shell.offsetWidth;
       shell.classList.add("cine-enter");
       shell.dispatchEvent(new Event("intro:enter"));
@@ -4203,17 +3410,8 @@
       }, 1800);
     }
 
-    function holdCards() {
-      clearTimeout(tiltTimer);
-      shell.classList.remove("has-tilt");
-      shell.classList.add("cine-hold");
-    }
-
-    if (!reduced) shell.classList.add("has-fx");
-    if (cinematic) {
-      window.introCineStarted = true;
-      holdCards();
-    } else if (!reduced) {
+    if (!reduced) {
+      shell.classList.add("has-fx");
       enterCards();
     }
 
@@ -4259,55 +3457,8 @@
         }
       });
     }
-
-    // Plain entrance when the scene can't take over the curtain
-    let abandoned = false;
-    function abandonCinematic() {
-      if (abandoned || !cinematic) return;
-      abandoned = true;
-      shell.classList.remove("is-cine");
-      root.classList.add("intro-cine-reveal");
-      setTimeout(function () {
-        root.classList.remove("intro-cine", "intro-cine-live", "intro-cine-reveal");
-      }, 1300);
-      enterCards();
-    }
-    const giveUp = cinematic && setTimeout(abandonCinematic, 3500);
-
-    Promise.all([
-      import("/js/intro-scene.js"),
-      import("/js/intro-audio.js"),
-    ])
-      .then(function ([mod, audioMod]) {
-        clearTimeout(giveUp);
-        if (!shell.isConnected) return null;
-        const audio = audioMod.createIntroAudio({ reducedMotion: reduced });
-        return mod.createIntroScene({
-          shell: shell,
-          stage: shell.querySelector(".intro-stage"),
-          ui: shell.querySelector(".intro-cine-ui"),
-          cinematic: cinematic && !abandoned,
-          reducedMotion: reduced,
-          audio: audio,
-          hooks: { enterCards: enterCards, holdCards: holdCards },
-        });
-      })
-      .then(function (scene) {
-        if (!scene) return;
-        window.introScene = scene;
-        const replay = shell.querySelector(".home-profile__replay");
-        if (replay) {
-          replay.addEventListener("click", function () {
-            scene.replay();
-          });
-        }
-      })
-      .catch(function (err) {
-        console.warn("Intro scene unavailable:", err);
-        shell.classList.remove("has-scene");
-        abandonCinematic();
-      });
   })();
+
   // Experience Modal functions
   function openExpModal() {
     document.getElementById("exp-modal-overlay").classList.add("show");
