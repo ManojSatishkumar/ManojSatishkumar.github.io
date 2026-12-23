@@ -1677,17 +1677,22 @@
   }
 
   function updateActiveMenuItem() {
-    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    var normalize = function(p) {
+      p = decodeURIComponent(p || '').replace(/\/+$/, '');
+      return p === '' ? '/' : p;
+    };
+    var path = normalize(window.location.pathname);
     var navLinks = document.querySelectorAll('.menu-item-link, .mobile-menu-link');
 
     navLinks.forEach(function(link) {
       var href = link.getAttribute('href');
       if (!href || href.startsWith('http') || href.startsWith('mailto:')) return;
 
-      var normalizedHref = href.replace(/\/+$/, '') || '/';
-      var isActive = normalizedHref === '/'
+      var normalizedHref = normalize(href);
+      var linkPath = normalizedHref === '/' ? '/' : normalizedHref.replace(/\/index\.html?$/, '');
+      var isActive = linkPath === '/'
         ? path === '/'
-        : path === normalizedHref || path.startsWith(normalizedHref + '/');
+        : path === linkPath || path.startsWith(linkPath + '/');
 
       link.classList.toggle('active', isActive);
     });
