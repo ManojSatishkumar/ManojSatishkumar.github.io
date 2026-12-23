@@ -68,15 +68,12 @@
       </div>
     </div>
 
-    <ol class="xp-timeline">
+    <ol class="row xp-timeline">
       <!-- Walt Disney -->
-      <li class="xp-chapter xp-chapter--disney" id="xp-disney">
+      <div class="col-lg-4 col-md-6"><li class="xp-chapter xp-chapter--disney" id="xp-disney">
         <div class="xp-when">
           <span class="xp-when__range">2026 &ndash; Now</span>
           <span class="xp-when__len xp-when__len--live">Current role</span>
-        </div>
-        <div class="xp-node" aria-hidden="true">
-          <img src="/images/disney/mickey.png" alt="" loading="lazy" />
         </div>
         <article class="xp-card">
           <img
@@ -87,6 +84,9 @@
           />
           <div class="xp-card__content">
             <header class="xp-card__head">
+              <span class="xp-node" aria-hidden="true">
+                <img src="/images/disney/mickey.png" alt="" loading="lazy" />
+              </span>
               <div>
                 <h3 class="xp-card__title">
                   <a href="https://en.wikipedia.org/wiki/The_Walt_Disney_Company" target="_blank" rel="noopener"
@@ -106,23 +106,6 @@
               foundations and engineering standards for products built at
               <strong>global scale</strong>.
             </p>
-            <ul class="xp-focus">
-              <li>
-                <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
-                <strong>System design</strong>
-                <span>Architecture for global products</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                <strong>Platform foundations</strong>
-                <span>Building blocks teams reuse</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                <strong>Engineering standards</strong>
-                <span>A shared quality bar</span>
-              </li>
-            </ul>
             <ol class="xp-path" aria-label="Roles at Walt Disney">
               <li class="xp-step is-latest">
                 <strong>Software Architect</strong>
@@ -132,18 +115,19 @@
           </div>
         </article>
       </li>
+      </div>
 
       <!-- Walmart -->
-      <li class="xp-chapter xp-chapter--walmart" id="xp-walmart">
+      <div class="col-lg-4 col-md-6"><li class="xp-chapter xp-chapter--walmart" id="xp-walmart">
         <div class="xp-when">
           <span class="xp-when__range">2019 &ndash; 2026</span>
           <span class="xp-when__len">6 yrs &middot; 2 stints</span>
         </div>
-        <div class="xp-node" aria-hidden="true">
-          <img src="/images/walmart-logo.png" alt="" loading="lazy" />
-        </div>
         <article class="xp-card">
           <header class="xp-card__head">
+              <span class="xp-node" aria-hidden="true">
+                <img src="/images/walmart-logo.png" alt="" loading="lazy" />
+              </span>
             <div>
               <h3 class="xp-card__title">
                 <a href="https://en.wikipedia.org/wiki/Walmart" target="_blank" rel="noopener">Walmart</a>
@@ -154,7 +138,7 @@
               </p>
             </div>
             <span class="xp-card__badge"
-              ><span class="xp-card__years">2019 &ndash; 2026 &middot; </span>6 yrs</span
+              >6 yrs</span
             >
           </header>
           <p class="xp-card__desc">
@@ -162,19 +146,14 @@
             from scratch, now powering customer communications across Email,
             SMS, Push, WhatsApp &amp; In-App for <strong>200+ internal teams</strong>.
           </p>
-          <ul class="xp-metrics">
-            <li><strong>70M+</strong><span>messages a day</span></li>
-            <li><strong>10K+</strong><span>templates created</span></li>
-            <li><strong>200+</strong><span>teams onboarded</span></li>
-          </ul>
-          <ol class="xp-path" aria-label="Roles at Walmart">
+          <ol class="xp-path xp-path--stacked" aria-label="Roles at Walmart">
+            <li class="xp-step is-latest">
+              <strong>Staff Software Engineer</strong>
+              <span>2022 &ndash; 2026</span>
+            </li>
             <li class="xp-step">
               <strong>Senior Software Engineer</strong>
               <span>2019 &ndash; 2021</span>
-            </li>
-            <li class="xp-step is-latest">
-              <strong>Staff Software Engineer</strong>
-              <span>2022 &ndash; 2026 <em class="xp-step__tag">Rejoined</em></span>
             </li>
           </ol>
           <div class="xp-links">
@@ -193,18 +172,19 @@
           </div>
         </article>
       </li>
+      </div>
 
       <!-- PayPal -->
-      <li class="xp-chapter xp-chapter--paypal" id="xp-paypal">
+      <div class="col-lg-4 col-md-6"><li class="xp-chapter xp-chapter--paypal" id="xp-paypal">
         <div class="xp-when">
           <span class="xp-when__range">2021 &ndash; 2022</span>
           <span class="xp-when__len">1 yr</span>
         </div>
-        <div class="xp-node" aria-hidden="true">
-          <img src="/images/paypal-icon.png" alt="" loading="lazy" />
-        </div>
         <article class="xp-card">
           <header class="xp-card__head">
+              <span class="xp-node" aria-hidden="true">
+                <img src="/images/paypal-icon.png" alt="" loading="lazy" />
+              </span>
             <div>
               <h3 class="xp-card__title">
                 <a href="https://en.wikipedia.org/wiki/PayPal" target="_blank" rel="noopener">PayPal</a>
@@ -215,7 +195,7 @@
               </p>
             </div>
             <span class="xp-card__badge"
-              ><span class="xp-card__years">2021 &ndash; 2022 &middot; </span>1 yr</span
+              >1 yr</span
             >
           </header>
           <p class="xp-card__desc">
@@ -223,11 +203,6 @@
             business customers with React micro-frontends, internationalisation
             and <strong>streamlined KYC verification</strong>.
           </p>
-          <ul class="xp-metrics">
-            <li><strong>12K+</strong><span>sign-ups a day</span></li>
-            <li><strong>3 min</strong><span>onboarding, down from 15</span></li>
-            <li><strong>25+</strong><span>countries supported</span></li>
-          </ul>
           <ol class="xp-path" aria-label="Roles at PayPal">
             <li class="xp-step is-latest">
               <strong>Member of Technical Staff</strong>
@@ -236,18 +211,19 @@
           </ol>
         </article>
       </li>
+      </div>
 
       <!-- Cerner -->
-      <li class="xp-chapter xp-chapter--cerner" id="xp-cerner">
+      <div class="col-lg-4 col-md-6"><li class="xp-chapter xp-chapter--cerner" id="xp-cerner">
         <div class="xp-when">
           <span class="xp-when__range">2015 &ndash; 2019</span>
           <span class="xp-when__len">4 yrs &middot; 2 promotions</span>
         </div>
-        <div class="xp-node" aria-hidden="true">
-          <img src="/images/cerner-logo.png" alt="" loading="lazy" />
-        </div>
         <article class="xp-card">
           <header class="xp-card__head">
+              <span class="xp-node" aria-hidden="true">
+                <img src="/images/cerner-logo.png" alt="" loading="lazy" />
+              </span>
             <div>
               <h3 class="xp-card__title">
                 <a href="https://en.wikipedia.org/wiki/Cerner" target="_blank" rel="noopener">Cerner</a>
@@ -258,7 +234,7 @@
               </p>
             </div>
             <span class="xp-card__badge"
-              ><span class="xp-card__years">2015 &ndash; 2019 &middot; </span>4 yrs</span
+              >4 yrs</span
             >
           </header>
           <p class="xp-card__desc">
@@ -266,23 +242,18 @@
             apps used by nurses in 3 US hospitals, with real-time
             <strong>HL7 FHIR</strong> sync for patient care.
           </p>
-          <ul class="xp-metrics">
-            <li><strong>8</strong><span>engineers led</span></li>
-            <li><strong>99.9%</strong><span>uptime</span></li>
-            <li><strong>40%</strong><span>faster charting</span></li>
-          </ul>
-          <ol class="xp-path" aria-label="Roles at Cerner">
-            <li class="xp-step">
-              <strong>Software Engineer</strong>
-              <span>2015 &ndash; 2017</span>
+          <ol class="xp-path xp-path--stacked" aria-label="Roles at Cerner">
+            <li class="xp-step is-latest">
+              <strong>Technical Team Lead</strong>
+              <span>2018 &ndash; 2019</span>
             </li>
             <li class="xp-step">
               <strong>Senior Software Engineer</strong>
               <span>2017 &ndash; 2018</span>
             </li>
-            <li class="xp-step is-latest">
-              <strong>Technical Team Lead</strong>
-              <span>2018 &ndash; 2019</span>
+            <li class="xp-step">
+              <strong>Software Engineer</strong>
+              <span>2015 &ndash; 2017</span>
             </li>
           </ol>
           <div class="xp-links">
@@ -292,18 +263,19 @@
           </div>
         </article>
       </li>
+      </div>
 
       <!-- GRL Labs -->
-      <li class="xp-chapter xp-chapter--grl" id="xp-grl">
+      <div class="col-lg-4 col-md-6"><li class="xp-chapter xp-chapter--grl" id="xp-grl">
         <div class="xp-when">
           <span class="xp-when__range">2013 &ndash; 2015</span>
           <span class="xp-when__len">2 yrs &middot; Where it began</span>
         </div>
-        <div class="xp-node" aria-hidden="true">
-          <img src="/images/grl-logo.png" alt="" loading="lazy" />
-        </div>
         <article class="xp-card">
           <header class="xp-card__head">
+              <span class="xp-node" aria-hidden="true">
+                <img src="/images/grl-logo.png" alt="" loading="lazy" />
+              </span>
             <div>
               <h3 class="xp-card__title">
                 <a href="https://graniteriverlabs.com/" target="_blank" rel="noopener">GRL Labs</a>
@@ -314,7 +286,7 @@
               </p>
             </div>
             <span class="xp-card__badge"
-              ><span class="xp-card__years">2013 &ndash; 2015 &middot; </span>2 yrs</span
+              >2 yrs</span
             >
           </header>
           <p class="xp-card__desc">
@@ -323,11 +295,6 @@
             <strong>Intel, Samsung, Seagate and Micron</strong> to certify their
             storage products.
           </p>
-          <ul class="xp-metrics">
-            <li><strong>500+</strong><span>protocol commands</span></li>
-            <li><strong>99.8%</strong><span>test coverage</span></li>
-            <li><strong>80%</strong><span>less manual QA</span></li>
-          </ul>
           <ol class="xp-path" aria-label="Roles at GRL Labs">
             <li class="xp-step is-latest">
               <strong>Software Engineer</strong>
@@ -336,6 +303,7 @@
           </ol>
         </article>
       </li>
+      </div>
     </ol>
   </div>
 </section>
@@ -599,50 +567,33 @@
 
   /* ---------- Timeline ---------- */
 
-  .xp-timeline {
-    --xp-when: 150px;
-    --xp-rail: 80px;
-    --xp-node: 56px;
-    --xp-fill: 0;
-    position: relative;
+  /* Same responsive grid as the Projects section: three columns on desktop,
+     two on tablets, one on phones, with equal-height cards. */
+  .xp-timeline.row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .xp-timeline::before,
-  .xp-timeline::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--xp-node) / 2);
-    bottom: var(--xp-tail, 40px);
-    left: calc(var(--xp-when) + var(--xp-rail) / 2 - 1px);
-    width: 2px;
-    border-radius: 2px;
-  }
-
-  .xp-timeline::before {
-    background: var(--xp-line-strong);
-  }
-
-  .xp-timeline::after {
-    background: linear-gradient(180deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-    transform-origin: top;
-    transform: scaleY(var(--xp-fill));
+  .xp-timeline .col-lg-4,
+  .xp-timeline .col-md-6 {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
   }
 
   .xp-chapter {
     --brand: 100, 116, 139;
-    display: grid;
-    grid-template-columns: var(--xp-when) var(--xp-rail) minmax(0, 1fr);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     transition:
       opacity 0.7s ease,
       transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .xp-chapter + .xp-chapter {
-    margin-top: 28px;
   }
 
   .xp.xp-js .xp-chapter:not(.is-visible) {
@@ -670,13 +621,19 @@
     --brand: 71, 85, 105;
   }
 
+
+
+  /* Date rail now sits inside the card as a header row, above the title */
   .xp-when {
-    padding: 8px 4px 0 0;
-    text-align: right;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding: 0;
+    text-align: left;
   }
 
   .xp-when__range {
-    display: block;
     font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -685,8 +642,6 @@
   }
 
   .xp-when__len {
-    display: block;
-    margin-top: 4px;
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--xp-muted);
@@ -696,14 +651,15 @@
     color: rgb(var(--brand));
   }
 
+  /* Company logo, kept from the timeline as a header chip */
   .xp-node {
     position: relative;
     z-index: 1;
-    justify-self: center;
     display: grid;
     place-items: center;
-    width: var(--xp-node);
-    height: var(--xp-node);
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: #fff;
     border: 2px solid rgba(var(--brand), 0.22);
@@ -750,8 +706,11 @@
 
   .xp-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     overflow: hidden;
-    padding: 24px 28px;
+    padding: 16px 20px;
     border-radius: 20px;
     background: var(--xp-surface);
     border: 1px solid var(--xp-line);
@@ -801,17 +760,14 @@
   .xp-card__head {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 12px;
   }
 
   .xp-card__title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     margin: 0;
-    font-size: 1.45rem;
+    font-size: 1.3rem;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.01em;
   }
 
@@ -828,7 +784,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    margin: 5px 0 0;
+    margin: 3px 0 0;
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -836,10 +792,12 @@
     color: rgb(var(--brand));
   }
 
+
+
   .xp-card__badge {
     flex-shrink: 0;
     margin-left: auto;
-    padding: 5px 12px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: rgba(var(--brand), 0.08);
     border: 1px solid rgba(var(--brand), 0.18);
@@ -849,14 +807,10 @@
     white-space: nowrap;
   }
 
-  .xp-card__years {
-    display: none;
-  }
-
   .xp-card__desc {
-    margin: 14px 0 0;
-    font-size: 1rem;
-    line-height: 1.7;
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
     color: var(--xp-text);
   }
 
@@ -865,49 +819,28 @@
     font-weight: 700;
   }
 
-  .xp-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .xp-metrics li {
-    padding: 12px 16px;
-    border-radius: 14px;
-    background: rgba(var(--brand), 0.05);
-    border: 1px solid rgba(var(--brand), 0.12);
-  }
-
-  .xp-metrics strong {
-    display: block;
-    font-size: 1.55rem;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: rgb(var(--brand));
-    font-variant-numeric: tabular-nums;
-  }
-
-  .xp-metrics span {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--xp-muted);
-  }
-
   .xp-path {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    row-gap: 10px;
-    margin: 18px 0 0;
+    row-gap: 8px;
+    margin: 12px 0 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Roles stack vertically, latest first */
+  .xp-path--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .xp-path--stacked .xp-step + .xp-step {
+    margin: 8px 0 0;
+  }
+
+  .xp-path--stacked .xp-step + .xp-step::before {
+    display: none;
   }
 
   .xp-step {
@@ -915,7 +848,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 8px 14px;
+    padding: 6px 12px;
     border-radius: 12px;
     border: 1px dashed var(--xp-line-strong);
   }
@@ -955,33 +888,20 @@
     background: rgba(var(--brand), 0.07);
   }
 
-  .xp-step__tag {
-    margin-left: 6px;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(var(--brand), 0.14);
-    color: rgb(var(--brand));
-    font-size: 0.66rem;
-    font-style: normal;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
   .xp-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
-    padding-top: 16px;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--xp-line);
   }
 
   .xp-link {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 13px;
+    gap: 6px;
+    padding: 4px 11px;
     border-radius: 999px;
     background: rgba(var(--brand), 0.06);
     border: 1px solid rgba(var(--brand), 0.16);
@@ -1005,8 +925,15 @@
 
   /* ---------- Featured: current role ---------- */
 
+  /* Current role keeps the same plain card as the others, just its own
+     brand accent (see .xp-chapter--disney --brand above). */
+
+
+
+  /* ---------- Featured: current role ---------- */
+
   .xp-chapter--disney .xp-card {
-    padding: 30px 32px;
+    padding: 16px 20px;
     color: #e2e8f0;
     border-color: rgba(255, 255, 255, 0.06);
     background:
@@ -1030,19 +957,17 @@
     box-shadow: 0 34px 64px -34px rgba(67, 56, 202, 0.9);
   }
 
+  /* Wordmark sits as a quiet backdrop behind the card content. Sized for
+     grid cells, never overlapping the title. */
   .xp-card__mark {
     position: absolute !important;
-    top: 22px;
-    right: 34px;
-    width: 210px;
+    top: auto;
+    bottom: 14px;
+    right: 18px;
+    width: 108px;
+    opacity: 0.22;
     filter: invert(1);
-    opacity: 0.92;
     pointer-events: none;
-  }
-
-  .xp-chapter--disney .xp-card__head,
-  .xp-chapter--disney .xp-card__desc {
-    padding-right: 250px;
   }
 
   .xp-chapter--disney .xp-card__title a {
@@ -1054,7 +979,7 @@
   }
 
   .xp-chapter--disney .xp-card__title {
-    font-size: 1.85rem;
+    font-size: 1.3rem;
   }
 
   .xp-chapter--disney .xp-card__meta {
@@ -1062,7 +987,7 @@
   }
 
   .xp-chapter--disney .xp-card__desc {
-    font-size: 1.04rem;
+    font-size: 0.95rem;
     color: rgba(226, 232, 240, 0.88);
   }
 
@@ -1103,52 +1028,6 @@
     }
   }
 
-  .xp-focus {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .xp-focus li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 10px;
-    align-items: center;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(4px);
-  }
-
-  .xp-focus i {
-    grid-row: span 2;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, rgba(129, 140, 248, 0.35), rgba(236, 72, 153, 0.3));
-    color: #fff;
-    font-size: 0.85rem;
-  }
-
-  .xp-focus strong {
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.25;
-  }
-
-  .xp-focus span {
-    font-size: 0.74rem;
-    color: rgba(226, 232, 240, 0.7);
-    line-height: 1.35;
-  }
-
   .xp-chapter--disney .xp-step {
     border-color: rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.08);
@@ -1164,58 +1043,30 @@
 
   /* ---------- Responsive ---------- */
 
-  @media (max-width: 1199.98px) {
-    .xp-card__mark {
-      top: 24px;
-      right: 28px;
-      width: 120px;
+  /* Grid breakpoints mirror projects.html */
+  @media (min-width: 1600px) {
+    .xp-timeline.row {
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     }
+  }
 
-    .xp-chapter--disney .xp-card__desc {
-      padding-right: 0;
-    }
-
-    .xp-chapter--disney .xp-card__head {
-      padding-right: 130px;
+  @media (max-width: 1200px) {
+    .xp-timeline.row {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
     }
   }
 
   @media (max-width: 991.98px) {
-    .xp-timeline {
-      --xp-when: 0px;
-      --xp-rail: 60px;
-      --xp-node: 46px;
-    }
-
-    .xp-chapter {
-      grid-template-columns: var(--xp-rail) minmax(0, 1fr);
-    }
-
-    .xp-when {
-      display: none;
-    }
-
-    .xp-node {
-      justify-self: start;
-      margin-top: 10px;
-    }
-
-    .xp-timeline::before,
-    .xp-timeline::after {
-      top: calc(var(--xp-node) / 2 + 10px);
-      left: calc(var(--xp-node) / 2 - 1px);
-    }
-
-    .xp-card__years {
-      display: inline;
-    }
-
     .xp-span__seg--narrow .xp-span__name {
       display: none;
     }
+  }
 
-    .xp-focus {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 768px) {
+    .xp-timeline.row {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
   }
 
@@ -1269,51 +1120,28 @@
   }
 
   @media (max-width: 575.98px) {
-    .xp-timeline {
-      --xp-rail: 46px;
-      --xp-node: 36px;
+    .xp-timeline.row {
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
     .xp-card,
     .xp-chapter--disney .xp-card {
-      padding: 20px 18px;
+      padding: 14px 16px;
     }
 
     .xp-card__title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
     .xp-chapter--disney .xp-card__title {
-      font-size: 1.4rem;
+      font-size: 1.2rem;
     }
 
     .xp-card__mark {
-      display: none;
-    }
-
-    .xp-chapter--disney .xp-card__head {
-      padding-right: 0;
-    }
-
-    .xp-card__title {
-      flex-wrap: wrap;
-      row-gap: 6px;
-    }
-
-    .xp-metrics {
-      gap: 8px;
-    }
-
-    .xp-metrics li {
-      padding: 10px;
-    }
-
-    .xp-metrics strong {
-      font-size: 1.15rem;
-    }
-
-    .xp-metrics span {
-      font-size: 0.72rem;
+      width: 84px;
+      bottom: 10px;
+      right: 12px;
     }
 
     .xp-path {
@@ -1451,39 +1279,28 @@
       });
     }
 
-    function nodeCenter(chapter) {
-      var box = chapter.querySelector(".xp-node").getBoundingClientRect();
-      return box.top + box.height / 2;
-    }
 
-    // Rail runs from the first logo to the last one, fills as the reader
-    // scrolls, and lights up each logo once it is passed.
+    // Light up each company logo once its card scrolls past the fold line
     var ticking = false;
-    function updateRail() {
+    function updateReached() {
       ticking = false;
       if (!timeline || !chapters.length) return;
-      var box = timeline.getBoundingClientRect();
-      var start = nodeCenter(chapters[0]);
-      var end = nodeCenter(chapters[chapters.length - 1]);
-      timeline.style.setProperty("--xp-tail", Math.round(box.bottom - end) + "px");
-
       var line = window.innerHeight * 0.6;
-      var fill = end > start ? (line - start) / (end - start) : 0;
-      timeline.style.setProperty("--xp-fill", Math.min(1, Math.max(0, fill)).toFixed(3));
       chapters.forEach(function (chapter) {
-        chapter.classList.toggle("is-reached", nodeCenter(chapter) < line);
+        var box = chapter.querySelector(".xp-node").getBoundingClientRect();
+        chapter.classList.toggle("is-reached", box.top + box.height / 2 < line);
       });
     }
 
-    function requestRail() {
+    function requestReached() {
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(updateRail);
+        requestAnimationFrame(updateReached);
       }
     }
 
-    window.addEventListener("scroll", requestRail, { passive: true });
-    window.addEventListener("resize", requestRail);
-    updateRail();
+    window.addEventListener("scroll", requestReached, { passive: true });
+    window.addEventListener("resize", requestReached);
+    updateReached();
   })();
 </script>
