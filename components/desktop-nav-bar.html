@@ -1695,10 +1695,18 @@
         : path === linkPath || path.startsWith(linkPath + '/');
 
       link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     });
   }
 
   updateActiveMenuItem();
+  // Fallback: re-run once the document is fully parsed, in case this script
+  // executed before the nav anchors were in the DOM.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateActiveMenuItem);
+  }
+  window.addEventListener('popstate', updateActiveMenuItem);
 
   if (window.syncThemeToggles) window.syncThemeToggles();
 </script>
