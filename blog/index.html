@@ -279,6 +279,10 @@
             --radius-md: 12px;
             --radius-lg: 16px;
             --radius-xl: 24px;
+            /* Category hues — tinted category badges per topic */
+            --hue-career: #f59e0b;
+            --hue-interview: #8b5cf6;
+            --hue-workplace: #10b981;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -364,9 +368,9 @@
         }
 
         .section-title {
-            font-family: var(--font-display);
+            font-family: Georgia, 'Times New Roman', serif;
             font-size: 2.5rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--color-text);
             line-height: 1.2;
         }
@@ -401,6 +405,112 @@
             color: #fff;
             border-color: var(--color-accent);
         }
+        .filter-btn:focus-visible,
+        .search-input:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        /* Search */
+        .search-wrapper {
+            position: relative;
+            margin: 0 24px 32px;
+            max-width: 100%;
+        }
+        .articles-grid .empty-state {
+            grid-column: 1 / -1;
+        }
+        .search-input {
+            width: 100%;
+            padding: 14px 48px 14px 44px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            background: var(--color-surface);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-input::placeholder { color: var(--color-text-muted); }
+        .search-input:focus {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-md);
+        }
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-muted);
+            pointer-events: none;
+        }
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: none;
+        }
+        .search-clear.visible { display: block; }
+        .search-clear:hover { color: var(--color-text); background: var(--color-border); }
+
+        /* Featured card */
+        .featured-card {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: 0;
+            margin: 0 24px 40px;
+            max-width: none;
+        }
+        .featured-card .article-card-image { aspect-ratio: auto; min-height: 100%; }
+        .featured-card .article-card-body { padding: 32px; justify-content: center; }
+        .featured-card .article-card-title { font-size: 1.75rem; }
+        .featured-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 900px) {
+            .featured-card { grid-template-columns: 1fr; }
+            .featured-card .article-card-image { aspect-ratio: 16/9; }
+        }
+
+        /* Empty state */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 64px 24px;
+            color: var(--color-text-muted);
+        }
+        .empty-state.visible { display: block; }
+        .empty-state i { font-size: 2.5rem; color: var(--color-accent); margin-bottom: 16px; }
+        .empty-state p { font-size: 1.05rem; }
+        .empty-state button {
+            margin-top: 16px;
+            padding: 10px 24px;
+            border-radius: 20px;
+            border: 1px solid var(--color-accent);
+            background: transparent;
+            color: var(--color-accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .empty-state button:hover { background: var(--color-accent); color: #fff; }
 
         /* Articles Grid */
         .articles-grid {
@@ -421,6 +531,8 @@
             color: inherit;
             display: flex;
             flex-direction: column;
+            animation: fadeInUp 0.6s ease-out both;
+            animation-delay: calc(var(--i, 0) * 45ms);
         }
 
         .article-card:hover {
@@ -439,19 +551,12 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .article-card:hover .article-card-image img {
-            transform: scale(1.08);
         }
 
         .article-card-category {
             position: absolute;
             top: 12px;
             left: 12px;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
             color: #fff;
             padding: 4px 12px;
             border-radius: 20px;
@@ -459,7 +564,37 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
+        /* Color-coded badges: hue per category family */
+        .article-card[data-category="career"] .article-card-category {
+            background: color-mix(in srgb, var(--hue-career) 88%, #000);
+        }
+        .article-card[data-category="interview"] .article-card-category {
+            background: color-mix(in srgb, var(--hue-interview) 88%, #000);
+        }
+        .article-card[data-category="workplace"] .article-card-category {
+            background: color-mix(in srgb, var(--hue-workplace) 88%, #000);
+        }
+        /* Category accent line revealed on hover */
+        .article-card::after {
+            content: '';
+            display: block;
+            height: 3px;
+            background: var(--cat-accent, var(--color-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        .article-card:hover::after,
+        .article-card:focus-visible::after {
+            transform: scaleX(1);
+        }
+        .article-card[data-category="career"] { --cat-accent: var(--hue-career); }
+        .article-card[data-category="interview"] { --cat-accent: var(--hue-interview); }
+        .article-card[data-category="workplace"] { --cat-accent: var(--hue-workplace); }
 
         .article-card-body {
             padding: 24px;
@@ -469,9 +604,9 @@
         }
 
         .article-card-title {
-            font-family: var(--font-display);
+            font-family: Georgia, 'Times New Roman', serif;
             font-size: 1.35rem;
-            font-weight: 600;
+            font-weight: 700;
             line-height: 1.3;
             margin-bottom: 12px;
             color: var(--color-text);
@@ -539,17 +674,36 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .article-card {
-            animation: fadeInUp 0.6s ease-out both;
+        /* Dark mode (html[data-theme="dark"] is set by /js/theme.js) */
+        html[data-theme="dark"] .article-card {
+            background: var(--color-surface);
+            border-color: var(--color-border);
         }
+        html[data-theme="dark"] .filter-btn {
+            background: var(--color-surface);
+            border-color: var(--color-border);
+        }
+        html[data-theme="dark"] .filter-btn:hover,
+        html[data-theme="dark"] .filter-btn.active {
+            background: var(--color-accent);
+            color: #fff;
+        }
+        html[data-theme="dark"] .search-input,
+        html[data-theme="dark"] .search-clear:hover {
+            background: var(--color-surface);
+            border-color: var(--color-border);
+        }
+        html[data-theme="dark"] .empty-state button { border-color: var(--color-accent); color: var(--color-accent); }
 
-        .article-card:nth-child(1) { animation-delay: 0.1s; }
-        .article-card:nth-child(2) { animation-delay: 0.15s; }
-        .article-card:nth-child(3) { animation-delay: 0.2s; }
-        .article-card:nth-child(4) { animation-delay: 0.25s; }
-        .article-card:nth-child(5) { animation-delay: 0.3s; }
-        .article-card:nth-child(6) { animation-delay: 0.35s; }
-
+        /* Reduced motion: no entrance animation, no lift, no image zoom */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .article-card,
+            .featured-card { animation: none; }
+            .article-card:hover { transform: none; }
+            .article-card::after { transform: none; transition: none; }
+            .article-card:hover::after { transform: scaleX(1); }
+        }
     </style>
     <script src="/js/theme.js"></script>
     <link href="/css/dark-mode.css" rel="stylesheet" />
@@ -588,385 +742,401 @@
             <nav class="category-filter" aria-label="Filter articles by category">
                 <button class="filter-btn active" data-category="all" aria-pressed="true">All</button>
                 <button class="filter-btn" data-category="career" aria-pressed="false">Career</button>
-                <button class="filter-btn" data-category="interview" aria-pressed="false">Interviews</button>
+                <button class="filter-btn" data-category="interview" aria-pressed="false">Interview</button>
                 <button class="filter-btn" data-category="workplace" aria-pressed="false">Workplace</button>
             </nav>
         </header>
 
         <!-- Screen reader announcement for filter changes -->
         <div id="filter-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-        
-        <section class="articles-grid" aria-label="Blog articles">
-            <a href="/blog/reading-code-is-the-new-superpower.html" class="article-card" data-category="career">
-                <div class="article-card-image">
-                    <img src="/images/blogs/reading-over-writing.svg" alt="An AI robot streams code while an engineer reads an open book of code — reading beats typing in the age of AI-generated code">
-                    <span class="article-card-category">AI Coding</span>
-                </div>
-                <div class="article-card-body">
-                    <h3 class="article-card-title">Reading Code Is the New Superpower</h3>
-                    <p class="article-card-excerpt">AI writes code faster than you ever could. The engineers who win understand more than they type. Why comprehension is the scarce skill now, and how to train yourself into a reader.</p>
-                    <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 16 min</span>
-                        <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
-                    </div>
-                </div>
-            </a>
 
-            <a href="/blog/coding-is-not-dead-ai-assisted-coding.html" class="article-card" data-category="career">
+        <!-- Client-side search -->
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+            <input type="search" id="article-search" class="search-input" placeholder="Search articles by title or topic…" aria-keyshortcuts="/" aria-label="Search articles" autocomplete="off" />
+            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+
+        <!-- Featured article -->
+        <a href="/blog/reading-code-is-the-new-superpower.html" class="article-card featured-card" data-category="career">
+            <div class="article-card-image">
+                <img src="/images/blogs/reading-over-writing.svg" alt="An AI robot streams code while an engineer reads an open book of code — reading beats typing in the age of AI-generated code" fetchpriority="high">
+                <span class="article-card-category">Career</span>
+            </div>
+            <div class="article-card-body">
+                <span class="featured-flag"><i class="fas fa-bolt" aria-hidden="true"></i> Latest Article</span>
+                <h3 class="article-card-title">Reading Code Is the New Superpower</h3>
+                <p class="article-card-excerpt">AI writes code faster than you ever could. The engineers who win understand more than they type. Why comprehension is the scarce skill now, and how to train yourself into a reader.</p>
+                <div class="article-card-meta">
+                    <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-12-22">Dec 22, 2026</time></span>
+                    <span class="article-card-meta-item"><i class="fas fa-clock"></i> 16 min</span>
+                    <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </a>
+
+        <section class="articles-grid" aria-label="Blog articles">
+            <div class="empty-state" id="empty-state" role="status">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <p>No articles match your search or filter.</p>
+                <button type="button" id="reset-filters">Show all articles</button>
+            </div>
+
+            <a style="--i:0" href="/blog/coding-is-not-dead-ai-assisted-coding.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/ai-assisted-coding.svg" alt="An editor where an AI agent has worked through its steps and is waiting on the last one: your review">
-                    <span class="article-card-category">AI Coding</span>
+                    <img loading="lazy" decoding="async" src="/images/blogs/ai-assisted-coding.svg" alt="An editor where an AI agent has worked through its steps and is waiting on the last one: your review">
+                    <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Coding Is Not Dead. It Has Evolved Into AI-Assisted Coding.</h3>
                     <p class="article-card-excerpt">You direct, AI builds, you judge. How the workflow changes, why experience matters more, five ways to use AI while coding, agents, tokens and a 30-day plan.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 24 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-11-05">Nov 5, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 24 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/ai-era-software-engineering-interviews.html" class="article-card" data-category="interview">
+            <a style="--i:1" href="/blog/ai-era-software-engineering-interviews.html" class="article-card" data-category="interview">
                 <div class="article-card-image">
-                    <img src="/images/blogs/ai-era-interviews.svg" alt="A timed whiteboard coding round giving way to reviewing AI-generated code, scored on judgment instead of typing speed">
+                    <img loading="lazy" decoding="async" src="/images/blogs/ai-era-interviews.svg" alt="A timed whiteboard coding round giving way to reviewing AI-generated code, scored on judgment instead of typing speed">
                     <span class="article-card-category">Interview</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">If AI Can Write the Code, What Are We Evaluating in Interviews?</h3>
                     <p class="article-card-excerpt">AI can now build React apps, APIs and tests. So why do interviews still reward writing code from scratch? Five skills worth evaluating instead.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 9 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-10-31">Oct 31, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 9 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/project-space/" class="article-card" data-category="workplace">
+            <a style="--i:2" href="/project-space/" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/project-space/thumbnail.jpg" alt="Project Space 7.0 at Aditya University">
-                    <span class="article-card-category">Tech Talk</span>
+                    <img loading="lazy" decoding="async" src="/images/project-space/thumbnail.jpg" alt="Project Space 7.0 at Aditya University">
+                    <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Project Space 7.0 at Aditya University</h3>
                     <p class="article-card-excerpt">Guest speaker and jury panel member at a 5-day, 24/7 innovation sprint — 700+ participants, 120+ projects, 20 finalists, and a campus that lived inside its own build.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 10 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-09-15">Sep 15, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 10 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/walmart-journey.html" class="article-card" data-category="workplace">
+            <a style="--i:3" href="/blog/walmart-journey.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/walmart/IMG_7505 copy.jpg" alt="My Walmart Journey">
-                    <span class="article-card-category">Journey</span>
+                    <img src="/images/walmart/IMG_7505%20copy.jpg" alt="My Walmart Journey" loading="lazy" decoding="async">
+                    <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">My Walmart Journey</h3>
                     <p class="article-card-excerpt">A biography-style walkthrough of platform architecture, no-code tooling, impact metrics, recognition, and growth at Walmart Global Tech.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 12 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-04-23">Apr 23, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 12 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/walmart-us-visit.html" class="article-card" data-category="workplace">
+            <a style="--i:4" href="/blog/walmart-us-visit.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/walmart-us-visit/01.jpeg" alt="Walmart US Store Visit">
-                    <span class="article-card-category">Field Notes</span>
+                    <img loading="lazy" decoding="async" src="/images/walmart-us-visit/01.jpeg" alt="Walmart US Store Visit">
+                    <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">My Walmart US Store Visit During the Holidays</h3>
                     <p class="article-card-excerpt">A photo-led walkthrough of Walmart US stores, AE picking, fulfillment, and the holiday shopping experience.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 9 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-04-13">Apr 13, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 9 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/ctc-salary-negotiation-guide.html" class="article-card" data-category="career">
+            <a style="--i:5" href="/blog/ctc-salary-negotiation-guide.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/ctc-salary-negotiation.svg" alt="CTC Salary Negotiation Guide">
+                    <img loading="lazy" decoding="async" src="/images/blogs/ctc-salary-negotiation.svg" alt="CTC Salary Negotiation Guide">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">CTC Salary Negotiation Guide</h3>
                     <p class="article-card-excerpt">Complete guide on negotiating your CTC salary - understand components like basic, HRA, PF, bonuses, RSUs, and ESOPs.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 15 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-01-04">Jan 4, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 15 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/what-to-do-when-put-on-pip.html" class="article-card" data-category="career">
+            <a style="--i:6" href="/blog/what-to-do-when-put-on-pip.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/pip-guide.svg" alt="What To Do When Put On PIP">
+                    <img loading="lazy" decoding="async" src="/images/blogs/pip-guide.svg" alt="What To Do When Put On PIP">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">What To Do When Put On PIP</h3>
                     <p class="article-card-excerpt">Comprehensive guide on handling a Performance Improvement Plan - understand the process, your options, and make the best career decision.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 12 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2026-01-04">Jan 4, 2026</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 12 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/build-your-website.html" class="article-card" data-category="career">
+            <a style="--i:7" href="/blog/build-your-website.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/build-your-website.svg" alt="Build Your Portfolio Website">
+                    <img loading="lazy" decoding="async" src="/images/blogs/build-your-website.svg" alt="Build Your Portfolio Website">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Build Your Online Portfolio Website</h3>
                     <p class="article-card-excerpt">Step-by-step guide to building your online portfolio website with tips and best practices.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 8 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2021-09-18">Sep 18, 2021</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 8 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/zoom-interview-tips.html" class="article-card" data-category="interview">
+            <a style="--i:8" href="/blog/zoom-interview-tips.html" class="article-card" data-category="interview">
                 <div class="article-card-image">
-                    <img src="/images/blogs/zoom-interview-tips.jpg" alt="Zoom Interview Tips">
+                    <img loading="lazy" decoding="async" src="/images/blogs/zoom-interview-tips.jpg" alt="Zoom Interview Tips">
                     <span class="article-card-category">Interview</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">5 Essential Tips Before Your Next Zoom Interview</h3>
                     <p class="article-card-excerpt">Master virtual interviews with these proven tips for success in remote hiring processes.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 6 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2021-02-07">Feb 7, 2021</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 6 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/linkedin-job-referral.html" class="article-card" data-category="career">
+            <a style="--i:9" href="/blog/linkedin-job-referral.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/linkedin-job-referral.jpg" alt="LinkedIn Job Referral">
+                    <img loading="lazy" decoding="async" src="/images/blogs/linkedin-job-referral.jpg" alt="LinkedIn Job Referral">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">5 Effective Ways to Get a LinkedIn Job Referral</h3>
                     <p class="article-card-excerpt">Learn how to leverage LinkedIn connections to get referrals for your dream job.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 10 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2021-01-30">Jan 30, 2021</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 10 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/my-Javascript-interview-experiences-and-lessons.html" class="article-card" data-category="interview">
+            <a style="--i:10" href="/blog/my-Javascript-interview-experiences-and-lessons.html" class="article-card" data-category="interview">
                 <div class="article-card-image">
-                    <img src="/images/blogs/my-Javascript-interview-experiences-and-lessons-cover.jpg" alt="JavaScript Interview">
+                    <img loading="lazy" decoding="async" src="/images/blogs/my-Javascript-interview-experiences-and-lessons-cover.jpg" alt="JavaScript Interview">
                     <span class="article-card-category">Interview</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">My JavaScript Interview Experiences & Lessons</h3>
                     <p class="article-card-excerpt">Real experiences and lessons learned from JavaScript interviews at top companies.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 15 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-08-15">Aug 15, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 15 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/software-engineer-versus-architect.html" class="article-card" data-category="career">
+            <a style="--i:11" href="/blog/software-engineer-versus-architect.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/software-engineer-versus-architect.jpg" alt="Engineer vs Architect">
+                    <img loading="lazy" decoding="async" src="/images/blogs/software-engineer-versus-architect.jpg" alt="Engineer vs Architect">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Software Engineer V/S Software Architect</h3>
                     <p class="article-card-excerpt">Understand the key differences between these two crucial roles in tech.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 7 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2021-01-04">Jan 4, 2021</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 7 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/how-to-get-promoted-to-senior-software-engineer.html" class="article-card" data-category="career">
+            <a style="--i:12" href="/blog/how-to-get-promoted-to-senior-software-engineer.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/sr-software-engineer.jpg" alt="Senior Software Engineer">
+                    <img loading="lazy" decoding="async" src="/images/blogs/sr-software-engineer.jpg" alt="Senior Software Engineer">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">8 Tips to Get Promoted to Senior Software Engineer</h3>
                     <p class="article-card-excerpt">Actionable strategies to accelerate your path to a senior engineering role.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 8 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2024-01-01">Jan 1, 2024</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 8 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/12-types-of-software-developers-in-office.html" class="article-card" data-category="workplace">
+            <a style="--i:13" href="/blog/12-types-of-software-developers-in-office.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/blogs/12-TYPES-OF-DEVS.jpg" alt="Types of Developers">
+                    <img loading="lazy" decoding="async" src="/images/blogs/12-TYPES-OF-DEVS.jpg" alt="Types of Developers">
                     <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">12 Types of Software Developers in Office</h3>
                     <p class="article-card-excerpt">A fun and insightful look at the different developer personalities you'll meet.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 10 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2024-01-01">Jan 1, 2024</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 10 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/professional-relationships-in-IT-The-key.html" class="article-card" data-category="workplace">
+            <a style="--i:14" href="/blog/professional-relationships-in-IT-The-key.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/blogs/professional-relationships.jpg" alt="Professional Relationships">
+                    <img loading="lazy" decoding="async" src="/images/blogs/professional-relationships.jpg" alt="Professional Relationships">
                     <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Professional Relationships in IT - The Key</h3>
                     <p class="article-card-excerpt">Why building strong professional relationships is crucial for your IT career.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2021-01-09">Jan 9, 2021</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/5-mistakes-you-should-avoid-as-a-manager-in-IT.html" class="article-card" data-category="workplace">
+            <a style="--i:15" href="/blog/5-mistakes-you-should-avoid-as-a-manager-in-IT.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/blogs/5-manager-mistakes.jpg" alt="Manager Mistakes">
+                    <img loading="lazy" decoding="async" src="/images/blogs/5-manager-mistakes.jpg" alt="Manager Mistakes">
                     <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">5 Mistakes You Should Avoid as a Manager</h3>
                     <p class="article-card-excerpt">Common pitfalls that new and experienced managers should watch out for.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 6 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 6 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/5-reasons-you-should-avoid-a-job-change-in-IT.html" class="article-card" data-category="career">
+            <a style="--i:16" href="/blog/5-reasons-you-should-avoid-a-job-change-in-IT.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/avoid-job-change.jpg" alt="Job Change">
+                    <img loading="lazy" decoding="async" src="/images/blogs/avoid-job-change.jpg" alt="Job Change">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">5 Reasons You Should Avoid a Job Change</h3>
                     <p class="article-card-excerpt">When staying in your current role might be the smarter career move.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-11">Jul 11, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/5-ways-to-overcome-The-Low-Salary-Syndrome.html" class="article-card" data-category="career">
+            <a style="--i:17" href="/blog/5-ways-to-overcome-The-Low-Salary-Syndrome.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/low-salary.jpg" alt="Low Salary">
+                    <img loading="lazy" decoding="async" src="/images/blogs/low-salary.jpg" alt="Low Salary">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">5 Ways to Overcome The Low Salary Syndrome</h3>
                     <p class="article-card-excerpt">Strategies to break free from salary stagnation and boost your earnings.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/save-time-save-health-focus-and-do-it.html" class="article-card" data-category="career">
+            <a style="--i:18" href="/blog/save-time-save-health-focus-and-do-it.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/save-time-save-health.jpg" alt="Save Time and Health">
-                    <span class="article-card-category">Productivity</span>
+                    <img loading="lazy" decoding="async" src="/images/blogs/save-time-save-health.jpg" alt="Save Time and Health">
+                    <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Save Time. Save Health. Focus and Do It.</h3>
                     <p class="article-card-excerpt">Productivity tips to maintain work-life balance while achieving your goals.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 5 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/treating-technology-as-colleagues.html" class="article-card" data-category="workplace">
+            <a style="--i:19" href="/blog/treating-technology-as-colleagues.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/blogs/tech-as-colleagues.jpg" alt="Technology as Colleagues">
-                    <span class="article-card-category">Perspectives</span>
+                    <img loading="lazy" decoding="async" src="/images/blogs/tech-as-colleagues.jpg" alt="Technology as Colleagues">
+                    <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Treating Technology as Colleagues</h3>
                     <p class="article-card-excerpt">A unique perspective on how we interact with tools and technologies.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 4 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 4 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/50-signs-your-co-worke-is-quitting-the-job.html" class="article-card" data-category="workplace">
+            <a style="--i:20" href="/blog/50-signs-your-co-worke-is-quitting-the-job.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/blogs/50-signs.jpg" alt="50 Signs Quitting">
+                    <img loading="lazy" decoding="async" src="/images/blogs/50-signs.jpg" alt="50 Signs Quitting">
                     <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">50 Signs Your Co-worker is Quitting</h3>
                     <p class="article-card-excerpt">Recognize the telltale signs when a colleague is about to leave.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 15 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-11">Jul 11, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 15 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/4-types-of-1-on-1-meetings.html" class="article-card" data-category="workplace">
+            <a style="--i:21" href="/blog/4-types-of-1-on-1-meetings.html" class="article-card" data-category="workplace">
                 <div class="article-card-image">
-                    <img src="/images/blogs/4-types-of-1-on-1-meetings.jpg" alt="1-on-1 Meetings">
+                    <img loading="lazy" decoding="async" src="/images/blogs/4-types-of-1-on-1-meetings.jpg" alt="1-on-1 Meetings">
                     <span class="article-card-category">Workplace</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">4 Types of 1-on-1 Meetings in Office</h3>
                     <p class="article-card-excerpt">Understanding different types of one-on-one meetings and their purposes.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 6 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 6 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/should-frontend-devs-learn-UX.html" class="article-card" data-category="career">
+            <a style="--i:22" href="/blog/should-frontend-devs-learn-UX.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/frontend-ux.jpg" alt="Frontend UX">
-                    <span class="article-card-category">Skills</span>
+                    <img loading="lazy" decoding="async" src="/images/blogs/frontend-ux.jpg" alt="Frontend UX">
+                    <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">Should Frontend Developers Learn UX Design?</h3>
                     <p class="article-card-excerpt">Exploring the intersection of frontend development and UX design skills.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 3 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 3 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </a>
 
-            <a href="/blog/gain-business-trip-to-abroad-for-junior-engineers-in-India.html" class="article-card" data-category="career">
+            <a style="--i:23" href="/blog/gain-business-trip-to-abroad-for-junior-engineers-in-India.html" class="article-card" data-category="career">
                 <div class="article-card-image">
-                    <img src="/images/blogs/business-trip.jpg" alt="Business Trip">
+                    <img loading="lazy" decoding="async" src="/images/blogs/business-trip.jpg" alt="Business Trip">
                     <span class="article-card-category">Career</span>
                 </div>
                 <div class="article-card-body">
                     <h3 class="article-card-title">How to Gain a Business Trip Abroad</h3>
                     <p class="article-card-excerpt">Tips for junior engineers to earn international business travel opportunities.</p>
                     <div class="article-card-meta">
-                        <span class="article-card-meta-item"><i class="fas fa-clock"></i> 7 min</span>
+                        <span class="article-card-meta-item"><i class="far fa-calendar-alt"></i> <time datetime="2020-07-12">Jul 12, 2020</time></span><span class="article-card-meta-item"><i class="fas fa-clock"></i> 7 min</span>
                         <span class="read-more-link">Read <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
@@ -986,37 +1156,91 @@
             $("#footer").load("/components/footer.html");
         });
 
-        // Category filter functionality with accessibility
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('active');
-                    b.setAttribute('aria-pressed', 'false');
-                });
-                this.classList.add('active');
-                this.setAttribute('aria-pressed', 'true');
-                
-                const category = this.dataset.category;
-                const cards = document.querySelectorAll('.article-card');
+        // Unified category + search filtering with URL state and accessibility announcements
+        (function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = Array.from(document.querySelectorAll('.articles-grid .article-card'));
+            const searchInput = document.getElementById('article-search');
+            const clearBtn = document.getElementById('search-clear');
+            const emptyState = document.getElementById('empty-state');
+            const resetBtn = document.getElementById('reset-filters');
+            const announcement = document.getElementById('filter-announcement');
+            const featured = document.querySelector('.featured-card');
+            let activeCategory = 'all';
+
+            const catLabel = c => c === 'all' ? 'all categories' : c + ' category';
+
+            function applyFilters() {
+                const q = searchInput.value.trim().toLowerCase();
                 let visibleCount = 0;
-                
                 cards.forEach(card => {
-                    if (category === 'all' || card.dataset.category === category) {
-                        card.style.display = 'flex';
-                        card.style.animation = 'fadeInUp 0.5s ease-out both';
+                    const matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+                    const matchSearch = !q || card.textContent.toLowerCase().includes(q);
+                    const show = matchCat && matchSearch;
+                    card.style.display = show ? 'flex' : 'none';
+                    if (show) {
+                        // replay entrance animation for cards that become visible
+                        card.style.animation = 'none';
+                        void card.offsetWidth;
+                        card.style.animation = '';
                         visibleCount++;
-                    } else {
-                        card.style.display = 'none';
                     }
                 });
-                
-                // Announce to screen readers
-                const announcement = document.getElementById('filter-announcement');
-                if (announcement) {
-                    announcement.textContent = `Showing ${visibleCount} article${visibleCount !== 1 ? 's' : ''} in ${category === 'all' ? 'all categories' : category + ' category'}`;
+
+                // Featured card stays visible unless it no longer matches
+                let featuredVisible = false;
+                if (featured) {
+                    const matchCat = activeCategory === 'all' || featured.dataset.category === activeCategory;
+                    const matchSearch = !q || featured.textContent.toLowerCase().includes(q);
+                    featuredVisible = matchCat && matchSearch;
+                    featured.style.display = featuredVisible ? 'grid' : 'none';
+                    if (featuredVisible) visibleCount++;
                 }
+
+                emptyState.classList.toggle('visible', visibleCount === 0);
+                clearBtn.classList.toggle('visible', q.length > 0);
+                announcement.textContent = `Showing ${visibleCount} article${visibleCount !== 1 ? 's' : ''} in ${catLabel(activeCategory)}${q ? ` matching "${searchInput.value.trim()}"` : ''}`;
+            }
+
+            function setCategory(category, updateUrl) {
+                activeCategory = category;
+                filterBtns.forEach(b => {
+                    const active = b.dataset.category === category;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                if (updateUrl !== false) {
+                    const url = new URL(window.location.href);
+                    if (category === 'all') url.searchParams.delete('category');
+                    else url.searchParams.set('category', category);
+                    history.replaceState(null, '', url);
+                }
+                applyFilters();
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => setCategory(btn.dataset.category));
             });
-        });
+
+            searchInput.addEventListener('input', applyFilters);
+
+            function resetAll() {
+                searchInput.value = '';
+                setCategory('all');
+                searchInput.focus();
+            }
+            clearBtn.addEventListener('click', resetAll);
+            resetBtn.addEventListener('click', resetAll);
+
+            // Restore category filter from URL (?category=…)
+            const initial = new URLSearchParams(window.location.search).get('category');
+            const validCategories = Array.from(filterBtns).map(b => b.dataset.category);
+            if (initial && validCategories.includes(initial)) {
+                setCategory(initial, false);
+            } else {
+                applyFilters();
+            }
+        })();
 
         document.addEventListener('contextmenu', e => e.preventDefault());
     </script>
